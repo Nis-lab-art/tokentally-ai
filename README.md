@@ -18,11 +18,15 @@ The slides are `docs/slides/TokenTally_AI_Presentation.pptx` (made by `docs/slid
 
 ## Folders
 
-- `core` plain java back end. All the features live here. Only the jdk is used. Eclipse project files are included.
-- `api` spring boot app. It compiles `core` together with itself and serves the web page from `api/src/main/resources/static/index.html` (one page, plain javascript, tailwind saved next to it as `tailwind.js`). No node and no internet needed.
+One Maven build (`pom.xml` at the top) with three modules:
+
+- `core` plain java back end. All the features live here. Only the jdk is used, no libraries.
+- `cli` the command line menu. Uses `core`.
+- `api` spring boot app. Uses `core` and serves the web page from `api/src/main/resources/static/index.html` (one page, plain javascript, tailwind saved next to it as `tailwind.js`). No node and no internet needed.
+- `data` the saved crawl (prices, page text, raw pricing html, price history), shared by `cli` and `api`.
 - `docs` our proposal, the requirements in our own words, the plan and the report draft.
 
-You need java 17 or newer. Maven is only needed for `api` (Eclipse has it built in).
+You need java 17 or newer. Maven does not need to be installed: `mvnw` (Mac and Linux) and `mvnw.cmd` (Windows) download it the first time.
 
 ## How it works
 
@@ -48,7 +52,7 @@ crawler (queue + hash set) -> html cleaner -> parser per provider
 | data validation | regex checks for search words, token amounts (2M, 500K), percents and money, and sanity checks on crawled prices | regex |
 | finding patterns | regex finds prices, context sizes, dated prices, long context limits, model ids and free offers | regex |
 | cost calculator | monthly cost = days x (uncached input x input price + cached input x cached price + output x output price) / 1 million, long prices when one request is big enough, batch or flex tiers only when batch is fine | min heap, O(n log n) |
-| price history | every load or crawl writes a dated line to `core/data/price_history.csv` when a price is new or different | append only log, hash map of last prices |
+| price history | every load or crawl writes a dated line to `data/price_history.csv` when a price is new or different | append only log, hash map of last prices |
 
 ### The menu and what it prints
 
@@ -150,7 +154,7 @@ TokenTally AI  |  194 model prices  |  81 pages  |  4713 words
 no price has changed yet, crawl again later to see changes
 ```
 
-All checks (`core/test.sh`):
+All checks (`./run.sh check`):
 
 ```
 ok   heap keeps order
@@ -190,13 +194,12 @@ ok   saved data: engine and speed
 Every member's features are checked with bad, odd and extreme inputs. The program must give a clear message or a safe result and never crash. There are 54 cases (empty text, null, symbols, huge numbers, damaged files, no connection, many threads at once) and all are handled. You can run them in three ways, and the same cases are in `docs/what-if-questions.md` with the answers for the Q&A.
 
 ```
-cd core
-./run.sh data nishan       # menu with only Nishan's options (abhinav, shrijana, aakriti, khem work too)
+./run.sh cli nishan        # menu with only Nishan's options (abhinav, shrijana, aakriti, khem work too)
 ```
 
 - menu option 18 runs the bad input cases, option 19 runs the measured experiments, option 20 lets you pick one situation (the exit option is now 21)
 - the web page has the tabs Error handling and Experiments
-- `core/test.sh` fails if any case crashes
+- `./run.sh check` fails if any case crashes
 
 What the program does with bad input:
 
@@ -332,46 +335,38 @@ The full report with numbered figures is in `docs/report/TokenTally_AI_Report.do
 
 Use "Eclipse IDE for Enterprise Java and Web Developers" (it has Maven built in).
 
-Menu version (`core`):
-1. File > Import > General > Existing Projects into Workspace, pick the `core` folder.
-2. Open `src/main/java/tokentally/app/TokenTallyApp.java`, right click > Run As > Java Application.
-3. The menu shows in the console. It uses the saved pages in `core/data`. Pick option 12 to crawl the live pages again.
+1. File > Import > Maven > Existing Maven Projects, pick the top folder of the repo. Eclipse finds `core`, `cli` and `api`. If a red error stays, right click a project > Maven > Update Project.
+2. Menu: open `cli/src/main/java/tokentally/app/TokenTallyApp.java`, right click > Run As > Java Application. The menu shows in the console and uses the saved data in `data`. Pick option 12 to crawl the live pages again.
+3. Web page: open `api/src/main/java/tokentally/api/ApiApplication.java`, right click > Run As > Java Application, then open http://localhost:8080.
+4. Checks: open `core/src/test/java/tokentally/TestRunner.java` and Run As > Java Application. It prints how many checks passed.
 
-Web version (`api`):
-1. File > Import > Maven > Existing Maven Projects, pick the `api` folder.
-2. If Eclipse asks to install a connector for build-helper-maven-plugin, accept it. If a red error stays, right click the project > Maven > Update Project.
-3. Open `tokentally/api/ApiApplication.java`, right click > Run As > Java Application.
-4. Open http://localhost:8080 in the browser.
-
-Tests: open `src/test/java/tokentally/TestRunner.java` in `core` and Run As > Java Application. It prints how many checks passed.
+Eclipse runs each project from its own folder, so the data is found at `../data`.
 
 ## Run it from the terminal
 
-Mac or Linux:
+From the top folder of the repo. Mac or Linux:
 
 ```
-cd core && ./run.sh        # menu
-cd core && ./test.sh       # all checks
-cd api && ./run.sh         # web page on http://localhost:8080
+./run.sh cli               # menu
+./run.sh check             # build everything and run all checks
+./run.sh web               # web page on http://localhost:8080
 ```
 
-Windows (command prompt, needs the jdk on the path, and maven for `api`):
+Windows (command prompt, needs the jdk on the path):
 
 ```
-cd core
-run.bat                    & menu
-test.bat                   & all checks
-cd ..\api
-run.bat                    & web page on http://localhost:8080
+run.bat cli                & menu
+run.bat check              & build everything and run all checks
+run.bat web                & web page on http://localhost:8080
 ```
 
-If port 8080 is busy, start the api with `SERVER_PORT=8090 java -jar target/tokentally-api-1.0.jar` (on Windows: `set SERVER_PORT=8090` first).
+If port 8080 is busy, set another port first: `SERVER_PORT=8090 ./run.sh web` (on Windows: `set SERVER_PORT=8090` first).
 
-Run the menu from inside the `core` folder (Eclipse does this for you), because the saved data is found with the path `data`. The web page needs no internet, the back end works offline with the saved data. Only the crawl needs internet.
+The web page needs no internet, the back end works offline with the saved data. Only the crawl and the first Maven download need internet.
 
 ## Price history
 
-Every time the data is loaded or crawled, `core/data/price_history.csv` gets a new line for each price that is new or different. The first line of a model is its first price, the next lines are changes. The menu (option 13) and the "Price history" tab show what moved and by how many percent. Crawl again on another day to see real changes.
+Every time the data is loaded or crawled, `data/price_history.csv` gets a new line for each price that is new or different. The first line of a model is its first price, the next lines are changes. The menu (option 13) and the "Price history" tab show what moved and by how many percent. Crawl again on another day to see real changes.
 
 ## Where each feature lives
 

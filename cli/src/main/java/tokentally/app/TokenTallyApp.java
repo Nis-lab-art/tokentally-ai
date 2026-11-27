@@ -61,7 +61,7 @@ public class TokenTallyApp {
     }
 
     public static void main(String[] args) {
-        String folder = args.length > 0 ? args[0] : "data";
+        String folder = args.length > 0 ? args[0] : "../data";
         Engine engine = new Engine(folder);
         try {
             System.out.println("loading data from " + folder + " ...");

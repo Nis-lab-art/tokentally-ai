@@ -15,7 +15,7 @@ Option 18 runs the bad input cases, option 19 runs the measured experiments, opt
 
 | question | answer | where to show it |
 |---|---|---|
-| What if the internet is down? | The saved crawl in `core/data` is used, everything except a new crawl works. A crawl that cannot connect tries twice, logs "no connection" and moves on. | menu option 18, case "server that is not there" |
+| What if the internet is down? | The saved crawl in `data` is used, everything except a new crawl works. A crawl that cannot connect tries twice, logs "no connection" and moves on. | menu option 18, case "server that is not there" |
 | What if a provider changes its page? | The parser may find no prices. The crawl then keeps the old saved data for that provider and says so in the log. The data check shows prices that look wrong. | `CrawlAll`, menu option 11 |
 | What if prices.csv is damaged? | Damaged rows are skipped and counted, the good rows still load. | option 18, case "damaged prices.csv" |
 | What if there is no saved data and no internet? | The program stops with one clear message that says to check the connection and the data folder. | `Engine.load` |

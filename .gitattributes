@@ -2,3 +2,5 @@
 *.sh text eol=lf
 *.bat text eol=crlf
 *.js -text
+*.cmd text eol=crlf
+mvnw text eol=lf

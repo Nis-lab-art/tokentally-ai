@@ -1,0 +1,190 @@
+# CLAUDE.md
+
+TokenTally AI. COMP 8547 (Advanced Computing Concepts) Group 10 course project. It crawls the pricing pages of five AI providers, puts every model price into one format, and offers search, compare and a monthly workload cost calculator. **This is a course on algorithms:** every assigned feature must show a standard algorithm that we implement ourselves.
+
+Read this whole file before changing code. The rules in "Strict rules" are not optional.
+
+## Status
+
+A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phase 0 is done**; Phases 1 to 6 are not started. Check `git log` and the tree before you assume a phase is finished.
+
+## Team and assigned features (from the project proposal)
+
+These are the source of truth for ownership. The **algorithm column is a contract**: do not replace it with a library call or a different algorithm.
+
+| Feature | Owner | Algorithm / data structure (must stay) | Classes (current location) |
+|---|---|---|---|
+| Web Crawler | all members, one provider each | BFS with a queue + hash set of seen URLs; robots.txt check | `crawl/OpenAICrawler` Abhinav Pandey, `crawl/GeminiCrawler` Shrijana Karki, `crawl/AnthropicCrawler` Nishan Giri, `crawl/ZaiCrawler` Aakriti Mainali, `crawl/XaiCrawler` Khem Raj Adhikari |
+| HTML Parser | each member parses their own site | hand-written tag scanning + `java.util.regex` (no HTML library) | `parse/OpenAIParser`, `parse/GeminiParser`, `parse/AnthropicParser`, `parse/ZaiParser`, `parse/XaiParser` (same owners as the crawlers) |
+| Spell Checking | Nishan Giri | Levenshtein edit distance (DP table, O(a·b)) + min heap for the best suggestions | `text/SpellChecker`, `text/EditDistance` |
+| Word Completion | Aakriti Mainali | trie with a count per word + heap for the most frequent completions | `text/Trie`, `text/WordCompleter` |
+| Frequency Count | Abhinav Pandey | KMP (LPS table) and Boyer-Moore (bad character + good suffix), both counting character comparisons | `text/FrequencyCounter`, `text/KMPMatcher`, `text/BoyerMoore`, `text/WholeWord` |
+| Search Frequency | Khem Raj Adhikari | hash map of counts, tree map for the top list, saved to a file | `search/SearchFrequency` |
+| Page Ranking | Shrijana Karki | keyword occurrence score, max heap, ties broken by number of distinct keywords | `rank/PageRanker` |
+| Inverted Indexing | Abhinav Pandey | hash map word → page → list of positions; phrase search by positions | `text/InvertedIndex`, `text/Tokenizer` |
+| Data Validation (regex) | Shrijana Karki | `java.util.regex` patterns | `regex/InputValidator` |
+| Finding Patterns (regex) | Aakriti Mainali | `java.util.regex` patterns | `regex/PatternExtractor` |
+| **Workload Cost Calculator** (main feature) | Nishan Giri | monthly cost formula + min heap for the cheapest models | `cost/Workload`, `cost/CostCalculator`, `cost/Recommender` |
+| Additional features: comparison, model card, warnings, free models | shared | plain filtering | currently methods in `app/Engine` |
+
+Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell checking, word completion, page ranking and the cost calculator.
+
+### Owners of code the proposal does not name
+
+- Shared crawler and parser tools (`WebCrawler`, `Fetcher`, `RobotsTxtChecker`, `Crawler`, `CrawlAll`, `HtmlCleaner`, `HtmlTable`, `PriceParser`, `Prices`): all five members, because the proposal gives Web Crawler and HTML Parser to "all members".
+- Additional features (catalog): shared. List the members who wrote each class.
+- Everything else (`Engine`, `DataStore`, `PriceHistory`, `ModelPrice`, `Page`, `Heap`, `ErrorDemo`, `Experiments`, CLI, api, `index.html`): keep the owner named in the file's current `// owner:` line.
+- Never guess an owner. If a new class has no clear owner, ask.
+
+## Commands
+
+Run from the repo root. Needs JDK 17+. Maven is not on this machine's PATH: always use the wrapper (`./mvnw`, `mvnw.cmd`). Do not ask the user to install anything. Add `-o` (offline) when the network is unavailable; the needed artifacts are cached in `~/.m2`.
+
+```sh
+./run.sh check                 # ./mvnw -q verify: builds core, cli, api and runs the build check (must pass after every change)
+./run.sh cli [member]          # CLI menu on the saved data
+./run.sh web                   # web app on http://localhost:8080
+```
+
+Windows: `run.bat check | cli | web`. Every module runs from its own folder, so the data folder is `../data` (also in `api/src/main/resources/application.properties`).
+
+## Strict rules
+
+### 1. Algorithms (the point of the course)
+- Every feature in the table above uses the algorithm listed there, written by us. Do not swap one in from a library.
+- Not allowed in feature code: `java.util.PriorityQueue` (use `util/Heap`), `Collections.sort` / `List.sort` / `Arrays.sort` in ranking, recommendation or completion (the heap does the ordering), `String.indexOf` / `contains` / regex in place of KMP or Boyer-Moore for frequency counting, any Levenshtein or fuzzy-match library, jsoup or any HTML parser library, Lucene or any search library.
+- Allowed as building blocks: JDK collections (`HashMap`, `HashSet`, `TreeMap`, `ArrayList`, `ArrayDeque`), `java.util.regex` (it *is* the algorithm for the two regex features and is fine for the parsers), `java.net.http.HttpClient`.
+- Keep the measurement hooks: `KMPMatcher.comparisons`, `BoyerMoore.comparisons`. The experiments and the UI show them.
+- A refactor must not change any algorithm's behaviour or complexity. Moving or renaming is fine; rewriting the logic is a separate, explicit task.
+
+### 2. Names stay within the project scope
+- Use the vocabulary of this project and the proposal: provider, model, price, tier, page, workload, token, prefix, suggestion, keyword, crawl, snapshot. A reader should know what the name means in TokenTally.
+- Feature classes keep the names that match the proposal and report (`SpellChecker`, `EditDistance`, `WordCompleter`, `Trie`, `KMPMatcher`, `BoyerMoore`, `InvertedIndex`, `PageRanker`, `SearchFrequency`, `InputValidator`, `PatternExtractor`, `CostCalculator`, `Recommender`, `Workload`). Do not rename them.
+- Do not rename any existing class unless a refactor phase requires it. Keep `Engine`, `CrawlAll`, `DataStore`, `Prices`.
+- No generic names: `Manager`, `Helper`, `Utils`, `Impl`, `Processor`, `Handler` (except Spring's required names), `Data`, `Info`, `Thing`, `Foo`, `temp`, `obj`, `stuff`, `result2`.
+- Variables in new or changed code get domain names (`price`, `page`, `workload`, `suggestion`, `prefix`). Short names are fine only for loop indexes and math (`i`, `j` in the DP table, `m`/`n` lengths).
+- No names, packages or concepts from outside this project (no `com.example`, no other apps' terms, no framework names we do not use). The base package is `tokentally`.
+- New classes introduced by the refactor are limited to: `Provider`, `Providers`, `Snapshot`, `SnapshotBuilder`, `SearchService`, `Catalog`, `PriceChecks`, `WorkloadParser`, `ApiErrors`, the per-feature controllers and CLI commands, and the request/response records. Anything else: ask first.
+
+### 3. Dependencies
+- `core` uses the JDK only. No third-party libraries, ever.
+- `api` uses only `spring-boot-starter-web`. `cli` depends only on `core`.
+- Build-only Maven plugins are fine (wrapper, exec, spring-boot). Ask before adding any runtime dependency.
+- Frontend: no npm, no Node, no CDN. Tailwind stays as the saved local `tailwind.js`.
+
+### 4. Testing
+- **No unit tests.** Do not add JUnit, Mockito, AssertJ or test classes per feature.
+- One simple build check is enough: a single class (target: `tokentally.BuildCheck`) that loads the saved data and calls every feature once. It prints `build check passed` or the failing feature and exits non-zero on failure. It must work offline and must never crawl.
+- The existing `TestRunner` stays as the safety net **during** the refactor and is replaced by `BuildCheck` in Phase 6.
+- After every change: the build compiles and the build check passes. Report failures with the real output.
+
+### 5. Authorship
+- Every class gets a Javadoc header with `@author` (one tag per owner, full names as in the team table):
+  ```java
+  /**
+   * Levenshtein edit distance with a dynamic programming table.
+   *
+   * @author Nishan Giri
+   */
+  ```
+- Owners come from the team table above, never from git history and never guessed.
+- Tags are added in Phase 6, after the refactor. Until then keep the existing `// owner:` lines and carry them with the file when it moves.
+- In `index.html` and other non-Java files, use a comment header (`<!-- @author ... -->`).
+
+### 6. Refactoring
+- Work on a branch (`refactor/architecture`), never directly on `main`.
+- Behaviour-preserving: same API URLs and JSON field names, same CLI menu options and output, same saved data format.
+- Move files with `git mv` so history follows them.
+- One phase at a time. The build and the check pass at the end of each phase.
+- Commit or push only when the user asks.
+
+### 7. Crawling and data
+- Be polite: robots.txt is always checked, at most 20 pages and depth 2 per provider, at least 400 ms between requests, the `TokenTallyBot` user agent.
+- Never crawl in the build check, at startup or during a refactor. Use the saved data.
+- Do not hand-edit `prices.csv`, `pages/` or `raw/`. They come from the crawl. `price_history.csv` is append-only.
+- A failed crawl must never wipe saved data (`CrawlAll` keeps old data when a fetch or parse finds nothing).
+
+### 8. Errors and input
+- Bad user input: throw `IllegalArgumentException` with a short plain sentence that says what to type instead (match the existing tone, e.g. `use 2M, 500K or 1,000,000`).
+- API: bad input returns 400 `{ "error": ..., "field": ... }`; anything else returns a short 500 message. Never send a stack trace to the user.
+- Frontend: escape every value with `esc()` before putting it in `innerHTML`.
+
+### 9. Style
+- Java 17. Records and switch expressions are fine. 4-space indent.
+- In new and changed code, prefer `private final` fields over public mutable fields.
+- Comments are short, lowercase and plain English, like the existing code. Javadoc only for the class header and public methods that need it.
+- Keep it simple. This is a course project that teammates must be able to read and explain in a demo.
+
+### 10. Out of scope
+- Ignore the `submission/` folder completely: do not read it, edit it, or refer to it.
+- Do not edit `docs/report/`, `docs/slides/` or `docs/proposal-group-10.pdf` unless asked.
+- Update `README.md` when structure, commands or ownership change.
+
+## Current layout (after Phase 0)
+
+```
+pom.xml, mvnw, mvnw.cmd, .mvn/   Maven parent (Spring Boot 3.3.5 parent for plugin versions), modules core, cli, api
+run.sh, run.bat                  check | cli | web
+data/                            saved crawl (prices.csv, pages/, raw/, price_history.csv)
+core/   plain Java, all features, no dependencies. src/main/java/tokentally/{app,crawl,parse,model,cost,text,rank,search,regex,util}
+        src/test/java/tokentally/TestRunner.java (runs in `verify` through exec-maven-plugin; surefire is skipped)
+cli/    tokentally/app/TokenTallyApp.java (menu; package not renamed yet)
+api/    Spring Boot, depends on the core jar. TokenTallyController (/api/*), static/index.html + tailwind.js
+```
+
+`app/Engine` is still the hub: it holds all loaded data in public fields and runs every feature.
+
+## Target architecture
+
+One feature = one package = one owner.
+
+```
+pom.xml, mvnw            parent build: modules core, cli, api
+data/                    saved crawl (moved from core/data), shared by cli and api
+core/  tokentally/
+       model/            ModelPrice, Page
+       crawler/          WebCrawler, Fetcher, RobotsTxtChecker, Crawler, CrawlAll
+       parser/           HtmlCleaner, HtmlTable, PriceParser, Prices
+       provider/         Provider (crawler + parser pair), Providers (the one registry)
+         openai/ gemini/ anthropic/ zai/ xai/   <Name>Crawler, <Name>Parser
+       index/            Tokenizer, InvertedIndex
+       frequency/        FrequencyCounter, KMPMatcher, BoyerMoore, WholeWord
+       spellcheck/       SpellChecker, EditDistance
+       completion/       Trie, WordCompleter
+       searchfrequency/  SearchFrequency
+       ranking/          PageRanker
+       validation/       InputValidator, PriceChecks
+       patterns/         PatternExtractor
+       cost/             Workload, WorkloadParser, CostCalculator, Recommender
+       catalog/          Catalog (compare, model card, free models, warnings)
+       search/           SearchService (combines index, spell check, ranking, search frequency)
+       storage/          DataStore, PriceHistory
+       util/             Heap
+       demo/             ErrorDemo, Experiments (kept for the demo, isolated)
+       app/              Engine (slim entry point), Snapshot, SnapshotBuilder
+       (test) BuildCheck
+cli/   tokentally/cli/   Menu + commands/ (one command class per feature)
+api/   tokentally/api/   ApiApplication, ApiErrors, one controller per feature area, dto/
+       static/           index.html + js/ (one module per tab) + tailwind.js
+```
+
+Design decisions:
+- **Immutable snapshot:** all loaded data (prices, pages, index, trie, spell checker, ranker) lives in one `Snapshot` that never changes. A recrawl builds a new one and swaps it in with an `AtomicReference`, so a request never sees half-old, half-new data.
+- **One provider registry:** `Providers` is the single list of crawler + parser pairs. No `switch` on provider names.
+- **One build:** a Maven parent with modules; `api` and `cli` depend on the `core` jar instead of compiling its source.
+- **Config:** one data folder setting, resolved to an absolute path at startup. If it is missing, stop with a clear message. Startup only reads: no crawl, no writes. Crawling and price history writes happen only when the user asks for a crawl.
+- **One workload parser:** `WorkloadParser` (uses `InputValidator`) is the only place that turns form text into a `Workload`. CLI and api both use it.
+
+## Refactor plan
+
+| Phase | Work |
+|---|---|
+| 0 | Branch. Parent pom + Maven wrapper, modules core/cli/api, `data/` to the root. TestRunner still runs. |
+| 1 | `git mv` into the feature packages, add `Provider`/`Providers`. Moves and imports only. |
+| 2 | Split `Engine` into `Snapshot`, `SnapshotBuilder`, `SearchService`, `Catalog`, `PriceChecks`; slim `Engine`. Config and startup fixes. |
+| 3 | api: per-feature controllers, request/response records, `ApiErrors`, `WorkloadParser`. Same URLs and JSON. |
+| 4 | cli: `Menu` + per-feature commands. Same options and output. |
+| 5 | Frontend: split `index.html` into per-tab JS modules. |
+| 6 | Replace `TestRunner` with `BuildCheck`, add Javadoc `@author` headers, update README. |
+
+Feature-level fixes (for example the cost calculator ignoring the request size when the minimum context is blank, `cost/Recommender.java` line 36) come after the refactor, as separate tasks.

@@ -6,7 +6,9 @@ dist/
 .idea/
 *.iml
 .vscode/
-core/data/search_history.txt
+data/search_history.txt
+.project
+.classpath
 .claude/
 bin/
 .settings/

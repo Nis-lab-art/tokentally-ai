@@ -50,7 +50,7 @@ public class TestRunner {
     static String current = "";
 
     public static void main(String[] args) throws Exception {
-        String data = args.length > 0 ? args[0] : "data";
+        String data = args.length > 0 ? args[0] : "../data";
 
         run("heap keeps order", TestRunner::heap);
         run("robots.txt rules", TestRunner::robots);

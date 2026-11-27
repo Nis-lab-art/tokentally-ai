@@ -1,0 +1,24 @@
+#!/bin/sh
+# build and run TokenTally AI (mac and linux)
+#   ./run.sh cli [member]   menu on the saved data, member = nishan, abhinav, shrijana, aakriti or khem
+#   ./run.sh web            web page on http://localhost:8080
+#   ./run.sh check          build everything and run the build check
+cd "$(dirname "$0")"
+case "$1" in
+    cli)
+        shift
+        ./mvnw -q package || exit 1
+        cd cli && exec java -cp ../core/target/classes:target/classes tokentally.app.TokenTallyApp ../data "$@"
+        ;;
+    web)
+        ./mvnw -q package || exit 1
+        cd api && exec java -jar target/tokentally-api-1.0.jar
+        ;;
+    check)
+        ./mvnw -q verify
+        ;;
+    *)
+        echo "use: ./run.sh cli [member] | web | check"
+        exit 1
+        ;;
+esac
