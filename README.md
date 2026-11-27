@@ -389,7 +389,7 @@ Every feature has its own package in `core/src/main/java/tokentally`:
 | inverted indexing | `index/InvertedIndex`, `index/Tokenizer` |
 | data validation | `validation/InputValidator` |
 | finding patterns | `patterns/PatternExtractor` |
-| cost calculator | `cost/Workload`, `cost/Recommender`, `cost/CostCalculator` |
+| cost calculator | `cost/Workload`, `cost/WorkloadParser` (form text to a workload), `cost/Recommender`, `cost/CostCalculator` |
 | price history | `storage/PriceHistory` |
 | saved data | `storage/DataStore` |
 | error handling demo and experiments | `demo/ErrorDemo`, `demo/Experiments` |
@@ -398,3 +398,4 @@ Every feature has its own package in `core/src/main/java/tokentally`:
 | price checks on crawled data | `validation/PriceChecks` |
 | loaded data | `app/Snapshot` (everything built from one load or crawl), `app/SnapshotBuilder` |
 | menu | `cli/.../app/TokenTallyApp`, `app/Engine` (entry point that hands each request to its feature) |
+| web api (`api/src/main/java/tokentally/api`) | one controller per tab: `CostController`, `SearchController`, `CatalogController`, `HistoryController`, `InsightsController`, `DemoController`; `ApiErrors` turns every error into a short message; `dto/` has the request and response records |

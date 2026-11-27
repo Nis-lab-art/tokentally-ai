@@ -6,7 +6,7 @@ Read this whole file before changing code. The rules in "Strict rules" are not o
 
 ## Status
 
-A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phases 0, 1 and 2 are done**; Phases 3 to 6 are not started. Check `git log` and the tree before you assume a phase is finished.
+A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phases 0 to 3 are done**; Phases 4 to 6 are not started. Check `git log` and the tree before you assume a phase is finished.
 
 ## Team and assigned features (from the project proposal)
 
@@ -34,7 +34,7 @@ Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell c
 - Shared crawler and parser tools (`WebCrawler`, `Fetcher`, `RobotsTxtChecker`, `Crawler`, `CrawlAll`, `HtmlCleaner`, `HtmlTable`, `PriceParser`, `Prices`, `Provider`, `Providers`): all five members, because the proposal gives Web Crawler and HTML Parser to "all members".
 - Additional features (catalog): shared. List the members who wrote each class.
 - Everything else (`Engine`, `DataStore`, `PriceHistory`, `ModelPrice`, `Page`, `Heap`, `ErrorDemo`, `Experiments`, CLI, api, `index.html`): keep the owner named in the file's current `// owner:` line.
-- Classes split out of another class carry that class's owner: `Snapshot`, `SnapshotBuilder`, `SearchService`, `Catalog` came from `Engine` (Abhinav Pandey). Exception: `PriceChecks` is part of the Data Validation feature (Shrijana Karki).
+- Classes split out of another class carry that class's owner: `Snapshot`, `SnapshotBuilder`, `SearchService`, `Catalog` came from `Engine` (Abhinav Pandey); the api controllers, `ApiErrors` and the `dto/` records came from the old `TokenTallyController` (Abhinav Pandey, Nishan Giri). Exceptions, because they belong to a proposal feature: `PriceChecks` (Data Validation, Shrijana Karki) and `WorkloadParser` (Workload Cost Calculator, Nishan Giri).
 - Never guess an owner. If a new class has no clear owner, ask.
 
 ## Commands
@@ -122,7 +122,7 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
 - Do not edit `docs/report/`, `docs/slides/` or `docs/proposal-group-10.pdf` unless asked.
 - Update `README.md` when structure, commands or ownership change.
 
-## Current layout (after Phase 2)
+## Current layout (after Phase 3)
 
 ```
 pom.xml, mvnw, mvnw.cmd, .mvn/   Maven parent (Spring Boot 3.3.5 parent for plugin versions), modules core, cli, api
@@ -134,12 +134,20 @@ core/   plain Java, all features, no dependencies. src/main/java/tokentally/
           search(SearchService) catalog(Catalog) app(Engine, Snapshot, SnapshotBuilder)
         src/test/java/tokentally/TestRunner.java (runs in `verify` through exec-maven-plugin; surefire is skipped)
 cli/    tokentally/app/TokenTallyApp.java (menu; package not renamed yet)
-api/    Spring Boot, depends on the core jar. TokenTallyController (/api/*), static/index.html + tailwind.js
+api/    Spring Boot, depends on the core jar. tokentally/api/
+          ApiApplication, ApiErrors (@RestControllerAdvice for tokentally.api only)
+          CostController (/recommend), SearchController (/search /complete /frequency /top-searches),
+          CatalogController (/models /models/{id} /compare /free /warnings), HistoryController (/history/*),
+          InsightsController (/stats /pages /patterns /problems /crawl), DemoController (/error-demo /experiments)
+          dto/ RecommendRequest, Stats, PageLink, TopSearch, ErrorMessage
+        static/index.html + tailwind.js
 ```
 
 `provider/Providers` is the one registry; it holds a parser constructor (not an instance) because `GeminiParser` keeps state while it parses. `app/Engine` is a slim entry point. All loaded data lives in one `Snapshot` record held in an `AtomicReference`; read it with `engine.snapshot()` once per request and use that one object. `recrawl()` is `synchronized` and swaps in a new snapshot only when it is complete. `Engine` has no public fields: use `snapshot()`, `store()`, `searches()`, `history()`. `load()` only reads (no crawl, no writes) and throws `IllegalStateException` with the absolute data path when data is missing. Only `CrawlAll.run` writes `price_history.csv`.
 
-Known leftover: `TokenTallyController.pages()` and `topSearches()` build JSON with `Map.of`, so key order changes between runs (content is the same). Phase 3 response records fix it.
+Calculator form text becomes a `Workload` only through `cost/WorkloadParser` (its `FieldProblem` carries the form field name; `ApiErrors` puts it in the 400 answer). The api uses it; the CLI calculator still has its own prompts and messages until Phase 4. Controllers that build their own JSON use the `dto/` records; the others return core objects (`ModelPrice`, `Recommender.Pick`, `SearchService.SearchResult`, ...) so the JSON stays exactly as before.
+
+`docs/report/report.md` (lines 266-267) still names `TokenTallyController`. Do not edit it unless the user asks.
 
 ## Target architecture
 
