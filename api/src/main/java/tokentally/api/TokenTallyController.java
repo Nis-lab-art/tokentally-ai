@@ -18,14 +18,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import tokentally.app.Engine;
-import tokentally.app.ErrorDemo;
-import tokentally.app.Experiments;
 import tokentally.cost.Recommender;
 import tokentally.cost.Workload;
+import tokentally.demo.ErrorDemo;
+import tokentally.demo.Experiments;
+import tokentally.frequency.FrequencyCounter;
 import tokentally.model.ModelPrice;
 import tokentally.model.Page;
-import tokentally.regex.InputValidator;
-import tokentally.text.FrequencyCounter;
+import tokentally.validation.InputValidator;
 
 // owner: Abhinav Pandey, Nishan Giri
 // web requests to the engine

@@ -370,18 +370,23 @@ Every time the data is loaded or crawled, `data/price_history.csv` gets a new li
 
 ## Where each feature lives
 
+Every feature has its own package in `core/src/main/java/tokentally`:
+
 | Feature | Files |
 |---|---|
-| web crawler | `crawl/WebCrawler`, `crawl/*Crawler`, `crawl/RobotsTxtChecker`, `crawl/Fetcher` |
-| html parser | `parse/HtmlCleaner`, `parse/*Parser` |
-| spell checking | `text/SpellChecker`, `text/EditDistance` |
-| word completion | `text/Trie`, `text/WordCompleter` |
-| frequency count | `text/FrequencyCounter`, `text/BoyerMoore`, `text/KMPMatcher` |
-| search frequency | `search/SearchFrequency` |
-| page ranking | `rank/PageRanker`, `util/Heap` |
-| inverted indexing | `text/InvertedIndex` |
-| data validation | `regex/InputValidator` |
-| finding patterns | `regex/PatternExtractor` |
+| web crawler | `crawler/WebCrawler`, `crawler/Fetcher`, `crawler/RobotsTxtChecker`, `crawler/CrawlAll`, `provider/<name>/*Crawler` |
+| html parser | `parser/HtmlCleaner`, `parser/HtmlTable`, `provider/<name>/*Parser` |
+| providers | `provider/Providers` (the one list of crawler and parser pairs), `provider/openai`, `gemini`, `anthropic`, `zai`, `xai` |
+| spell checking | `spellcheck/SpellChecker`, `spellcheck/EditDistance` |
+| word completion | `completion/Trie`, `completion/WordCompleter` |
+| frequency count | `frequency/FrequencyCounter`, `frequency/BoyerMoore`, `frequency/KMPMatcher` |
+| search frequency | `searchfrequency/SearchFrequency` |
+| page ranking | `ranking/PageRanker`, `util/Heap` |
+| inverted indexing | `index/InvertedIndex`, `index/Tokenizer` |
+| data validation | `validation/InputValidator` |
+| finding patterns | `patterns/PatternExtractor` |
 | cost calculator | `cost/Workload`, `cost/Recommender`, `cost/CostCalculator` |
-| price history | `app/PriceHistory` |
-| menu | `app/TokenTallyApp`, `app/Engine` |
+| price history | `storage/PriceHistory` |
+| saved data | `storage/DataStore` |
+| error handling demo and experiments | `demo/ErrorDemo`, `demo/Experiments` |
+| menu | `cli/.../app/TokenTallyApp`, `app/Engine` |

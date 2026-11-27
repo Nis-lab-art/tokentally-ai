@@ -6,24 +6,24 @@ Read this whole file before changing code. The rules in "Strict rules" are not o
 
 ## Status
 
-A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phase 0 is done**; Phases 1 to 6 are not started. Check `git log` and the tree before you assume a phase is finished.
+A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phases 0 and 1 are done**; Phases 2 to 6 are not started. Check `git log` and the tree before you assume a phase is finished.
 
 ## Team and assigned features (from the project proposal)
 
 These are the source of truth for ownership. The **algorithm column is a contract**: do not replace it with a library call or a different algorithm.
 
-| Feature | Owner | Algorithm / data structure (must stay) | Classes (current location) |
+| Feature | Owner | Algorithm / data structure (must stay) | Classes (package under `core/src/main/java/tokentally`) |
 |---|---|---|---|
-| Web Crawler | all members, one provider each | BFS with a queue + hash set of seen URLs; robots.txt check | `crawl/OpenAICrawler` Abhinav Pandey, `crawl/GeminiCrawler` Shrijana Karki, `crawl/AnthropicCrawler` Nishan Giri, `crawl/ZaiCrawler` Aakriti Mainali, `crawl/XaiCrawler` Khem Raj Adhikari |
-| HTML Parser | each member parses their own site | hand-written tag scanning + `java.util.regex` (no HTML library) | `parse/OpenAIParser`, `parse/GeminiParser`, `parse/AnthropicParser`, `parse/ZaiParser`, `parse/XaiParser` (same owners as the crawlers) |
-| Spell Checking | Nishan Giri | Levenshtein edit distance (DP table, O(a·b)) + min heap for the best suggestions | `text/SpellChecker`, `text/EditDistance` |
-| Word Completion | Aakriti Mainali | trie with a count per word + heap for the most frequent completions | `text/Trie`, `text/WordCompleter` |
-| Frequency Count | Abhinav Pandey | KMP (LPS table) and Boyer-Moore (bad character + good suffix), both counting character comparisons | `text/FrequencyCounter`, `text/KMPMatcher`, `text/BoyerMoore`, `text/WholeWord` |
-| Search Frequency | Khem Raj Adhikari | hash map of counts, tree map for the top list, saved to a file | `search/SearchFrequency` |
-| Page Ranking | Shrijana Karki | keyword occurrence score, max heap, ties broken by number of distinct keywords | `rank/PageRanker` |
-| Inverted Indexing | Abhinav Pandey | hash map word → page → list of positions; phrase search by positions | `text/InvertedIndex`, `text/Tokenizer` |
-| Data Validation (regex) | Shrijana Karki | `java.util.regex` patterns | `regex/InputValidator` |
-| Finding Patterns (regex) | Aakriti Mainali | `java.util.regex` patterns | `regex/PatternExtractor` |
+| Web Crawler | all members, one provider each | BFS with a queue + hash set of seen URLs; robots.txt check | `provider/openai/OpenAICrawler` Abhinav Pandey, `provider/gemini/GeminiCrawler` Shrijana Karki, `provider/anthropic/AnthropicCrawler` Nishan Giri, `provider/zai/ZaiCrawler` Aakriti Mainali, `provider/xai/XaiCrawler` Khem Raj Adhikari |
+| HTML Parser | each member parses their own site | hand-written tag scanning + `java.util.regex` (no HTML library) | `provider/<name>/<Name>Parser`, next to each crawler (same owners as the crawlers) |
+| Spell Checking | Nishan Giri | Levenshtein edit distance (DP table, O(a·b)) + min heap for the best suggestions | `spellcheck/SpellChecker`, `spellcheck/EditDistance` |
+| Word Completion | Aakriti Mainali | trie with a count per word + heap for the most frequent completions | `completion/Trie`, `completion/WordCompleter` |
+| Frequency Count | Abhinav Pandey | KMP (LPS table) and Boyer-Moore (bad character + good suffix), both counting character comparisons | `frequency/FrequencyCounter`, `frequency/KMPMatcher`, `frequency/BoyerMoore`, `frequency/WholeWord` |
+| Search Frequency | Khem Raj Adhikari | hash map of counts, tree map for the top list, saved to a file | `searchfrequency/SearchFrequency` |
+| Page Ranking | Shrijana Karki | keyword occurrence score, max heap, ties broken by number of distinct keywords | `ranking/PageRanker` |
+| Inverted Indexing | Abhinav Pandey | hash map word → page → list of positions; phrase search by positions | `index/InvertedIndex`, `index/Tokenizer` |
+| Data Validation (regex) | Shrijana Karki | `java.util.regex` patterns | `validation/InputValidator` |
+| Finding Patterns (regex) | Aakriti Mainali | `java.util.regex` patterns | `patterns/PatternExtractor` |
 | **Workload Cost Calculator** (main feature) | Nishan Giri | monthly cost formula + min heap for the cheapest models | `cost/Workload`, `cost/CostCalculator`, `cost/Recommender` |
 | Additional features: comparison, model card, warnings, free models | shared | plain filtering | currently methods in `app/Engine` |
 
@@ -31,7 +31,7 @@ Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell c
 
 ### Owners of code the proposal does not name
 
-- Shared crawler and parser tools (`WebCrawler`, `Fetcher`, `RobotsTxtChecker`, `Crawler`, `CrawlAll`, `HtmlCleaner`, `HtmlTable`, `PriceParser`, `Prices`): all five members, because the proposal gives Web Crawler and HTML Parser to "all members".
+- Shared crawler and parser tools (`WebCrawler`, `Fetcher`, `RobotsTxtChecker`, `Crawler`, `CrawlAll`, `HtmlCleaner`, `HtmlTable`, `PriceParser`, `Prices`, `Provider`, `Providers`): all five members, because the proposal gives Web Crawler and HTML Parser to "all members".
 - Additional features (catalog): shared. List the members who wrote each class.
 - Everything else (`Engine`, `DataStore`, `PriceHistory`, `ModelPrice`, `Page`, `Heap`, `ErrorDemo`, `Experiments`, CLI, api, `index.html`): keep the owner named in the file's current `// owner:` line.
 - Never guess an owner. If a new class has no clear owner, ask.
@@ -120,19 +120,21 @@ Windows: `run.bat check | cli | web`. Every module runs from its own folder, so 
 - Do not edit `docs/report/`, `docs/slides/` or `docs/proposal-group-10.pdf` unless asked.
 - Update `README.md` when structure, commands or ownership change.
 
-## Current layout (after Phase 0)
+## Current layout (after Phase 1)
 
 ```
 pom.xml, mvnw, mvnw.cmd, .mvn/   Maven parent (Spring Boot 3.3.5 parent for plugin versions), modules core, cli, api
 run.sh, run.bat                  check | cli | web
 data/                            saved crawl (prices.csv, pages/, raw/, price_history.csv)
-core/   plain Java, all features, no dependencies. src/main/java/tokentally/{app,crawl,parse,model,cost,text,rank,search,regex,util}
+core/   plain Java, all features, no dependencies. src/main/java/tokentally/
+          model crawler parser provider(+openai gemini anthropic zai xai) index frequency spellcheck
+          completion searchfrequency ranking validation patterns cost storage util demo app(Engine)
         src/test/java/tokentally/TestRunner.java (runs in `verify` through exec-maven-plugin; surefire is skipped)
 cli/    tokentally/app/TokenTallyApp.java (menu; package not renamed yet)
 api/    Spring Boot, depends on the core jar. TokenTallyController (/api/*), static/index.html + tailwind.js
 ```
 
-`app/Engine` is still the hub: it holds all loaded data in public fields and runs every feature.
+`provider/Providers` is the one registry; it holds a parser constructor (not an instance) because `GeminiParser` keeps state while it parses. `app/Engine` is still the hub: it holds all loaded data in public fields and runs every feature. `search/`, `catalog/` and `Snapshot` do not exist yet (Phase 2).
 
 ## Target architecture
 

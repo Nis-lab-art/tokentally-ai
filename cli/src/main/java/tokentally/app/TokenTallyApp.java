@@ -6,12 +6,15 @@ import java.util.Scanner;
 import tokentally.cost.CostCalculator;
 import tokentally.cost.Recommender;
 import tokentally.cost.Workload;
+import tokentally.demo.ErrorDemo;
+import tokentally.demo.Experiments;
+import tokentally.frequency.FrequencyCounter;
 import tokentally.model.ModelPrice;
-import tokentally.parse.HtmlCleaner;
-import tokentally.rank.PageRanker;
-import tokentally.regex.InputValidator;
-import tokentally.text.FrequencyCounter;
-import tokentally.text.SpellChecker;
+import tokentally.parser.HtmlCleaner;
+import tokentally.ranking.PageRanker;
+import tokentally.spellcheck.SpellChecker;
+import tokentally.storage.PriceHistory;
+import tokentally.validation.InputValidator;
 
 // owner: Aakriti Mainali
 // command line menu
