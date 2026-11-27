@@ -1,5 +1,6 @@
 package tokentally.crawler;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 import tokentally.model.ModelPrice;
@@ -7,6 +8,7 @@ import tokentally.model.Page;
 import tokentally.provider.Provider;
 import tokentally.provider.Providers;
 import tokentally.storage.DataStore;
+import tokentally.storage.PriceHistory;
 
 // owner: Aakriti Mainali
 // runs all crawlers
@@ -46,6 +48,9 @@ public class CrawlAll {
         ArrayList<ModelPrice> prices = parseSaved(store);
         store.savePrices(prices);
         log.add("parsed " + prices.size() + " model prices");
+        // only a crawl writes the price history, loading never does
+        int moved = new PriceHistory(store.folder()).record(LocalDate.now().toString(), prices);
+        log.add("price history: " + moved + " new or changed price lines");
         return log;
     }
 

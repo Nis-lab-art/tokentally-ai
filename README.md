@@ -52,7 +52,7 @@ crawler (queue + hash set) -> html cleaner -> parser per provider
 | data validation | regex checks for search words, token amounts (2M, 500K), percents and money, and sanity checks on crawled prices | regex |
 | finding patterns | regex finds prices, context sizes, dated prices, long context limits, model ids and free offers | regex |
 | cost calculator | monthly cost = days x (uncached input x input price + cached input x cached price + output x output price) / 1 million, long prices when one request is big enough, batch or flex tiers only when batch is fine | min heap, O(n log n) |
-| price history | every load or crawl writes a dated line to `data/price_history.csv` when a price is new or different | append only log, hash map of last prices |
+| price history | every crawl writes a dated line to `data/price_history.csv` when a price is new or different | append only log, hash map of last prices |
 
 ### The menu and what it prints
 
@@ -350,6 +350,7 @@ From the top folder of the repo. Mac or Linux:
 ./run.sh cli               # menu
 ./run.sh check             # build everything and run all checks
 ./run.sh web               # web page on http://localhost:8080
+./run.sh crawl             # crawl the five pricing sites again (about a minute)
 ```
 
 Windows (command prompt, needs the jdk on the path):
@@ -358,15 +359,18 @@ Windows (command prompt, needs the jdk on the path):
 run.bat cli                & menu
 run.bat check              & build everything and run all checks
 run.bat web                & web page on http://localhost:8080
+run.bat crawl              & crawl the five pricing sites again
 ```
 
 If port 8080 is busy, set another port first: `SERVER_PORT=8090 ./run.sh web` (on Windows: `set SERVER_PORT=8090` first).
 
 The web page needs no internet, the back end works offline with the saved data. Only the crawl and the first Maven download need internet.
 
+Starting the menu or the web page only reads the saved data, it never crawls and never writes a file. If the `data` folder is missing it stops with a message that says where it looked. A crawl (menu option 12, the "Crawl the live pages again" button or `./run.sh crawl`) is the only thing that changes the saved data. While a crawl runs, searches keep using the old data, the new data is switched in at once when the crawl is done.
+
 ## Price history
 
-Every time the data is loaded or crawled, `data/price_history.csv` gets a new line for each price that is new or different. The first line of a model is its first price, the next lines are changes. The menu (option 13) and the "Price history" tab show what moved and by how many percent. Crawl again on another day to see real changes.
+Every time the data is crawled, `data/price_history.csv` gets a new line for each price that is new or different. The first line of a model is its first price, the next lines are changes. The menu (option 13) and the "Price history" tab show what moved and by how many percent. Crawl again on another day to see real changes.
 
 ## Where each feature lives
 
@@ -389,4 +393,8 @@ Every feature has its own package in `core/src/main/java/tokentally`:
 | price history | `storage/PriceHistory` |
 | saved data | `storage/DataStore` |
 | error handling demo and experiments | `demo/ErrorDemo`, `demo/Experiments` |
-| menu | `cli/.../app/TokenTallyApp`, `app/Engine` |
+| search (spell check + ranking + search count together) | `search/SearchService` |
+| comparison, model card, free models, warnings | `catalog/Catalog` |
+| price checks on crawled data | `validation/PriceChecks` |
+| loaded data | `app/Snapshot` (everything built from one load or crawl), `app/SnapshotBuilder` |
+| menu | `cli/.../app/TokenTallyApp`, `app/Engine` (entry point that hands each request to its feature) |

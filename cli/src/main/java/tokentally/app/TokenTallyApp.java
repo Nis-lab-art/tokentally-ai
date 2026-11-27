@@ -12,6 +12,7 @@ import tokentally.frequency.FrequencyCounter;
 import tokentally.model.ModelPrice;
 import tokentally.parser.HtmlCleaner;
 import tokentally.ranking.PageRanker;
+import tokentally.search.SearchService;
 import tokentally.spellcheck.SpellChecker;
 import tokentally.storage.PriceHistory;
 import tokentally.validation.InputValidator;
@@ -73,8 +74,8 @@ public class TokenTallyApp {
             System.out.println("could not load the data: " + e.getMessage());
             return;
         }
-        System.out.println("TokenTally AI  |  " + engine.prices.size() + " model prices  |  "
-                + engine.pages.size() + " pages  |  " + engine.index.words().size() + " words");
+        System.out.println("TokenTally AI  |  " + engine.snapshot().prices().size() + " model prices  |  "
+                + engine.snapshot().pages().size() + " pages  |  " + engine.snapshot().index().words().size() + " words");
         // optional member name
         new TokenTallyApp(engine, args.length > 1 ? args[1] : "").loop();
     }
@@ -138,7 +139,7 @@ public class TokenTallyApp {
     }
 
     private void search() {
-        Engine.SearchResult r = engine.search(ask("search for"));
+        SearchService.SearchResult r = engine.search(ask("search for"));
         System.out.println("searched " + r.timesSearched + " time(s) so far");
         for (String w : r.unknownWords) {
             ArrayList<SpellChecker.Suggestion> s = r.suggestions.get(w);
@@ -183,17 +184,17 @@ public class TokenTallyApp {
     private void frequency() {
         String word = ask("word");
         System.out.println("pages:");
-        for (int i = 0; i < engine.pages.size(); i++) {
-            System.out.printf("%2d  %s%n", i + 1, engine.pages.get(i).url);
+        for (int i = 0; i < engine.snapshot().pages().size(); i++) {
+            System.out.printf("%2d  %s%n", i + 1, engine.snapshot().pages().get(i).url);
         }
         String pick = ask("page number (enter for all pages)");
         String url = null;
         if (!pick.isBlank()) {
-            int n = InputValidator.choice(pick, engine.pages.size());
+            int n = InputValidator.choice(pick, engine.snapshot().pages().size());
             if (n == -1) {
                 throw new IllegalArgumentException("no page " + pick);
             }
-            url = engine.pages.get(n - 1).url;
+            url = engine.snapshot().pages().get(n - 1).url;
         }
         ArrayList<FrequencyCounter.Result> list = engine.frequency(word, url);
         int total = 0;
@@ -206,7 +207,7 @@ public class TokenTallyApp {
     }
 
     private void topSearches() {
-        ArrayList<Object[]> top = engine.searches.top(10);
+        ArrayList<Object[]> top = engine.searches().top(10);
         if (top.isEmpty()) {
             System.out.println("nothing searched yet");
         }
@@ -311,11 +312,11 @@ public class TokenTallyApp {
         String pick = ask("page number from option 3's list (enter for all pages)");
         String url = null;
         if (!pick.isBlank()) {
-            int n = InputValidator.choice(pick, engine.pages.size());
+            int n = InputValidator.choice(pick, engine.snapshot().pages().size());
             if (n == -1) {
                 throw new IllegalArgumentException("no page " + pick);
             }
-            url = engine.pages.get(n - 1).url;
+            url = engine.snapshot().pages().get(n - 1).url;
         }
         engine.patterns(url).forEach((kind, found) -> {
             System.out.println(kind + " (" + found.size() + " different):");
@@ -333,7 +334,7 @@ public class TokenTallyApp {
     private void dataCheck() {
         var probs = engine.dataProblems();
         if (probs.isEmpty()) {
-            System.out.println("all " + engine.prices.size() + " prices passed the checks");
+            System.out.println("all " + engine.snapshot().prices().size() + " prices passed the checks");
         }
         probs.forEach((k, v) -> System.out.println(k + ": " + String.join(", ", v)));
     }
@@ -346,13 +347,13 @@ public class TokenTallyApp {
     }
 
     private void priceHistory() throws Exception {
-        ArrayList<PriceHistory.Change> changes = engine.history.changes();
-        int lines = engine.history.load().size();
+        ArrayList<PriceHistory.Change> changes = engine.history().changes();
+        int lines = engine.history().load().size();
         System.out.println(lines + " price lines in the log, " + changes.size() + " price changes");
         if (changes.isEmpty()) {
             System.out.println("no price has changed yet, crawl again later to see changes");
         }
-        for (PriceHistory.Entry e : engine.history.added()) {
+        for (PriceHistory.Entry e : engine.history().added()) {
             System.out.printf("   %s  new  %-10s %-30s %-9s input %s  output %s%n", e.date, e.provider, e.model, e.tier,
                 ModelPrice.money(e.input), ModelPrice.money(e.output));
         }
@@ -373,11 +374,11 @@ public class TokenTallyApp {
         if (!InputValidator.searchWord(word)) {
             throw new IllegalArgumentException("use letters, digits, dots and dashes only (max 60 chars)");
         }
-        if (engine.spell.isKnown(word)) {
-            System.out.println("\"" + word + "\" is spelled right, it is in the pages " + engine.index.total(word.toLowerCase()) + " time(s)");
+        if (engine.snapshot().spell().isKnown(word)) {
+            System.out.println("\"" + word + "\" is spelled right, it is in the pages " + engine.snapshot().index().total(word.toLowerCase()) + " time(s)");
             return;
         }
-        ArrayList<SpellChecker.Suggestion> s = engine.spell.suggest(word, 5);
+        ArrayList<SpellChecker.Suggestion> s = engine.snapshot().spell().suggest(word, 5);
         if (s.isEmpty()) {
             System.out.println("\"" + word + "\" is not in the pages and nothing is within 2 edits of it");
         }
@@ -391,12 +392,12 @@ public class TokenTallyApp {
         if (!InputValidator.searchWord(word)) {
             throw new IllegalArgumentException("use letters, digits, dots and dashes only (max 60 chars)");
         }
-        var postings = engine.index.postings(word);
+        var postings = engine.snapshot().index().postings(word);
         if (postings.isEmpty()) {
             System.out.println("\"" + word + "\" is on no page");
             return;
         }
-        System.out.println("\"" + word + "\" is on " + postings.size() + " page(s), " + engine.index.total(word) + " time(s) in all");
+        System.out.println("\"" + word + "\" is on " + postings.size() + " page(s), " + engine.snapshot().index().total(word) + " time(s) in all");
         postings.entrySet().stream()
             .sorted((a, b) -> b.getValue().size() - a.getValue().size())
             .limit(8)

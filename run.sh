@@ -3,8 +3,13 @@
 #   ./run.sh cli [member]   menu on the saved data, member = nishan, abhinav, shrijana, aakriti or khem
 #   ./run.sh web            web page on http://localhost:8080
 #   ./run.sh check          build everything and run the build check
+#   ./run.sh crawl          crawl the five pricing sites again (needs internet, about a minute)
 cd "$(dirname "$0")"
 case "$1" in
+    crawl)
+        ./mvnw -q package || exit 1
+        cd core && exec java -cp target/classes tokentally.crawler.CrawlAll ../data
+        ;;
     cli)
         shift
         ./mvnw -q package || exit 1
@@ -18,7 +23,7 @@ case "$1" in
         ./mvnw -q verify
         ;;
     *)
-        echo "use: ./run.sh cli [member] | web | check"
+        echo "use: ./run.sh cli [member] | web | check | crawl"
         exit 1
         ;;
 esac

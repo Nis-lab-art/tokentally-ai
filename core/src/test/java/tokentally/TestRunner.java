@@ -33,6 +33,7 @@ import tokentally.provider.openai.OpenAIParser;
 import tokentally.provider.xai.XaiParser;
 import tokentally.provider.zai.ZaiParser;
 import tokentally.ranking.PageRanker;
+import tokentally.search.SearchService;
 import tokentally.searchfrequency.SearchFrequency;
 import tokentally.spellcheck.EditDistance;
 import tokentally.spellcheck.SpellChecker;
@@ -634,11 +635,11 @@ public class TestRunner {
         Engine e = new Engine(copy.toString());
         e.load();
         long loadMs = (System.nanoTime() - t0) / 1_000_000;
-        check(e.pages.size() >= 40 && e.index.words().size() > 1000, "index built from saved pages");
+        check(e.snapshot().pages().size() >= 40 && e.snapshot().index().words().size() > 1000, "index built from saved pages");
         check(loadMs < 5000, "load and index in under 5 seconds (" + loadMs + " ms)");
 
         long t1 = System.nanoTime();
-        Engine.SearchResult r = e.search("gemnii pricing");
+        SearchService.SearchResult r = e.search("gemnii pricing");
         long searchMs = (System.nanoTime() - t1) / 1_000_000;
         check(r.unknownWords.contains("gemnii") && r.suggestions.get("gemnii").get(0).word.equals("gemini"), "spell suggestion in search");
         check(!r.pages.isEmpty() && r.timesSearched == 1, "ranked pages and search counted");

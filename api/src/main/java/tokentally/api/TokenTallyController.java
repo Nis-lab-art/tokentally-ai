@@ -25,6 +25,7 @@ import tokentally.demo.Experiments;
 import tokentally.frequency.FrequencyCounter;
 import tokentally.model.ModelPrice;
 import tokentally.model.Page;
+import tokentally.search.SearchService;
 import tokentally.validation.InputValidator;
 
 // owner: Abhinav Pandey, Nishan Giri
@@ -42,15 +43,15 @@ public class TokenTallyController {
     @GetMapping("/stats")
     public Map<String, Object> stats() {
         Map<String, Object> m = new LinkedHashMap<>();
-        m.put("prices", engine.prices.size());
-        m.put("pages", engine.pages.size());
-        m.put("words", engine.index.words().size());
-        m.put("searches", engine.searches.size());
+        m.put("prices", engine.snapshot().prices().size());
+        m.put("pages", engine.snapshot().pages().size());
+        m.put("words", engine.snapshot().index().words().size());
+        m.put("searches", engine.searches().size());
         return m;
     }
 
     @GetMapping("/search")
-    public Engine.SearchResult search(@RequestParam String q) {
+    public SearchService.SearchResult search(@RequestParam String q) {
         return engine.search(q);
     }
 
@@ -67,7 +68,7 @@ public class TokenTallyController {
     @GetMapping("/top-searches")
     public ArrayList<Map<String, Object>> topSearches() {
         ArrayList<Map<String, Object>> out = new ArrayList<>();
-        for (Object[] t : engine.searches.top(10)) {
+        for (Object[] t : engine.searches().top(10)) {
             out.add(Map.of("word", t[0], "count", t[1]));
         }
         return out;
@@ -76,7 +77,7 @@ public class TokenTallyController {
     @GetMapping("/pages")
     public ArrayList<Map<String, String>> pages() {
         ArrayList<Map<String, String>> out = new ArrayList<>();
-        for (Page p : engine.pages) {
+        for (Page p : engine.snapshot().pages()) {
             out.add(Map.of("provider", p.provider, "url", p.url, "title", p.title));
         }
         return out;
@@ -163,18 +164,18 @@ public class TokenTallyController {
     // price changes
     @GetMapping("/history/changes")
     public Object historyChanges() throws Exception {
-        return engine.history.changes();
+        return engine.history().changes();
     }
 
     // new models
     @GetMapping("/history/new")
     public Object historyNew() throws Exception {
-        return engine.history.added();
+        return engine.history().added();
     }
 
     @GetMapping("/history")
     public Object history(@RequestParam String model) throws Exception {
-        return engine.history.of(model);
+        return engine.history().of(model);
     }
 
     // bad input cases

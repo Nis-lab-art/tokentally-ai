@@ -6,7 +6,7 @@ Read this whole file before changing code. The rules in "Strict rules" are not o
 
 ## Status
 
-A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phases 0 and 1 are done**; Phases 2 to 6 are not started. Check `git log` and the tree before you assume a phase is finished.
+A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phases 0, 1 and 2 are done**; Phases 3 to 6 are not started. Check `git log` and the tree before you assume a phase is finished.
 
 ## Team and assigned features (from the project proposal)
 
@@ -25,7 +25,7 @@ These are the source of truth for ownership. The **algorithm column is a contrac
 | Data Validation (regex) | Shrijana Karki | `java.util.regex` patterns | `validation/InputValidator` |
 | Finding Patterns (regex) | Aakriti Mainali | `java.util.regex` patterns | `patterns/PatternExtractor` |
 | **Workload Cost Calculator** (main feature) | Nishan Giri | monthly cost formula + min heap for the cheapest models | `cost/Workload`, `cost/CostCalculator`, `cost/Recommender` |
-| Additional features: comparison, model card, warnings, free models | shared | plain filtering | currently methods in `app/Engine` |
+| Additional features: comparison, model card, warnings, free models | shared | plain filtering | `catalog/Catalog` |
 
 Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell checking, word completion, page ranking and the cost calculator.
 
@@ -34,6 +34,7 @@ Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell c
 - Shared crawler and parser tools (`WebCrawler`, `Fetcher`, `RobotsTxtChecker`, `Crawler`, `CrawlAll`, `HtmlCleaner`, `HtmlTable`, `PriceParser`, `Prices`, `Provider`, `Providers`): all five members, because the proposal gives Web Crawler and HTML Parser to "all members".
 - Additional features (catalog): shared. List the members who wrote each class.
 - Everything else (`Engine`, `DataStore`, `PriceHistory`, `ModelPrice`, `Page`, `Heap`, `ErrorDemo`, `Experiments`, CLI, api, `index.html`): keep the owner named in the file's current `// owner:` line.
+- Classes split out of another class carry that class's owner: `Snapshot`, `SnapshotBuilder`, `SearchService`, `Catalog` came from `Engine` (Abhinav Pandey). Exception: `PriceChecks` is part of the Data Validation feature (Shrijana Karki).
 - Never guess an owner. If a new class has no clear owner, ask.
 
 ## Commands
@@ -44,9 +45,10 @@ Run from the repo root. Needs JDK 17+. Maven is not on this machine's PATH: alwa
 ./run.sh check                 # ./mvnw -q verify: builds core, cli, api and runs the build check (must pass after every change)
 ./run.sh cli [member]          # CLI menu on the saved data
 ./run.sh web                   # web app on http://localhost:8080
+./run.sh crawl                 # live crawl, rewrites data/ (never run this during a refactor)
 ```
 
-Windows: `run.bat check | cli | web`. Every module runs from its own folder, so the data folder is `../data` (also in `api/src/main/resources/application.properties`).
+Windows: `run.bat check | cli | web | crawl`. Every module runs from its own folder, so the data folder is `../data` (also in `api/src/main/resources/application.properties`).
 
 ## Strict rules
 
@@ -120,7 +122,7 @@ Windows: `run.bat check | cli | web`. Every module runs from its own folder, so 
 - Do not edit `docs/report/`, `docs/slides/` or `docs/proposal-group-10.pdf` unless asked.
 - Update `README.md` when structure, commands or ownership change.
 
-## Current layout (after Phase 1)
+## Current layout (after Phase 2)
 
 ```
 pom.xml, mvnw, mvnw.cmd, .mvn/   Maven parent (Spring Boot 3.3.5 parent for plugin versions), modules core, cli, api
@@ -128,13 +130,16 @@ run.sh, run.bat                  check | cli | web
 data/                            saved crawl (prices.csv, pages/, raw/, price_history.csv)
 core/   plain Java, all features, no dependencies. src/main/java/tokentally/
           model crawler parser provider(+openai gemini anthropic zai xai) index frequency spellcheck
-          completion searchfrequency ranking validation patterns cost storage util demo app(Engine)
+          completion searchfrequency ranking validation(+PriceChecks) patterns cost storage util demo
+          search(SearchService) catalog(Catalog) app(Engine, Snapshot, SnapshotBuilder)
         src/test/java/tokentally/TestRunner.java (runs in `verify` through exec-maven-plugin; surefire is skipped)
 cli/    tokentally/app/TokenTallyApp.java (menu; package not renamed yet)
 api/    Spring Boot, depends on the core jar. TokenTallyController (/api/*), static/index.html + tailwind.js
 ```
 
-`provider/Providers` is the one registry; it holds a parser constructor (not an instance) because `GeminiParser` keeps state while it parses. `app/Engine` is still the hub: it holds all loaded data in public fields and runs every feature. `search/`, `catalog/` and `Snapshot` do not exist yet (Phase 2).
+`provider/Providers` is the one registry; it holds a parser constructor (not an instance) because `GeminiParser` keeps state while it parses. `app/Engine` is a slim entry point. All loaded data lives in one `Snapshot` record held in an `AtomicReference`; read it with `engine.snapshot()` once per request and use that one object. `recrawl()` is `synchronized` and swaps in a new snapshot only when it is complete. `Engine` has no public fields: use `snapshot()`, `store()`, `searches()`, `history()`. `load()` only reads (no crawl, no writes) and throws `IllegalStateException` with the absolute data path when data is missing. Only `CrawlAll.run` writes `price_history.csv`.
+
+Known leftover: `TokenTallyController.pages()` and `topSearches()` build JSON with `Map.of`, so key order changes between runs (content is the same). Phase 3 response records fix it.
 
 ## Target architecture
 
