@@ -166,16 +166,16 @@ Priority Processing is available for Chat Completions and Responses endpoints on
 Grok 4.7 Fast pricing (Cursor and Grok Build only)
 Grok 4.7 Fast is the same Grok 4.7 model served on faster infrastructure. It costs 2x the standard token rates, or 1.5x for long-context requests. It's available only in Cursor and Grok Build , and is billed through your plan there. It is not available on the public xAI API, and Grok Build's free tier does not include it.
 Prompt tokens Input Cached input Output
-Below 200k $4.00 / 1M $1.00 / 1M $12.00 / 1M
-Above 200k $6.00 / 1M $1.50 / 1M $18.00 / 1M
-Long-context rates apply once a request's prompt exceeds 200k tokens. Cursor bills its own fast variant through your Cursor plan.
+< 200k $4.00 / 1M $1.00 / 1M $12.00 / 1M
+≥ 200k $6.00 / 1M $1.50 / 1M $18.00 / 1M
+Long-context rates apply once a request's prompt reaches 200k tokens. Cursor bills its own fast variant through your Cursor plan.
 US Regional Endpoint Pricing
 Requests sent to the US regional endpoint , https://us.api.x.ai/v1 , run inference in the United States; their token usage is billed at 1.1x the global token rates, a 10% premium.
 Global endpoint US regional endpoint
 Base URL https://api.x.ai/v1 https://us.api.x.ai/v1
 Token pricing Standard rates 1.1x standard rates
 Models All models available to your team Currently grok-4.7 and grok-4.6 only
-For grok-4.7 this is $2.20 / $0.55 / $6.60 per 1M tokens (input / cached input / output) below 200k prompt tokens, and $4.40 / $1.10 / $13.20 above. The 1.1x multiplier applies to input, output, and cached input tokens, including long-context rates. Prompt caching discounts are applied before the multiplier. See the Regional Endpoints documentation for the scope of the US processing and storage guarantee.
+For grok-4.7 this is $2.20 / $0.55 / $6.60 per 1M tokens (input / cached input / output) below 200k prompt tokens, and $4.40 / $1.10 / $13.20 from 200k. The 1.1x multiplier applies to input, output, and cached input tokens, including long-context rates. Prompt caching discounts are applied before the multiplier. See the Regional Endpoints documentation for the scope of the US processing and storage guarantee.
 Files and Collections Pricing
 Files and collections stored on the SpaceXSI platform are billed based on the amount of storage used.
 Resource Rate
@@ -194,7 +194,7 @@ Billing and Availability
 Your model access might vary depending on various factors such as geographical location, account limitations, etc.
 For how the bills are charged , visit Manage Billing for more information.
 For the most up-to-date information on your team's model availability , visit Models Page on xAI Console.
-Last updated: October 10, 2026
+Last updated: November 24, 2026
 @@url https://docs.x.ai/developers/models
 @@title Grok Models & Pricing | SpaceXSI Docs
 Key Information
@@ -248,10 +248,12 @@ Chat models
 No role order limitation: You can mix system , user , or assistant roles in any sequence for your conversation context.
 logprobs and top_logprobs are not supported by models grok-4.20 and newer. These fields will be silently ignored if set.
 Image input models
-Maximum image size: 20MiB
-Maximum number of images: No limit
-Supported image file types: jpg/jpeg or png .
-Any image/text input order is accepted (e.g. text prompt can precede image prompt)
+Maximum image size: 25 MiB per image
+Maximum number of images: no fixed limit
+Supported image file types: JPEG, PNG, WebP, and ICO
+Minimum image size: both width and height at least 8 pixels, and at least 512 pixels in total (for example, 16×32 or 23×23)
+Image URLs must use https:// , be publicly reachable and download within 5 seconds
+Any image/text input order is accepted (e.g., text prompt can precede image prompt)
 Batch API
 Not every model accepts Batch API requests. See Details on each model page.
 Encrypted reasoning
@@ -263,7 +265,7 @@ Some models have aliases to help users automatically migrate to the next version
 <modelname>-latest is aliased to the latest version. This is suitable for users who want to access the latest features.
 <modelname>-<date> refers directly to a specific model release. This will not be updated and is for workflows that demand consistency.
 For most users, the aliased <modelname> or <modelname>-latest are recommended, as you would receive the latest features automatically.
-Last updated: September 21, 2026
+Last updated: November 25, 2026
 @@url https://docs.x.ai/developers/models/grok-4.7
 @@title Grok 4.7 | SpaceXSI Docs
 Models
