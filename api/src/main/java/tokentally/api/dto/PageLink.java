@@ -1,6 +1,10 @@
 package tokentally.api.dto;
 
-// owner: Abhinav Pandey, Nishan Giri
-// one crawled page in the page list
+/**
+ * One crawled page in the page list.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 public record PageLink(String provider, String url, String title) {
 }

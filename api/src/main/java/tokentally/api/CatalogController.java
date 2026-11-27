@@ -12,8 +12,12 @@ import tokentally.app.Engine;
 import tokentally.model.ModelPrice;
 import tokentally.validation.InputValidator;
 
-// owner: Abhinav Pandey, Nishan Giri
-// models tab, model card, compare, free models and price warnings
+/**
+ * Models tab, model card, compare, free models and price warnings.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 @RestController
 @RequestMapping("/api")
 public class CatalogController {

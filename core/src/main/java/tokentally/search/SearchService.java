@@ -12,8 +12,11 @@ import tokentally.searchfrequency.SearchFrequency;
 import tokentally.spellcheck.SpellChecker;
 import tokentally.validation.InputValidator;
 
-// owner: Abhinav Pandey
-// one search: spell check, page ranking, phrase hits and matching models
+/**
+ * One search: spell check, page ranking, phrase hits and matching models.
+ *
+ * @author Abhinav Pandey
+ */
 public class SearchService {
 
     public static class SearchResult {
@@ -39,7 +42,12 @@ public class SearchService {
         this.ranker = ranker;
     }
 
-    // searches counts the query, it lives longer than one snapshot
+    /**
+     * Runs one search.
+     *
+     * @param searches counts the query; it lives longer than one snapshot
+     * @throws IllegalArgumentException when the query is empty or has symbols
+     */
     public SearchResult search(String query, SearchFrequency searches) {
         if (query == null || query.isBlank()) {
             throw new IllegalArgumentException("type something to search for");

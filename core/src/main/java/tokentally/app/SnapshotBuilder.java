@@ -13,8 +13,11 @@ import tokentally.ranking.PageRanker;
 import tokentally.search.SearchService;
 import tokentally.spellcheck.SpellChecker;
 
-// owner: Abhinav Pandey
-// builds the index, trie, spell checker and ranker from loaded prices and pages
+/**
+ * Builds the index, trie, spell checker and ranker from loaded prices and pages.
+ *
+ * @author Abhinav Pandey
+ */
 public class SnapshotBuilder {
 
     private SnapshotBuilder() {

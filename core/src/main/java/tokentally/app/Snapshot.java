@@ -11,9 +11,13 @@ import tokentally.ranking.PageRanker;
 import tokentally.search.SearchService;
 import tokentally.spellcheck.SpellChecker;
 
-// owner: Abhinav Pandey
-// everything built from one load or crawl. SnapshotBuilder makes it and nothing changes it after that,
-// a new crawl builds a new snapshot and Engine swaps it in at once
+/**
+ * Everything built from one load or crawl: prices, pages and the search structures.
+ * {@link SnapshotBuilder} makes it and nothing changes it after that. A new crawl builds a new
+ * snapshot and {@link Engine} swaps it in at once.
+ *
+ * @author Abhinav Pandey
+ */
 public record Snapshot(
     ArrayList<ModelPrice> prices,
     ArrayList<Page> pages,

@@ -1,6 +1,10 @@
 package tokentally.api.dto;
 
-// owner: Abhinav Pandey, Nishan Giri
-// header numbers on the page
+/**
+ * Header numbers on the page.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 public record Stats(int prices, int pages, int words, int searches) {
 }

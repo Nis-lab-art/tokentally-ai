@@ -12,6 +12,7 @@ import tokentally.completion.Trie;
 import tokentally.crawler.Fetcher;
 import tokentally.cost.Recommender;
 import tokentally.cost.Workload;
+import tokentally.cost.WorkloadParser;
 import tokentally.frequency.FrequencyCounter;
 import tokentally.index.InvertedIndex;
 import tokentally.model.ModelPrice;
@@ -99,19 +100,15 @@ public class ErrorDemo {
         check(m, "spell checking", "typo of a model name", "claude-opus-5-6x",
             () -> engine.snapshot().spell().suggest("claude-opus-5-6x", 3).isEmpty() ? "no match" : "suggests " + engine.snapshot().spell().suggest("claude-opus-5-6x", 3).get(0).word);
 
+        // the same checks and messages as the web page and the menu
         check(m, "cost calculator", "token amount with words", "2 million",
-            () -> need(InputValidator.tokens("2 million"), "\"2 million\" is not a token amount, use 2M, 500K or 1,000,000"));
+            () -> "accepted " + WorkloadParser.tokens("inputPerDay", "input tokens per day", "2 million", true));
         check(m, "cost calculator", "token amount far too big", "999999999999B",
-            () -> need(InputValidator.tokens("999999999999B"), "that number is too big to be a real workload"));
+            () -> "accepted " + WorkloadParser.tokens("inputPerDay", "input tokens per day", "999999999999B", true));
         check(m, "cost calculator", "negative token amount", "-500K",
-            () -> need(InputValidator.tokens("-500K"), "\"-500K\" is not a token amount, use 2M, 500K or 1,000,000"));
+            () -> "accepted " + WorkloadParser.tokens("inputPerDay", "input tokens per day", "-500K", true));
         check(m, "cost calculator", "cached share above 100 percent", "150",
-            () -> {
-                if (InputValidator.percent("150") < 0) {
-                    throw new IllegalArgumentException("cached share must be 0 to 100 percent");
-                }
-                return "accepted";
-            });
+            () -> "accepted " + WorkloadParser.cachedShare("150"));
         check(m, "cost calculator", "budget nobody can meet", "$0.01 a month, no free models",
             () -> {
                 Workload w = new Workload();
@@ -208,7 +205,7 @@ public class ErrorDemo {
         check(m, "data validation", "date that does not exist", "2026-02-30",
             () -> InputValidator.date("2026-02-30") ? "accepted" : "rejected, 30 February is not a real date");
         check(m, "data validation", "money with 3 decimals", "$12.345",
-            () -> need(InputValidator.money("$12.345"), "budget should look like 50 or $49.99"));
+            () -> "accepted " + WorkloadParser.budget("$12.345"));
         check(m, "data validation", "good values still pass", "2.5M, 1,000,000, 500k, $1,200.50, 99%",
             () -> {
                 if (InputValidator.tokens("2.5M") != 2_500_000 || InputValidator.tokens("1,000,000") != 1_000_000
@@ -376,20 +373,6 @@ public class ErrorDemo {
     }
 
     // ---------------- helpers ----------------
-
-    private static String need(long value, String message) {
-        if (value < 0) {
-            throw new IllegalArgumentException(message);
-        }
-        return "accepted " + value;
-    }
-
-    private static String need(double value, String message) {
-        if (value < 0) {
-            throw new IllegalArgumentException(message);
-        }
-        return "accepted " + value;
-    }
 
     private static Path temp(String name, String ext) {
         try {

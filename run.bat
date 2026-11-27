@@ -23,7 +23,7 @@ exit /b %errorlevel%
 call mvnw.cmd -q package
 if errorlevel 1 exit /b 1
 cd cli
-java -cp ..\core\target\classes;target\classes tokentally.app.TokenTallyApp ..\data %2
+java -cp ..\core\target\classes;target\classes tokentally.cli.Menu ..\data %2
 exit /b %errorlevel%
 
 :web

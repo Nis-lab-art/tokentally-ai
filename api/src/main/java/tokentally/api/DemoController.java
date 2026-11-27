@@ -10,8 +10,13 @@ import tokentally.app.Engine;
 import tokentally.demo.ErrorDemo;
 import tokentally.demo.Experiments;
 
-// owner: Abhinav Pandey, Nishan Giri
-// error handling and experiments tabs. synchronized so the timings are not run twice at once
+/**
+ * Error handling and experiments tabs. The methods are synchronized so the timings are not run
+ * twice at once.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 @RestController
 @RequestMapping("/api")
 public class DemoController {
@@ -22,13 +27,13 @@ public class DemoController {
         this.engine = engine;
     }
 
-    // bad input cases
+    /** Bad input cases. */
     @GetMapping("/error-demo")
     public synchronized ArrayList<ErrorDemo.Case> errorDemo() {
         return ErrorDemo.run(engine);
     }
 
-    // timing experiments
+    /** Timing experiments. */
     @GetMapping("/experiments")
     public synchronized ArrayList<Experiments.Row> experiments() {
         return Experiments.run(engine);

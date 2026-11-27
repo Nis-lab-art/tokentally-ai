@@ -15,8 +15,12 @@ import tokentally.app.Engine;
 import tokentally.app.Snapshot;
 import tokentally.model.Page;
 
-// owner: Abhinav Pandey, Nishan Giri
-// header numbers and the insights tab: crawled pages, patterns, data check and a new crawl
+/**
+ * Header numbers and the insights tab: crawled pages, patterns, data check and a new crawl.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 @RestController
 @RequestMapping("/api")
 public class InsightsController {
@@ -53,7 +57,7 @@ public class InsightsController {
         return engine.dataProblems();
     }
 
-    // one crawl at a time, Engine.recrawl is synchronized
+    /** One crawl at a time, Engine.recrawl is synchronized. */
     @PostMapping("/crawl")
     public ArrayList<String> crawl() throws Exception {
         return engine.recrawl();

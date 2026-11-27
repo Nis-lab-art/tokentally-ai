@@ -12,8 +12,12 @@ import tokentally.app.Engine;
 import tokentally.frequency.FrequencyCounter;
 import tokentally.search.SearchService;
 
-// owner: Abhinav Pandey, Nishan Giri
-// search tab: search, word completion, frequency count and top searches
+/**
+ * Search tab: search, word completion, frequency count and top searches.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 @RestController
 @RequestMapping("/api")
 public class SearchController {

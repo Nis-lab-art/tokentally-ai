@@ -10,13 +10,17 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import tokentally.api.dto.ErrorMessage;
 import tokentally.cost.WorkloadParser;
 
-// owner: Abhinav Pandey, Nishan Giri
-// one place that turns errors into short answers for the page, never a stack trace.
-// only for our controllers, so unknown urls still get spring's normal 404
+/**
+ * Turns every error of our controllers into a short answer for the page, never a stack trace.
+ * It is limited to {@code tokentally.api}, so unknown urls still get Spring's normal 404.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 @RestControllerAdvice(basePackages = "tokentally.api")
 public class ApiErrors {
 
-    // bad input -> 400
+    /** Bad input -> 400. */
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorMessage> badInput(IllegalArgumentException e) {
         String field = e instanceof WorkloadParser.FieldProblem problem ? problem.field : null;
@@ -33,7 +37,7 @@ public class ApiErrors {
         return ResponseEntity.badRequest().body(new ErrorMessage("the request could not be read, check the values and try again"));
     }
 
-    // other errors -> 500
+    /** Other errors -> 500. */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorMessage> unexpected(Exception e) {
         e.printStackTrace();

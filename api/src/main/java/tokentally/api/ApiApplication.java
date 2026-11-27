@@ -7,8 +7,12 @@ import org.springframework.context.annotation.Bean;
 
 import tokentally.app.Engine;
 
-// owner: Abhinav Pandey, Nishan Giri
-// starts the web app
+/**
+ * Starts the web app: the page on {@code /} and the JSON api on {@code /api}.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 @SpringBootApplication
 public class ApiApplication {
 
@@ -16,7 +20,11 @@ public class ApiApplication {
         SpringApplication.run(ApiApplication.class, args);
     }
 
-    // one shared engine
+    /**
+     * The one engine every controller shares, loaded from the folder in {@code tokentally.data}.
+     *
+     * @throws IllegalStateException when the folder has no saved data, so the app does not start
+     */
     @Bean
     public Engine engine(@Value("${tokentally.data}") String folder) throws Exception {
         Engine e = new Engine(folder);

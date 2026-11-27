@@ -4,8 +4,11 @@ import java.util.ArrayList;
 
 import tokentally.model.ModelPrice;
 
-// owner: Abhinav Pandey
-// additional features: model list, model card, compare, free models and price warnings
+/**
+ * Additional features: model list, model card, compare, free models and price warnings.
+ *
+ * @author Abhinav Pandey
+ */
 public class Catalog {
 
     private Catalog() {
@@ -22,7 +25,7 @@ public class Catalog {
         return out;
     }
 
-    // all tiers
+    /** The model card: every tier of one model. */
     public static ArrayList<ModelPrice> card(ArrayList<ModelPrice> prices, String model) {
         ArrayList<ModelPrice> out = new ArrayList<>();
         if (model == null) {
@@ -64,7 +67,7 @@ public class Catalog {
         return out;
     }
 
-    // price warnings
+    /** Price warnings: prices that will change, limited-time offers and deprecated models. */
     public static ArrayList<ModelPrice> warnings(ArrayList<ModelPrice> prices) {
         ArrayList<ModelPrice> out = new ArrayList<>();
         for (ModelPrice p : prices) {

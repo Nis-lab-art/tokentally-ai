@@ -1,7 +1,11 @@
 package tokentally.api.dto;
 
-// owner: Abhinav Pandey, Nishan Giri
-// the calculator form as the page sends it. every value is text, WorkloadParser checks it
+/**
+ * The calculator form as the page sends it. Every value is text; {@code WorkloadParser} checks it.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 public record RecommendRequest(
     String inputPerDay,
     String outputPerDay,

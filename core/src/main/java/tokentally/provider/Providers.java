@@ -13,8 +13,15 @@ import tokentally.provider.xai.XaiParser;
 import tokentally.provider.zai.ZaiCrawler;
 import tokentally.provider.zai.ZaiParser;
 
-// owner: Aakriti Mainali, Abhinav Pandey, Khem Raj Adhikari, Nishan Giri, Shrijana Karki
-// the one list of providers, in crawl order. add a provider here and nowhere else
+/**
+ * The one list of providers, in crawl order. Add a provider here and nowhere else.
+ *
+ * @author Aakriti Mainali
+ * @author Abhinav Pandey
+ * @author Khem Raj Adhikari
+ * @author Nishan Giri
+ * @author Shrijana Karki
+ */
 public final class Providers {
 
     public static final List<Provider> ALL = List.of(

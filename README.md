@@ -35,7 +35,7 @@ The data goes through the same steps for every provider:
 ```
 crawler (queue + hash set) -> html cleaner -> parser per provider
   -> data store (csv + text files) -> engine -> features
-  -> menu (TokenTallyApp) or spring boot page (api)
+  -> menu (cli Menu) or spring boot page (api)
 ```
 
 | Part | How it works | Data structure and cost |
@@ -336,7 +336,7 @@ The full report with numbered figures is in `docs/report/TokenTally_AI_Report.do
 Use "Eclipse IDE for Enterprise Java and Web Developers" (it has Maven built in).
 
 1. File > Import > Maven > Existing Maven Projects, pick the top folder of the repo. Eclipse finds `core`, `cli` and `api`. If a red error stays, right click a project > Maven > Update Project.
-2. Menu: open `cli/src/main/java/tokentally/app/TokenTallyApp.java`, right click > Run As > Java Application. The menu shows in the console and uses the saved data in `data`. Pick option 12 to crawl the live pages again.
+2. Menu: open `cli/src/main/java/tokentally/cli/Menu.java`, right click > Run As > Java Application. The menu shows in the console and uses the saved data in `data`. Pick option 12 to crawl the live pages again.
 3. Web page: open `api/src/main/java/tokentally/api/ApiApplication.java`, right click > Run As > Java Application, then open http://localhost:8080.
 4. Checks: open `core/src/test/java/tokentally/TestRunner.java` and Run As > Java Application. It prints how many checks passed.
 
@@ -397,5 +397,5 @@ Every feature has its own package in `core/src/main/java/tokentally`:
 | comparison, model card, free models, warnings | `catalog/Catalog` |
 | price checks on crawled data | `validation/PriceChecks` |
 | loaded data | `app/Snapshot` (everything built from one load or crawl), `app/SnapshotBuilder` |
-| menu | `cli/.../app/TokenTallyApp`, `app/Engine` (entry point that hands each request to its feature) |
+| menu (`cli/src/main/java/tokentally/cli`) | `Menu` (options and loop), `commands/` (one class per feature, for example `CostCommand`, `SpellCheckCommand`); `app/Engine` in core is the entry point that hands each request to its feature |
 | web api (`api/src/main/java/tokentally/api`) | one controller per tab: `CostController`, `SearchController`, `CatalogController`, `HistoryController`, `InsightsController`, `DemoController`; `ApiErrors` turns every error into a short message; `dto/` has the request and response records |

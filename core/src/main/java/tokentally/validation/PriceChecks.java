@@ -5,14 +5,17 @@ import java.util.LinkedHashMap;
 
 import tokentally.model.ModelPrice;
 
-// owner: Shrijana Karki
-// runs the price sanity checks of InputValidator on every crawled price
+/**
+ * Runs the price sanity checks of InputValidator on every crawled price.
+ *
+ * @author Shrijana Karki
+ */
 public class PriceChecks {
 
     private PriceChecks() {
     }
 
-    // suspicious prices, keyed by provider, model and tier
+    /** Suspicious prices, keyed by provider, model and tier. */
     public static LinkedHashMap<String, ArrayList<String>> problems(ArrayList<ModelPrice> prices) {
         LinkedHashMap<String, ArrayList<String>> out = new LinkedHashMap<>();
         for (ModelPrice p : prices) {

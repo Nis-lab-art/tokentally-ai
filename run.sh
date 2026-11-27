@@ -13,7 +13,7 @@ case "$1" in
     cli)
         shift
         ./mvnw -q package || exit 1
-        cd cli && exec java -cp ../core/target/classes:target/classes tokentally.app.TokenTallyApp ../data "$@"
+        cd cli && exec java -cp ../core/target/classes:target/classes tokentally.cli.Menu ../data "$@"
         ;;
     web)
         ./mvnw -q package || exit 1

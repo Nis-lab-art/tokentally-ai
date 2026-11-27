@@ -6,7 +6,7 @@ Read this whole file before changing code. The rules in "Strict rules" are not o
 
 ## Status
 
-A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phases 0 to 3 are done**; Phases 4 to 6 are not started. Check `git log` and the tree before you assume a phase is finished.
+A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phases 0 to 4 are done**; Phases 5 and 6 are not started. Check `git log` and the tree before you assume a phase is finished.
 
 ## Team and assigned features (from the project proposal)
 
@@ -35,6 +35,7 @@ Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell c
 - Additional features (catalog): shared. List the members who wrote each class.
 - Everything else (`Engine`, `DataStore`, `PriceHistory`, `ModelPrice`, `Page`, `Heap`, `ErrorDemo`, `Experiments`, CLI, api, `index.html`): keep the owner named in the file's current `// owner:` line.
 - Classes split out of another class carry that class's owner: `Snapshot`, `SnapshotBuilder`, `SearchService`, `Catalog` came from `Engine` (Abhinav Pandey); the api controllers, `ApiErrors` and the `dto/` records came from the old `TokenTallyController` (Abhinav Pandey, Nishan Giri). Exceptions, because they belong to a proposal feature: `PriceChecks` (Data Validation, Shrijana Karki) and `WorkloadParser` (Workload Cost Calculator, Nishan Giri).
+- CLI: `Menu` is Aakriti Mainali's (she owned `TokenTallyApp`). Each command class takes the owner the team gave its menu option: `CostCommand`, `SpellCheckCommand` Nishan Giri; `FrequencyCommand`, `IndexCommand` Abhinav Pandey; `ValidationCommand` Shrijana Karki; `CompletionCommand`, `PatternsCommand` Aakriti Mainali; `SearchFrequencyCommand`, `HtmlCleanerCommand` Khem Raj Adhikari. Options marked "all" (`SearchCommand`, `CatalogCommand`, `CrawlCommand`, `HistoryCommand`, `DemoCommand`) list all five members.
 - Never guess an owner. If a new class has no clear owner, ask.
 
 ## Commands
@@ -90,7 +91,9 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
    */
   ```
 - Owners come from the team table above, never from git history and never guessed.
-- Tags are added in Phase 6, after the refactor. Until then keep the existing `// owner:` lines and carry them with the file when it moves.
+- Any class that is created or rewritten gets the Javadoc header (and Javadoc on public members that need a comment) right away. Classes that are only moved keep their `// owner:` line until Phase 6 converts the rest.
+- Comments above public classes, methods and fields are Javadoc (`/** ... */`, full sentences). `//` comments are only for notes inside a method body.
+- Check Javadoc with the JDK linter after writing it: `javac -Xdoclint:all,-missing` must report nothing for the changed files.
 - In `index.html` and other non-Java files, use a comment header (`<!-- @author ... -->`).
 
 ### 6. Refactoring
@@ -122,7 +125,7 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
 - Do not edit `docs/report/`, `docs/slides/` or `docs/proposal-group-10.pdf` unless asked.
 - Update `README.md` when structure, commands or ownership change.
 
-## Current layout (after Phase 3)
+## Current layout (after Phase 4)
 
 ```
 pom.xml, mvnw, mvnw.cmd, .mvn/   Maven parent (Spring Boot 3.3.5 parent for plugin versions), modules core, cli, api
@@ -133,7 +136,9 @@ core/   plain Java, all features, no dependencies. src/main/java/tokentally/
           completion searchfrequency ranking validation(+PriceChecks) patterns cost storage util demo
           search(SearchService) catalog(Catalog) app(Engine, Snapshot, SnapshotBuilder)
         src/test/java/tokentally/TestRunner.java (runs in `verify` through exec-maven-plugin; surefire is skipped)
-cli/    tokentally/app/TokenTallyApp.java (menu; package not renamed yet)
+cli/    tokentally/cli/Menu.java (options with owner labels, loop, ask/pageUrl/printPrices helpers)
+        tokentally/cli/commands/ one class per feature: Search, Completion, Frequency, SearchFrequency,
+          Catalog, Cost, Patterns, Validation, Crawl, History, SpellCheck, Index, HtmlCleaner, Demo (+Command)
 api/    Spring Boot, depends on the core jar. tokentally/api/
           ApiApplication, ApiErrors (@RestControllerAdvice for tokentally.api only)
           CostController (/recommend), SearchController (/search /complete /frequency /top-searches),
@@ -145,7 +150,9 @@ api/    Spring Boot, depends on the core jar. tokentally/api/
 
 `provider/Providers` is the one registry; it holds a parser constructor (not an instance) because `GeminiParser` keeps state while it parses. `app/Engine` is a slim entry point. All loaded data lives in one `Snapshot` record held in an `AtomicReference`; read it with `engine.snapshot()` once per request and use that one object. `recrawl()` is `synchronized` and swaps in a new snapshot only when it is complete. `Engine` has no public fields: use `snapshot()`, `store()`, `searches()`, `history()`. `load()` only reads (no crawl, no writes) and throws `IllegalStateException` with the absolute data path when data is missing. Only `CrawlAll.run` writes `price_history.csv`.
 
-Calculator form text becomes a `Workload` only through `cost/WorkloadParser` (its `FieldProblem` carries the form field name; `ApiErrors` puts it in the 400 answer). The api uses it; the CLI calculator still has its own prompts and messages until Phase 4. Controllers that build their own JSON use the `dto/` records; the others return core objects (`ModelPrice`, `Recommender.Pick`, `SearchService.SearchResult`, ...) so the JSON stays exactly as before.
+Calculator form text becomes a `Workload` only through `cost/WorkloadParser` (its `FieldProblem` carries the form field name; `ApiErrors` puts it in the 400 answer). The api (`parse`), the CLI (`CostCommand`, field by field so it stops at the first wrong answer) and `ErrorDemo` all use it, so there is one set of calculator messages. Do not write calculator messages anywhere else.
+
+Docs still showing the old menu calculator messages (to update in the final docs pass, not before): README sample outputs and `docs/what-if-questions.md`. Controllers that build their own JSON use the `dto/` records; the others return core objects (`ModelPrice`, `Recommender.Pick`, `SearchService.SearchResult`, ...) so the JSON stays exactly as before.
 
 `docs/report/report.md` (lines 266-267) still names `TokenTallyController`. Do not edit it unless the user asks.
 

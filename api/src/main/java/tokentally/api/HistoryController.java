@@ -10,8 +10,12 @@ import org.springframework.web.bind.annotation.RestController;
 import tokentally.app.Engine;
 import tokentally.storage.PriceHistory;
 
-// owner: Abhinav Pandey, Nishan Giri
-// price history tab
+/**
+ * Price history tab.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 @RestController
 @RequestMapping("/api/history")
 public class HistoryController {
@@ -22,13 +26,13 @@ public class HistoryController {
         this.engine = engine;
     }
 
-    // price changes
+    /** Price changes. */
     @GetMapping("/changes")
     public ArrayList<PriceHistory.Change> changes() throws Exception {
         return engine.history().changes();
     }
 
-    // new models
+    /** New models. */
     @GetMapping("/new")
     public ArrayList<PriceHistory.Entry> added() throws Exception {
         return engine.history().added();

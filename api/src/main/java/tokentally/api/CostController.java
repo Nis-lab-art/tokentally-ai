@@ -13,8 +13,12 @@ import tokentally.cost.Recommender;
 import tokentally.cost.Workload;
 import tokentally.cost.WorkloadParser;
 
-// owner: Abhinav Pandey, Nishan Giri
-// workload cost calculator
+/**
+ * Workload cost calculator.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 @RestController
 @RequestMapping("/api")
 public class CostController {

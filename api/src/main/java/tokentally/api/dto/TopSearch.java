@@ -1,6 +1,10 @@
 package tokentally.api.dto;
 
-// owner: Abhinav Pandey, Nishan Giri
-// one line of the top searches list
+/**
+ * One line of the top searches list.
+ *
+ * @author Abhinav Pandey
+ * @author Nishan Giri
+ */
 public record TopSearch(String word, int count) {
 }

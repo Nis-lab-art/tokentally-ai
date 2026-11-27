@@ -20,8 +20,12 @@ import tokentally.storage.PriceHistory;
 import tokentally.validation.InputValidator;
 import tokentally.validation.PriceChecks;
 
-// owner: Abhinav Pandey
-// entry point for the menu and the web app: loads the saved data and hands each request to its feature
+/**
+ * Entry point for the menu and the web app: loads the saved data and hands each request to its
+ * feature.
+ *
+ * @author Abhinav Pandey
+ */
 public class Engine {
 
     private final DataStore store;
@@ -37,7 +41,7 @@ public class Engine {
         history = new PriceHistory(folder);
     }
 
-    // read the saved data. no crawl and no writes
+    /** Read the saved data. No crawl and no writes. */
     public void load() throws Exception {
         if (!store.hasData()) {
             throw new IllegalStateException("no saved data in " + store.folder()
@@ -52,7 +56,7 @@ public class Engine {
         current.set(SnapshotBuilder.build(prices, pages));
     }
 
-    // crawl again, one crawl at a time. the old data stays in use until the new snapshot is ready
+    /** Crawl again, one crawl at a time. The old data stays in use until the new snapshot is ready. */
     public synchronized ArrayList<String> recrawl() throws Exception {
         ArrayList<String> log = CrawlAll.run(store, 20);
         current.set(SnapshotBuilder.build(store.loadPrices(), store.loadPages()));
