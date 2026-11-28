@@ -6,7 +6,7 @@ Read this whole file before changing code. The rules in "Strict rules" are not o
 
 ## Status
 
-A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phases 0 to 4 are done**; Phases 5 and 6 are not started. Check `git log` and the tree before you assume a phase is finished.
+A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phases 0 to 5 are done**; Phase 6 is not started. Check `git log` and the tree before you assume a phase is finished.
 
 ## Team and assigned features (from the project proposal)
 
@@ -73,7 +73,15 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
 - `core` uses the JDK only. No third-party libraries, ever.
 - `api` uses only `spring-boot-starter-web`. `cli` depends only on `core`.
 - Build-only Maven plugins are fine (wrapper, exec, spring-boot). Ask before adding any runtime dependency.
-- Frontend: no npm, no Node, no CDN. Tailwind stays as the saved local `tailwind.js`.
+- Frontend: no npm, no Node, no CDN, no build step. Tailwind stays as the saved local `tailwind.js`. A chart library, if ever needed, is one saved file next to it.
+
+### 3b. Frontend look (shadcn style)
+- Colours come only from the tokens in `static/css/theme.css`, used through the Tailwind names (`bg-primary`, `text-primary-foreground`, `bg-secondary`, `text-muted-foreground`, `bg-card`, `border`, `bg-accent`, `bg-warning`, `text-destructive`, `text-link`). Do not write raw Tailwind colours (`indigo-600`, `zinc-500`, ...) or `dark:` variants for themed parts; the tokens switch for dark mode.
+- Primary is pastel lavender (`#C4B5FD`, text `#2E1065`): main buttons, active tab, focus ring, best pick, cost bars. Secondary is pastel mint (`#BBF7D0`, text `#14532D`): secondary buttons ("count", "show example"), "answered safely" boxes.
+- Reuse the component classes in `index.html` (`btn`, `btn-secondary`, `btn-outline`, `btn-sm`, `inp`, `lab`, `box`, `table-wrap`, `th`, `td`, `tabs-list`, `tab-trigger`, `menu`, `menu-item`, `note`, `alert` + `alert-ok`/`alert-warn`, `badge`, `link`, `empty`) instead of long class lists.
+- Provider dots and member colours are fixed identity colours, not theme colours.
+- Every JS file starts with a JSDoc header with `@author`; `index.html` with an HTML comment header.
+- The "What if I..." buttons were removed from the web tabs on purpose. The menu keeps option 20 and the Error handling tab keeps the 54 cases and the "Try to break it yourself" form. Do not add the buttons back unless asked.
 
 ### 4. Testing
 - **No unit tests.** Do not add JUnit, Mockito, AssertJ or test classes per feature.
@@ -125,7 +133,7 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
 - Do not edit `docs/report/`, `docs/slides/` or `docs/proposal-group-10.pdf` unless asked.
 - Update `README.md` when structure, commands or ownership change.
 
-## Current layout (after Phase 4)
+## Current layout (after Phase 5)
 
 ```
 pom.xml, mvnw, mvnw.cmd, .mvn/   Maven parent (Spring Boot 3.3.5 parent for plugin versions), modules core, cli, api
@@ -145,7 +153,9 @@ api/    Spring Boot, depends on the core jar. tokentally/api/
           CatalogController (/models /models/{id} /compare /free /warnings), HistoryController (/history/*),
           InsightsController (/stats /pages /patterns /problems /crawl), DemoController (/error-demo /experiments)
           dto/ RecommendRequest, Stats, PageLink, TopSearch, ErrorMessage
-        static/index.html + tailwind.js
+        static/ index.html (markup + the component classes in <style type="text/tailwindcss">), tailwind.js,
+          css/theme.css (colour tokens), js/tailwind-config.js (maps Tailwind colour names to the tokens),
+          js/ api.js, ui.js, main.js (tabs), calculator, search, models, compare, history, insights, errors, experiments
 ```
 
 `provider/Providers` is the one registry; it holds a parser constructor (not an instance) because `GeminiParser` keeps state while it parses. `app/Engine` is a slim entry point. All loaded data lives in one `Snapshot` record held in an `AtomicReference`; read it with `engine.snapshot()` once per request and use that one object. `recrawl()` is `synchronized` and swaps in a new snapshot only when it is complete. `Engine` has no public fields: use `snapshot()`, `store()`, `searches()`, `history()`. `load()` only reads (no crawl, no writes) and throws `IllegalStateException` with the absolute data path when data is missing. Only `CrawlAll.run` writes `price_history.csv`.

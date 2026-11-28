@@ -22,7 +22,7 @@ One Maven build (`pom.xml` at the top) with three modules:
 
 - `core` plain java back end. All the features live here. Only the jdk is used, no libraries.
 - `cli` the command line menu. Uses `core`.
-- `api` spring boot app. Uses `core` and serves the web page from `api/src/main/resources/static/index.html` (one page, plain javascript, tailwind saved next to it as `tailwind.js`). No node and no internet needed.
+- `api` spring boot app. Uses `core` and serves the web page from `api/src/main/resources/static/`: `index.html` (markup), `css/theme.css` (shadcn style colours: pastel lavender primary, pastel mint secondary, light and dark), `js/` (one plain javascript module per tab) and tailwind saved as `tailwind.js`. No node, no build step and no internet needed.
 - `data` the saved crawl (prices, page text, raw pricing html, price history), shared by `cli` and `api`.
 - `docs` our proposal, the requirements in our own words, the plan and the report draft.
 
