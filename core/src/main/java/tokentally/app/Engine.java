@@ -4,6 +4,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
 
 import tokentally.catalog.Catalog;
 import tokentally.cost.Recommender;
@@ -56,9 +57,18 @@ public class Engine {
         current.set(SnapshotBuilder.build(prices, pages));
     }
 
-    /** Crawl again, one crawl at a time. The old data stays in use until the new snapshot is ready. */
-    public synchronized ArrayList<String> recrawl() throws Exception {
-        ArrayList<String> log = CrawlAll.run(store, 20);
+    /** Crawl again without reporting while it runs. */
+    public ArrayList<String> recrawl() throws Exception {
+        return recrawl(line -> { });
+    }
+
+    /**
+     * Crawl again, one crawl at a time. The old data stays in use until the new snapshot is ready.
+     *
+     * @param progress receives every crawled page and provider summary as it happens
+     */
+    public synchronized ArrayList<String> recrawl(Consumer<String> progress) throws Exception {
+        ArrayList<String> log = CrawlAll.run(store, 20, progress);
         current.set(SnapshotBuilder.build(store.loadPrices(), store.loadPages()));
         return log;
     }

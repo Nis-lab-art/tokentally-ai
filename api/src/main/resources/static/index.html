@@ -43,17 +43,8 @@
   <!-- calculator -->
   <section id="calculator" class="tab grid md:grid-cols-[400px_1fr] gap-10 items-start">
     <form id="calcForm" class="box !p-6">
-      <h3 class="font-semibold text-base mb-1">Describe your workload</h3>
+      <h3 class="font-semibold text-base mb-1 flex items-center"><span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-semibold mr-2.5">1</span>Describe your workload</h3>
       <p class="text-sm text-muted-foreground mb-4">Tell us how much text you send to a model and how much you get back. We work out the monthly cost on every model.</p>
-
-      <div class="mb-6">
-        <div class="text-xs font-medium text-muted-foreground mb-2">Not sure? Start from an example</div>
-        <div class="flex flex-wrap gap-2" id="presets">
-          <button type="button" class="btn btn-outline btn-sm" data-in="1M" data-out="300K" data-cached="30">Chatbot</button>
-          <button type="button" class="btn btn-outline btn-sm" data-in="5M" data-out="200K" data-cached="0">Document summaries</button>
-          <button type="button" class="btn btn-outline btn-sm" data-in="20M" data-out="2M" data-cached="60">Coding agent</button>
-        </div>
-      </div>
 
       <div class="grid grid-cols-2 gap-4">
         <label class="lab">Tokens you send per day<input name="inputPerDay" value="2M" class="inp" /></label>
@@ -78,7 +69,7 @@
       <p class="text-xs text-muted-foreground text-center mt-3">The list updates when you change a value.</p>
     </form>
     <div>
-      <h3 class="font-semibold text-base mb-1">Cheapest per month</h3>
+      <h3 class="font-semibold text-base mb-1 flex items-center"><span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-semibold mr-2.5">2</span><span id="picksTitle">Cheapest per month</span></h3>
       <p class="text-sm text-muted-foreground mb-4">The cheapest model is first. Each bar compares a model with the most expensive one shown.</p>
       <div id="picks"><div class="empty">working out the cheapest models ...</div></div>
     </div>

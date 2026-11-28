@@ -130,7 +130,7 @@ cheapest models for this workload, per month:
 10. gemini-2.5-flash-image             gemini     $     18.59  (input $14.40, cached $3.60, output $0.59) standard, no cache price
 ```
 
-Live crawl of the five providers (option 12, about one minute):
+Live crawl of the five providers (option 12, `./run.sh crawl` or the button on the Insights tab, about one minute). The terminal shows every page while it is fetched, one line each: the provider, the page number out of the limit of 20, the depth, how many links are waiting in the queue and the url. A page that is not crawled shows `skipped` and the reason (robots.txt, a 404). When a provider is done it prints a summary line. The button on the web page prints the same lines in the terminal where `./run.sh web` runs. The summary lines look like this:
 
 ```
 openai crawled 19 pages

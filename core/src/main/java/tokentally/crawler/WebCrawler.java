@@ -4,6 +4,7 @@ import java.net.URI;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -30,15 +31,26 @@ public class WebCrawler {
     private final int maxPages;
     private final int maxDepth;
     private final long delayMs;
+    private final Consumer<String> progress;
 
     // first page html
     public String startHtml;
     public ArrayList<String> errors = new ArrayList<>();
 
     public WebCrawler(int maxPages, int maxDepth, long delayMs) {
+        this(maxPages, maxDepth, delayMs, line -> { });
+    }
+
+    /**
+     * A crawler that reports every page it fetches, so a crawl can be followed live.
+     *
+     * @param progress receives one short line per fetched or skipped page
+     */
+    public WebCrawler(int maxPages, int maxDepth, long delayMs, Consumer<String> progress) {
         this.maxPages = maxPages;
         this.maxDepth = maxDepth;
         this.delayMs = delayMs;
+        this.progress = progress;
     }
 
     public ArrayList<Page> crawl(Crawler site) {
@@ -58,7 +70,7 @@ public class WebCrawler {
             int depth = depths.poll();
 
             if (!robots.allowed(url)) {
-                errors.add("robots.txt blocks " + url);
+                skip(site, "robots.txt blocks " + url);
                 continue;
             }
 
@@ -69,7 +81,7 @@ public class WebCrawler {
                 html = got[0];
                 finalUrl = normalize(got[1]);
             } catch (Exception e) {
-                errors.add(e.getMessage());
+                skip(site, e.getMessage());
                 continue;
             }
 
@@ -87,6 +99,8 @@ public class WebCrawler {
                     }
                 }
             }
+            progress.accept(site.provider() + "  page " + pages.size() + "/" + maxPages + "  depth " + depth
+                    + "  queue " + queue.size() + "  " + finalUrl);
             pause();
         }
         return pages;
@@ -140,6 +154,12 @@ public class WebCrawler {
             }
         }
         return false;
+    }
+
+    // a page that was not crawled: kept in the error list and shown live
+    private void skip(Crawler site, String message) {
+        errors.add(message);
+        progress.accept(site.provider() + "  skipped  " + message);
     }
 
     private void pause() {

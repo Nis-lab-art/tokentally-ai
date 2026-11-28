@@ -21,9 +21,8 @@ public class CrawlCommand {
     }
 
     public void crawl() throws Exception {
-        System.out.println("crawling the five providers, this takes about half a minute ...");
-        for (String line : menu.engine().recrawl()) {
-            System.out.println(line);
-        }
+        System.out.println("crawling the five providers, this takes about a minute, every page shows up here ...");
+        // the lines are printed while the crawl runs
+        menu.engine().recrawl(System.out::println);
     }
 }

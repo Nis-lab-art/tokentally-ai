@@ -57,9 +57,9 @@ public class InsightsController {
         return engine.dataProblems();
     }
 
-    /** One crawl at a time, Engine.recrawl is synchronized. */
+    /** One crawl at a time, Engine.recrawl is synchronized. Every page is also printed in the terminal of the server. */
     @PostMapping("/crawl")
     public ArrayList<String> crawl() throws Exception {
-        return engine.recrawl();
+        return engine.recrawl(System.out::println);
     }
 }
