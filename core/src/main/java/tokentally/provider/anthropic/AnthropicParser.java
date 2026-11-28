@@ -11,8 +11,11 @@ import tokentally.parser.HtmlTable;
 import tokentally.parser.PriceParser;
 import tokentally.parser.Prices;
 
-// owner: Nishan Giri
-// claude price tables
+/**
+ * Reads Claude prices from the pricing tables.
+ *
+ * @author Nishan Giri
+ */
 public class AnthropicParser implements PriceParser {
 
     private static final Pattern NAME = Pattern.compile("Claude (Fable|Mythos|Opus|Sonnet|Haiku) ([0-9]+(?:\\.[0-9]+)?)");

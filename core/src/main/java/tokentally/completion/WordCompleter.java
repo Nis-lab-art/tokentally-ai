@@ -4,8 +4,11 @@ import java.util.ArrayList;
 
 import tokentally.util.Heap;
 
-// owner: Aakriti Mainali
-// word completion
+/**
+ * Completes a prefix with the most frequent words, using the trie and a heap.
+ *
+ * @author Aakriti Mainali
+ */
 public class WordCompleter {
 
     private final Trie trie;

@@ -5,11 +5,10 @@ The presentation is 10 minutes. After that the group gets questions, then every 
 Show it live in the menu (works without spring boot):
 
 ```
-cd core
-./run.sh data nishan      # only Nishan's options, same for abhinav, shrijana, aakriti, khem
+./run.sh cli nishan       # only Nishan's options, same for abhinav, shrijana, aakriti, khem
 ```
 
-Option 18 runs the bad input cases, option 19 runs the measured experiments, option 20 lets you pick one situation from a numbered list. In the web page every tab has a row of "What if I..." buttons that fill in the real form for you, and the tabs Error handling and Experiments show the rest.
+Option 18 runs the bad input cases, option 19 runs the measured experiments, option 20 lets you pick one situation from a numbered list. In the web page the Error handling tab shows every case and has a "Try to break it yourself" form, and the Experiments tab shows the measured times.
 
 ## group questions
 
@@ -34,7 +33,7 @@ Option 18 runs the bad input cases, option 19 runs the measured experiments, opt
 | spell check a 1000 letter word | answered at once, words with a very different length are skipped before the dp table |
 | search gemnii | suggests gemini, genie, genai and searches again with gemini |
 | enter "2 million" as tokens | rejected, the message says to use 2M, 500K or 1,000,000 |
-| enter 999999999999B | rejected as too big to be a real workload (limit 1000 trillion) |
+| enter 999999999999B | rejected, the message says to use 2M, 500K or 1,000,000 (not above 1000 trillion) |
 | cached share 150 percent | rejected, must be 0 to 100 |
 | budget of $0.01 a month | no model fits, the page says to raise the budget |
 | minimum context 100M tokens | no model fits, models with an unknown context are not guessed |

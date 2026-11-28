@@ -3,8 +3,11 @@ package tokentally.completion;
 import java.util.ArrayList;
 import java.util.TreeMap;
 
-// owner: Aakriti Mainali
-// trie of words
+/**
+ * Trie of words with a count per word.
+ *
+ * @author Aakriti Mainali
+ */
 public class Trie {
 
     static class Node {

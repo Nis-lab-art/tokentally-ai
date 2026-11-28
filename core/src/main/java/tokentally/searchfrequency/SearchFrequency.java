@@ -9,8 +9,12 @@ import java.util.HashMap;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-// owner: Khem Raj Adhikari
-// counts searches
+/**
+ * Counts how often each search is made and saves the counts to a file. A tree map gives the
+ * top list.
+ *
+ * @author Khem Raj Adhikari
+ */
 public class SearchFrequency {
 
     private final HashMap<String, Integer> counts = new HashMap<>();

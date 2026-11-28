@@ -10,8 +10,15 @@ import tokentally.provider.Providers;
 import tokentally.storage.DataStore;
 import tokentally.storage.PriceHistory;
 
-// owner: Aakriti Mainali
-// runs all crawlers
+/**
+ * Crawls every provider and saves the pages and prices, or parses the saved pages again.
+ *
+ * @author Aakriti Mainali
+ * @author Abhinav Pandey
+ * @author Khem Raj Adhikari
+ * @author Nishan Giri
+ * @author Shrijana Karki
+ */
 public class CrawlAll {
 
     // crawl then parse

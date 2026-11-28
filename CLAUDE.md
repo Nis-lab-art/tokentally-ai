@@ -6,7 +6,7 @@ Read this whole file before changing code. The rules in "Strict rules" are not o
 
 ## Status
 
-A structural refactor is in progress on the branch `refactor/architecture` (see "Target architecture" and "Refactor plan"). **Phases 0 to 5 are done**; Phase 6 is not started. Check `git log` and the tree before you assume a phase is finished.
+The structural refactor on the branch `refactor/architecture` is finished: **phases 0 to 6 are done** (see "Target architecture" and "Refactor plan"). Next are the feature-level fixes listed under "Refactor plan". Check `git log` and the tree before you assume something is finished.
 
 ## Team and assigned features (from the project proposal)
 
@@ -43,7 +43,7 @@ Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell c
 Run from the repo root. Needs JDK 17+. Maven is not on this machine's PATH: always use the wrapper (`./mvnw`, `mvnw.cmd`). Do not ask the user to install anything. Add `-o` (offline) when the network is unavailable; the needed artifacts are cached in `~/.m2`.
 
 ```sh
-./run.sh check                 # ./mvnw -q verify: builds core, cli, api and runs the build check (must pass after every change)
+./run.sh check                 # ./mvnw -q verify: builds core, cli, api and runs BuildCheck (must pass after every change)
 ./run.sh cli [member]          # CLI menu on the saved data
 ./run.sh web                   # web app on http://localhost:8080
 ./run.sh crawl                 # live crawl, rewrites data/ (never run this during a refactor)
@@ -85,8 +85,7 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
 
 ### 4. Testing
 - **No unit tests.** Do not add JUnit, Mockito, AssertJ or test classes per feature.
-- One simple build check is enough: a single class (target: `tokentally.BuildCheck`) that loads the saved data and calls every feature once. It prints `build check passed` or the failing feature and exits non-zero on failure. It must work offline and must never crawl.
-- The existing `TestRunner` stays as the safety net **during** the refactor and is replaced by `BuildCheck` in Phase 6.
+- One simple build check is enough: `core/src/test/java/tokentally/BuildCheck.java` loads the saved data and calls every feature once. It prints `build check passed` or the failing feature and exits non-zero on failure. It works offline, never crawls, and runs on a temp copy of `data/` so the saved searches do not change. When a feature is added, add one step for it there.
 - After every change: the build compiles and the build check passes. Report failures with the real output.
 
 ### 5. Authorship
@@ -99,7 +98,7 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
    */
   ```
 - Owners come from the team table above, never from git history and never guessed.
-- Any class that is created or rewritten gets the Javadoc header (and Javadoc on public members that need a comment) right away. Classes that are only moved keep their `// owner:` line until Phase 6 converts the rest.
+- Any class that is created or rewritten gets the Javadoc header (and Javadoc on public members that need a comment) right away. The old `// owner:` lines are gone; do not add new ones.
 - Comments above public classes, methods and fields are Javadoc (`/** ... */`, full sentences). `//` comments are only for notes inside a method body.
 - Check Javadoc with the JDK linter after writing it: `javac -Xdoclint:all,-missing` must report nothing for the changed files.
 - In `index.html` and other non-Java files, use a comment header (`<!-- @author ... -->`).
@@ -133,7 +132,7 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
 - Do not edit `docs/report/`, `docs/slides/` or `docs/proposal-group-10.pdf` unless asked.
 - Update `README.md` when structure, commands or ownership change.
 
-## Current layout (after Phase 5)
+## Current layout (after Phase 6)
 
 ```
 pom.xml, mvnw, mvnw.cmd, .mvn/   Maven parent (Spring Boot 3.3.5 parent for plugin versions), modules core, cli, api
@@ -143,7 +142,7 @@ core/   plain Java, all features, no dependencies. src/main/java/tokentally/
           model crawler parser provider(+openai gemini anthropic zai xai) index frequency spellcheck
           completion searchfrequency ranking validation(+PriceChecks) patterns cost storage util demo
           search(SearchService) catalog(Catalog) app(Engine, Snapshot, SnapshotBuilder)
-        src/test/java/tokentally/TestRunner.java (runs in `verify` through exec-maven-plugin; surefire is skipped)
+        src/test/java/tokentally/BuildCheck.java (runs in `verify` through exec-maven-plugin; surefire is skipped)
 cli/    tokentally/cli/Menu.java (options with owner labels, loop, ask/pageUrl/printPrices helpers)
         tokentally/cli/commands/ one class per feature: Search, Completion, Frequency, SearchFrequency,
           Catalog, Cost, Patterns, Validation, Crawl, History, SpellCheck, Index, HtmlCleaner, Demo (+Command)
@@ -162,7 +161,7 @@ api/    Spring Boot, depends on the core jar. tokentally/api/
 
 Calculator form text becomes a `Workload` only through `cost/WorkloadParser` (its `FieldProblem` carries the form field name; `ApiErrors` puts it in the 400 answer). The api (`parse`), the CLI (`CostCommand`, field by field so it stops at the first wrong answer) and `ErrorDemo` all use it, so there is one set of calculator messages. Do not write calculator messages anywhere else.
 
-Docs still showing the old menu calculator messages (to update in the final docs pass, not before): README sample outputs and `docs/what-if-questions.md`. Controllers that build their own JSON use the `dto/` records; the others return core objects (`ModelPrice`, `Recommender.Pick`, `SearchService.SearchResult`, ...) so the JSON stays exactly as before.
+Controllers that build their own JSON use the `dto/` records; the others return core objects (`ModelPrice`, `Recommender.Pick`, `SearchService.SearchResult`, ...) so the JSON stays exactly as before.
 
 `docs/report/report.md` (lines 266-267) still names `TokenTallyController`. Do not edit it unless the user asks.
 
@@ -217,6 +216,6 @@ Design decisions:
 | 3 | api: per-feature controllers, request/response records, `ApiErrors`, `WorkloadParser`. Same URLs and JSON. |
 | 4 | cli: `Menu` + per-feature commands. Same options and output. |
 | 5 | Frontend: split `index.html` into per-tab JS modules. |
-| 6 | Replace `TestRunner` with `BuildCheck`, add Javadoc `@author` headers, update README. |
+| 6 | Replace `TestRunner` with `BuildCheck`, add Javadoc `@author` headers, update README. (done) |
 
 Feature-level fixes (for example the cost calculator ignoring the request size when the minimum context is blank, `cost/Recommender.java` line 36) come after the refactor, as separate tasks.

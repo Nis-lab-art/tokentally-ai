@@ -6,8 +6,11 @@ import java.util.HashMap;
 import tokentally.model.ModelPrice;
 import tokentally.util.Heap;
 
-// owner: Nishan Giri
-// cheapest models, min heap
+/**
+ * Finds the cheapest models for a workload with a min heap.
+ *
+ * @author Nishan Giri
+ */
 public class Recommender {
 
     public static class Pick {

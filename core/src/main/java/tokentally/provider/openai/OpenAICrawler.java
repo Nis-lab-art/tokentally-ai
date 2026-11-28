@@ -2,8 +2,11 @@ package tokentally.provider.openai;
 
 import tokentally.crawler.Crawler;
 
-// owner: Abhinav Pandey
-// openai pages
+/**
+ * Crawler for the OpenAI pricing pages.
+ *
+ * @author Abhinav Pandey
+ */
 public class OpenAICrawler implements Crawler {
 
     public String provider() {

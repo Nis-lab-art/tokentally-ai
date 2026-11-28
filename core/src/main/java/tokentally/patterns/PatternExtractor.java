@@ -5,8 +5,11 @@ import java.util.LinkedHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-// owner: Aakriti Mainali
-// regex pattern finder
+/**
+ * Finds prices, context sizes, dates and model ids in page text with regular expressions.
+ *
+ * @author Aakriti Mainali
+ */
 public class PatternExtractor {
 
     // prices

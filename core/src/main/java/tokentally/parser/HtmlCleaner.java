@@ -2,8 +2,15 @@ package tokentally.parser;
 
 import java.util.ArrayList;
 
-// owner: Khem Raj Adhikari
-// html to text and tables
+/**
+ * Turns html into plain text and tables by scanning the tags, with no html library.
+ *
+ * @author Aakriti Mainali
+ * @author Abhinav Pandey
+ * @author Khem Raj Adhikari
+ * @author Nishan Giri
+ * @author Shrijana Karki
+ */
 public class HtmlCleaner {
 
     private static final String[] DROP = {"script", "style", "svg", "noscript", "nav", "header", "footer", "aside", "head"};

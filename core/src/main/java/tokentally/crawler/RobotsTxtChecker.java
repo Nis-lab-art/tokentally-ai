@@ -4,8 +4,15 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-// owner: Khem Raj Adhikari
-// robots.txt rules
+/**
+ * Reads robots.txt and tells whether a path may be crawled.
+ *
+ * @author Aakriti Mainali
+ * @author Abhinav Pandey
+ * @author Khem Raj Adhikari
+ * @author Nishan Giri
+ * @author Shrijana Karki
+ */
 public class RobotsTxtChecker {
 
     private final Fetcher fetcher;

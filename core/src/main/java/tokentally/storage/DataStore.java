@@ -10,8 +10,11 @@ import tokentally.model.ModelPrice;
 import tokentally.model.Page;
 import tokentally.parser.HtmlCleaner;
 
-// owner: Abhinav Pandey
-// saves and loads data
+/**
+ * Saves and loads the crawled pages, the raw html and the prices.
+ *
+ * @author Abhinav Pandey
+ */
 public class DataStore {
 
     public static final String[] CSV_HEADER = {"provider", "model", "tier", "input", "cached_input", "output",

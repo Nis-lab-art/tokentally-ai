@@ -10,8 +10,15 @@ import java.util.regex.Pattern;
 import tokentally.model.Page;
 import tokentally.parser.HtmlCleaner;
 
-// owner: Khem Raj Adhikari
-// bfs crawl, queue + hash set
+/**
+ * Breadth-first crawl with a queue and a hash set of seen urls.
+ *
+ * @author Aakriti Mainali
+ * @author Abhinav Pandey
+ * @author Khem Raj Adhikari
+ * @author Nishan Giri
+ * @author Shrijana Karki
+ */
 public class WebCrawler {
 
     private static final Pattern HREF = Pattern.compile("href=\"([^\"#]+)");

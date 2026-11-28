@@ -35,7 +35,7 @@
                             <arguments>
                                 <argument>-classpath</argument>
                                 <classpath/>
-                                <argument>tokentally.TestRunner</argument>
+                                <argument>tokentally.BuildCheck</argument>
                                 <argument>../data</argument>
                             </arguments>
                         </configuration>

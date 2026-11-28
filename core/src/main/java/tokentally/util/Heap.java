@@ -3,8 +3,11 @@ package tokentally.util;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-// owner: Nishan Giri
-// binary heap
+/**
+ * Binary heap ordered by a comparator, used as a min heap or a max heap by several features.
+ *
+ * @author Nishan Giri
+ */
 public class Heap<T> {
 
     private final ArrayList<T> items = new ArrayList<>();

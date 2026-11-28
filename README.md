@@ -14,7 +14,7 @@ TokenTally AI crawls the official pricing pages of five AI providers (OpenAI, Go
 | Aakriti Mainali | Z.ai | word completion, finding patterns |
 | Khem Raj Adhikari | xAI Grok | search frequency, html cleaning |
 
-The slides are `docs/slides/TokenTally_AI_Presentation.pptx` (made by `docs/slides/make_slides.js`). Every java file has an `owner` line. The list by member is in `submission/FILES.md`. Run `submission/build.sh` to make the upload files (source as `.java` and `.txt`, a zip, the report and the slides).
+The slides are `docs/slides/TokenTally_AI_Presentation.pptx` (made by `docs/slides/make_slides.js`). Every java class has a Javadoc header with an `@author` tag for each owner, and every javascript file and `index.html` has an `@author` comment. The list by member is in `submission/FILES.md`. Run `submission/build.sh` to make the upload files (source as `.java` and `.txt`, a zip, the report and the slides).
 
 ## Folders
 
@@ -60,11 +60,11 @@ Search with a typo (option 1), the spell suggestion and the ranked pages:
 
 ```
 loading data from data ...
-TokenTally AI  |  194 model prices  |  81 pages  |  4713 words
+TokenTally AI  |  195 model prices  |  81 pages  |  4718 words
 
 1
 > search for: gemnii
-searched 6 time(s) so far
+searched 3 time(s) so far
 "gemnii" not found. did you mean: gemini genie genai
 showing results for "gemini"
 pages ranked by how often the words show up:
@@ -84,7 +84,7 @@ Bad input is stopped with a short message:
 
 ```
 loading data from data ...
-TokenTally AI  |  194 model prices  |  81 pages  |  4713 words
+TokenTally AI  |  195 model prices  |  81 pages  |  4718 words
 
 1
 > search for: @@@bad
@@ -95,7 +95,7 @@ Word completion (option 2):
 
 ```
 loading data from data ...
-TokenTally AI  |  194 model prices  |  81 pages  |  4713 words
+TokenTally AI  |  195 model prices  |  81 pages  |  4718 words
 
 2
 > start of a word: claude-op
@@ -106,7 +106,7 @@ Cost calculator (option 8), 2M input and 500K output tokens a day, 20 percent ca
 
 ```
 loading data from data ...
-TokenTally AI  |  194 model prices  |  81 pages  |  4713 words
+TokenTally AI  |  195 model prices  |  81 pages  |  4718 words
 
 8
 > input tokens per day (like 2M or 500K): 2M
@@ -147,46 +147,34 @@ Price history (option 13), the log starts at the first run so changes show after
 
 ```
 loading data from data ...
-TokenTally AI  |  194 model prices  |  81 pages  |  4713 words
+TokenTally AI  |  195 model prices  |  81 pages  |  4718 words
 
 13
-> 194 price lines in the log, 0 price changes
+> 196 price lines in the log, 0 price changes
 no price has changed yet, crawl again later to see changes
+   2026-11-26  new  openai     gpt-6.2-astra-healthcare       fast      input $16  output $80
+   2026-11-26  new  openai     gpt-6.2-astra-healthcare       standard  input $8  output $40
 ```
 
-All checks (`./run.sh check`):
+The build check (`./run.sh check`, class `core/src/test/java/tokentally/BuildCheck.java`) loads the saved data and calls every feature once. It runs offline on a copy of `data`, never crawls, and stops the build with the name of the feature that failed:
 
 ```
-ok   heap keeps order
-ok   robots.txt rules
-ok   url normalize and links
-ok   html cleaner
-ok   price cell helpers
-ok   openai parser
-ok   claude parser
-ok   gemini parser
-ok   z.ai parser
-ok   xai parser
-ok   tokenizer
-ok   inverted index and phrase search
-ok   boyer moore and kmp match a slow count
-ok   edit distance
-ok   spell checker
-ok   trie and word completion
-ok   search frequency saved to a file
-ok   hardening: bad input and damaged files
-ok   price history log
-ok   error handling demo (no case may crash)
-ok   experiments give sane numbers
-ok   page ranking
-ok   input validation
-ok   pattern finding
-ok   cost calculation
-ok   recommendation filters and order
-ok   saved data: parsers and accuracy
-ok   saved data: engine and speed
-
-147 checks passed, 0 failed
+ok   load saved data
+ok   web crawler (robots.txt and links)
+ok   html parsers (five providers)
+ok   inverted index
+ok   frequency count (kmp and boyer moore)
+ok   spell checking
+ok   word completion
+ok   page ranking and search frequency
+ok   data validation
+ok   finding patterns
+ok   workload cost calculator
+ok   catalog (model card, compare, free models, warnings)
+ok   price history
+ok   error handling demo
+ok   experiments
+build check passed
 ```
 
 ## Error handling and experiments
@@ -230,27 +218,9 @@ The experiments compare our data structures with the plain way, measured on the 
 
 ![experiments tab](docs/report/figures/ui-experiments.png)
 
-### "What if I..." buttons in the page and the menu
+### "What if I ..." in the menu
 
-Instead of typing the strange input yourself, every tab has a row of "What if I..." buttons. A button fills in the real form with the strange value and presses the real button, so you see exactly what a user would see. Examples: type "2 million" as tokens, search for symbols, mistype a model name, compare 12 models, open a model that does not exist, ask for a $0.01 budget.
-
-- a wrong value marks the field and says what is wrong under it
-- a refused input shows an amber box with the reason ("Handled: nothing crashed")
-- a safe answer with nothing found shows a green box and, for model names, a "did you mean" list
-- the Error handling tab has the same buttons for the rest (empty word, capitals, a model that is not there, a huge number)
-- in the menu, option 20 "what if I ..." lists the situations of each member as numbers, you pick one and it prints what you type, the result and what the program says
-
-![what if I type 2 million](docs/report/figures/wi-calculator-reject.png)
-
-![what if the budget is too small](docs/report/figures/wi-calculator-nofit.png)
-
-![what if I search with a typo](docs/report/figures/wi-search-typo.png)
-
-![what if I search with symbols](docs/report/figures/wi-search-symbols.png)
-
-![what if I mistype a model name in compare](docs/report/figures/wi-compare-mistype.png)
-
-![what if I open a model that does not exist](docs/report/figures/wi-models-missing.png)
+Menu option 20 lists the situations of each member as numbers. You pick one and it prints what you type, the result and what the program says. On the web page the Error handling tab shows every case and has a "Try to break it yourself" form.
 
 The menu print of the same cases (option 18, shortened to the first member):
 
@@ -269,13 +239,13 @@ ok  spell checking / very long word  [a x 1000]
 ok  spell checking / typo of a model name  [claude-opus-5-6x]
       -> suggests claude-opus-5-5
 ok  cost calculator / token amount with words  [2 million]
-      -> "2 million" is not a token amount, use 2M, 500K or 1,000,000
+      -> "2 million" is not a valid amount for input tokens per day, use 2M, 500K or 1,000,000 (not above 1000 trillion)
 ok  cost calculator / token amount far too big  [999999999999B]
-      -> that number is too big to be a real workload
+      -> "999999999999B" is not a valid amount for input tokens per day, use 2M, 500K or 1,000,000 (not above 1000 trillion)
 ok  cost calculator / negative token amount  [-500K]
-      -> "-500K" is not a token amount, use 2M, 500K or 1,000,000
+      -> "-500K" is not a valid amount for input tokens per day, use 2M, 500K or 1,000,000 (not above 1000 trillion)
 ok  cost calculator / cached share above 100 percent  [150]
-      -> cached share must be 0 to 100 percent
+      -> the cached share must be a number from 0 to 100 percent
 ok  cost calculator / budget nobody can meet  [$0.01 a month, no free models]
       -> no model fits, the page says to raise the budget
 ok  cost calculator / context window nobody has  [minimum 100M tokens]
@@ -338,7 +308,7 @@ Use "Eclipse IDE for Enterprise Java and Web Developers" (it has Maven built in)
 1. File > Import > Maven > Existing Maven Projects, pick the top folder of the repo. Eclipse finds `core`, `cli` and `api`. If a red error stays, right click a project > Maven > Update Project.
 2. Menu: open `cli/src/main/java/tokentally/cli/Menu.java`, right click > Run As > Java Application. The menu shows in the console and uses the saved data in `data`. Pick option 12 to crawl the live pages again.
 3. Web page: open `api/src/main/java/tokentally/api/ApiApplication.java`, right click > Run As > Java Application, then open http://localhost:8080.
-4. Checks: open `core/src/test/java/tokentally/TestRunner.java` and Run As > Java Application. It prints how many checks passed.
+4. Build check: open `core/src/test/java/tokentally/BuildCheck.java` and Run As > Java Application. It prints `build check passed` or the feature that failed.
 
 Eclipse runs each project from its own folder, so the data is found at `../data`.
 
@@ -348,7 +318,7 @@ From the top folder of the repo. Mac or Linux:
 
 ```
 ./run.sh cli               # menu
-./run.sh check             # build everything and run all checks
+./run.sh check             # build everything and run the build check
 ./run.sh web               # web page on http://localhost:8080
 ./run.sh crawl             # crawl the five pricing sites again (about a minute)
 ```
@@ -357,7 +327,7 @@ Windows (command prompt, needs the jdk on the path):
 
 ```
 run.bat cli                & menu
-run.bat check              & build everything and run all checks
+run.bat check              & build everything and run the build check
 run.bat web                & web page on http://localhost:8080
 run.bat crawl              & crawl the five pricing sites again
 ```
@@ -383,7 +353,7 @@ Every feature has its own package in `core/src/main/java/tokentally`:
 | providers | `provider/Providers` (the one list of crawler and parser pairs), `provider/openai`, `gemini`, `anthropic`, `zai`, `xai` |
 | spell checking | `spellcheck/SpellChecker`, `spellcheck/EditDistance` |
 | word completion | `completion/Trie`, `completion/WordCompleter` |
-| frequency count | `frequency/FrequencyCounter`, `frequency/BoyerMoore`, `frequency/KMPMatcher` |
+| frequency count | `frequency/FrequencyCounter`, `frequency/BoyerMoore`, `frequency/KMPMatcher`, `frequency/WholeWord` |
 | search frequency | `searchfrequency/SearchFrequency` |
 | page ranking | `ranking/PageRanker`, `util/Heap` |
 | inverted indexing | `index/InvertedIndex`, `index/Tokenizer` |
@@ -399,3 +369,4 @@ Every feature has its own package in `core/src/main/java/tokentally`:
 | loaded data | `app/Snapshot` (everything built from one load or crawl), `app/SnapshotBuilder` |
 | menu (`cli/src/main/java/tokentally/cli`) | `Menu` (options and loop), `commands/` (one class per feature, for example `CostCommand`, `SpellCheckCommand`); `app/Engine` in core is the entry point that hands each request to its feature |
 | web api (`api/src/main/java/tokentally/api`) | one controller per tab: `CostController`, `SearchController`, `CatalogController`, `HistoryController`, `InsightsController`, `DemoController`; `ApiErrors` turns every error into a short message; `dto/` has the request and response records |
+| build check (`core/src/test/java/tokentally`) | `BuildCheck` loads the saved data and calls every feature once |

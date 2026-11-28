@@ -18,8 +18,11 @@ import tokentally.searchfrequency.SearchFrequency;
 import tokentally.spellcheck.EditDistance;
 import tokentally.validation.InputValidator;
 
-// owner: Aakriti Mainali
-// timing experiments
+/**
+ * Timing experiments that compare each feature's algorithm with a simple approach.
+ *
+ * @author Aakriti Mainali
+ */
 public class Experiments {
 
     public static class Row {

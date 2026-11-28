@@ -6,8 +6,15 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
-// owner: Khem Raj Adhikari
-// downloads pages
+/**
+ * Downloads pages.
+ *
+ * @author Aakriti Mainali
+ * @author Abhinav Pandey
+ * @author Khem Raj Adhikari
+ * @author Nishan Giri
+ * @author Shrijana Karki
+ */
 public class Fetcher {
 
     public static final String USER_AGENT = "Mozilla/5.0 (compatible; TokenTallyBot/1.0; COMP8547 course project)";

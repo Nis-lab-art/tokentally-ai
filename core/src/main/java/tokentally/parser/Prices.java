@@ -4,8 +4,15 @@ import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-// owner: Nishan Giri
-// read prices from text
+/**
+ * Reads dollar amounts and token sizes from price text.
+ *
+ * @author Aakriti Mainali
+ * @author Abhinav Pandey
+ * @author Khem Raj Adhikari
+ * @author Nishan Giri
+ * @author Shrijana Karki
+ */
 public class Prices {
 
     private static final Pattern DOLLAR = Pattern.compile("\\$\\s?([0-9][0-9,]*(?:\\.[0-9]+)?)");

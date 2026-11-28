@@ -26,8 +26,11 @@ import tokentally.storage.DataStore;
 import tokentally.storage.PriceHistory;
 import tokentally.validation.InputValidator;
 
-// owner: Shrijana Karki
-// bad input cases
+/**
+ * Bad input and edge cases for every feature, used to show that none of them crashes.
+ *
+ * @author Shrijana Karki
+ */
 public class ErrorDemo {
 
     public static class Case {

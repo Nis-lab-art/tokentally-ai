@@ -2,8 +2,11 @@ package tokentally.provider.xai;
 
 import tokentally.crawler.Crawler;
 
-// owner: Khem Raj Adhikari
-// xai pages
+/**
+ * Crawler for the xAI pricing pages.
+ *
+ * @author Khem Raj Adhikari
+ */
 public class XaiCrawler implements Crawler {
 
     public String provider() {

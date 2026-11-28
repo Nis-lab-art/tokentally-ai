@@ -2,8 +2,11 @@ package tokentally.provider.gemini;
 
 import tokentally.crawler.Crawler;
 
-// owner: Shrijana Karki
-// gemini pages
+/**
+ * Crawler for the Gemini pricing pages.
+ *
+ * @author Shrijana Karki
+ */
 public class GeminiCrawler implements Crawler {
 
     public String provider() {

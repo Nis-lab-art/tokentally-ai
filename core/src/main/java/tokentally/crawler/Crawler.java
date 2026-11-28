@@ -1,7 +1,14 @@
 package tokentally.crawler;
 
-// owner: Aakriti Mainali
-// crawler interface
+/**
+ * The crawler of one provider.
+ *
+ * @author Aakriti Mainali
+ * @author Abhinav Pandey
+ * @author Khem Raj Adhikari
+ * @author Nishan Giri
+ * @author Shrijana Karki
+ */
 public interface Crawler {
 
     String provider();

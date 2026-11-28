@@ -2,8 +2,15 @@ package tokentally.parser;
 
 import java.util.ArrayList;
 
-// owner: Khem Raj Adhikari
-// one html table
+/**
+ * One table read from a page: its heading and its rows of cell text.
+ *
+ * @author Aakriti Mainali
+ * @author Abhinav Pandey
+ * @author Khem Raj Adhikari
+ * @author Nishan Giri
+ * @author Shrijana Karki
+ */
 public class HtmlTable {
 
     public String heading = "";
