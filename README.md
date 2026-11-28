@@ -186,7 +186,7 @@ Every member's features are checked with bad, odd and extreme inputs. The progra
 ```
 
 - menu option 18 runs the bad input cases, option 19 runs the measured experiments, option 20 lets you pick one situation (the exit option is now 21)
-- the web page has the tabs Error handling and Experiments
+- the web page has the code for the Error handling and Experiments tabs, but both are hidden from the tab bar for now (see `TABS` in `js/main.js`)
 - `./run.sh check` fails if any case crashes
 
 What the program does with bad input:
@@ -220,7 +220,7 @@ The experiments compare our data structures with the plain way, measured on the 
 
 ### "What if I ..." in the menu
 
-Menu option 20 lists the situations of each member as numbers. You pick one and it prints what you type, the result and what the program says. On the web page the Error handling tab shows every case and has a "Try to break it yourself" form.
+Menu option 20 lists the situations of each member as numbers. You pick one and it prints what you type, the result and what the program says. The hidden Error handling tab on the web page shows every case and has a "Try to break it yourself" form.
 
 The menu print of the same cases (option 18, shortened to the first member):
 

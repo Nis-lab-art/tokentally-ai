@@ -81,7 +81,7 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
 - Reuse the component classes in `index.html` (`btn`, `btn-secondary`, `btn-outline`, `btn-sm`, `inp`, `lab`, `box`, `table-wrap`, `th`, `td`, `tabs-list`, `tab-trigger`, `menu`, `menu-item`, `note`, `alert` + `alert-ok`/`alert-warn`, `badge`, `link`, `empty`) instead of long class lists.
 - Provider dots and member colours are fixed identity colours, not theme colours.
 - Every JS file starts with a JSDoc header with `@author`; `index.html` with an HTML comment header.
-- The "What if I..." buttons were removed from the web tabs on purpose. The menu keeps option 20 and the Error handling tab keeps the 54 cases and the "Try to break it yourself" form. Do not add the buttons back unless asked.
+- The "What if I..." buttons were removed from the web tabs on purpose. The menu keeps option 20 and the Error handling tab keeps the 54 cases and the "Try to break it yourself" form. The Error handling and Experiments tabs are hidden from the tab bar on purpose (the user decided on 2026-11-28); their code stays, and `TABS` in `js/main.js` shows them again. Do not add the buttons back unless asked.
 
 ### 4. Testing
 - **No unit tests.** Do not add JUnit, Mockito, AssertJ or test classes per feature.

@@ -41,28 +41,46 @@
   <div id="toasts" class="fixed top-4 right-4 z-50 flex flex-col gap-2 w-[min(22rem,calc(100vw-2rem))]"></div>
 
   <!-- calculator -->
-  <section id="calculator" class="tab grid md:grid-cols-[340px_1fr] gap-8 items-start">
-    <form id="calcForm" class="box">
-      <h3 class="font-semibold text-sm mb-4">Your workload</h3>
-      <div class="grid grid-cols-2 gap-3">
-        <label class="lab">Input tokens / day<input name="inputPerDay" value="2M" class="inp" /></label>
-        <label class="lab">Output tokens / day<input name="outputPerDay" value="500K" class="inp" /></label>
+  <section id="calculator" class="tab grid md:grid-cols-[400px_1fr] gap-10 items-start">
+    <form id="calcForm" class="box !p-6">
+      <h3 class="font-semibold text-base mb-1">Describe your workload</h3>
+      <p class="text-sm text-muted-foreground mb-4">Tell us how much text you send to a model and how much you get back. We work out the monthly cost on every model.</p>
+
+      <div class="mb-6">
+        <div class="text-xs font-medium text-muted-foreground mb-2">Not sure? Start from an example</div>
+        <div class="flex flex-wrap gap-2" id="presets">
+          <button type="button" class="btn btn-outline btn-sm" data-in="1M" data-out="300K" data-cached="30">Chatbot</button>
+          <button type="button" class="btn btn-outline btn-sm" data-in="5M" data-out="200K" data-cached="0">Document summaries</button>
+          <button type="button" class="btn btn-outline btn-sm" data-in="20M" data-out="2M" data-cached="60">Coding agent</button>
+        </div>
       </div>
-      <label class="lab">Provider<select name="provider" class="inp"><option value="">all</option></select></label>
-      <label class="flex items-center gap-2 text-sm mb-2"><input type="checkbox" name="batchOk" class="accent-primary" /> batch or flex is fine</label>
-      <label class="flex items-center gap-2 text-sm mb-4"><input type="checkbox" name="skipFree" class="accent-primary" /> hide free models</label>
-      <details class="mb-4">
-        <summary class="cursor-pointer text-xs font-medium text-muted-foreground mb-3">More options</summary>
-        <label class="lab">Input that hits the cache (%)<input name="cachedPercent" value="0" class="inp" /></label>
-        <label class="lab">Tokens in one request<input name="promptSize" placeholder="like 250K" class="inp" /></label>
-        <label class="lab">Smallest context window<input name="minContext" placeholder="like 200K" class="inp" /></label>
-        <label class="lab">Monthly budget ($)<input name="budget" placeholder="no limit" class="inp" /></label>
+
+      <div class="grid grid-cols-2 gap-4">
+        <label class="lab">Tokens you send per day<input name="inputPerDay" value="2M" class="inp" /></label>
+        <label class="lab">Tokens you get back per day<input name="outputPerDay" value="500K" class="inp" /></label>
+      </div>
+      <p class="text-xs text-muted-foreground -mt-1 mb-6">Type 2M, 500K or 1,000,000. A token is about three quarters of a word, so 2M tokens is roughly 1.5 million words.</p>
+
+      <label class="lab">Provider<select name="provider" class="inp"><option value="">all providers</option></select></label>
+      <label class="flex items-center gap-2 text-sm mb-2"><input type="checkbox" name="batchOk" class="accent-primary" /> batch or flex is fine (cheaper, but slower answers)</label>
+      <label class="flex items-center gap-2 text-sm mb-6"><input type="checkbox" name="skipFree" class="accent-primary" /> hide free models</label>
+
+      <details class="mb-6" open>
+        <summary class="cursor-pointer text-sm font-medium mb-3">Fine tuning (optional)</summary>
+        <div class="grid grid-cols-2 gap-4">
+          <label class="lab">Input that is cached (%)<input name="cachedPercent" value="0" class="inp" /><span class="block mt-1 font-normal">text you send again and again</span></label>
+          <label class="lab">Tokens in one request<input name="promptSize" placeholder="like 250K" class="inp" /><span class="block mt-1 font-normal">models that cannot hold it are left out</span></label>
+          <label class="lab">Smallest context window<input name="minContext" placeholder="like 200K" class="inp" /><span class="block mt-1 font-normal">how much a model can read at once</span></label>
+          <label class="lab">Monthly budget ($)<input name="budget" placeholder="no limit" class="inp" /><span class="block mt-1 font-normal">models above it are left out</span></label>
+        </div>
       </details>
-      <button class="btn w-full">Find the cheapest</button>
+      <button class="btn w-full">Show the cheapest models</button>
+      <p class="text-xs text-muted-foreground text-center mt-3">The list updates when you change a value.</p>
     </form>
     <div>
-      <h3 class="font-semibold text-sm mb-3">Cheapest per month</h3>
-      <div id="picks"><div class="empty">fill in your workload and press the button</div></div>
+      <h3 class="font-semibold text-base mb-1">Cheapest per month</h3>
+      <p class="text-sm text-muted-foreground mb-4">The cheapest model is first. Each bar compares a model with the most expensive one shown.</p>
+      <div id="picks"><div class="empty">working out the cheapest models ...</div></div>
     </div>
   </section>
 

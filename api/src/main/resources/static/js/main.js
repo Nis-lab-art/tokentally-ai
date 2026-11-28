@@ -16,7 +16,9 @@ import { loadHistory } from './history.js'
 import { loadInsights } from './insights.js'
 import { loadErrors } from './errors.js'
 
-const TABS = [['calculator', 'Cost calculator'], ['search', 'Search'], ['models', 'Models'], ['compare', 'Compare'], ['history', 'Price history'], ['insights', 'Insights'], ['errors', 'Error handling'], ['experiments', 'Experiments']]
+// the Error handling and Experiments tabs are hidden for now. To show them again add
+// ['errors', 'Error handling'] and ['experiments', 'Experiments'] at the end of this list
+const TABS = [['calculator', 'Cost calculator'], ['search', 'Search'], ['models', 'Models'], ['compare', 'Compare'], ['history', 'Price history'], ['insights', 'Insights']]
 const FIRST_OPEN = { models: loadModels, compare: runCompare, history: loadHistory, insights: loadInsights, errors: loadErrors }
 const loaded = {}
 

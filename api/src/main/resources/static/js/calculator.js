@@ -1,6 +1,7 @@
 /**
  * Cost calculator tab: sends the workload form to /api/recommend and shows the cheapest models
- * per month. A wrong value is marked under its field.
+ * per month. It runs when the tab opens, when a value changes and when an example workload is
+ * picked. A wrong value is marked under its field.
  *
  * @author Abhinav Pandey
  * @author Nishan Giri
@@ -10,8 +11,13 @@ import { PROVIDERS, clearFail, clearFieldErrors, fail, fieldError, reaction, siz
 
 PROVIDERS.forEach((p) => document.querySelector('select[name=provider]').add(new Option(p, p)))
 
-$('calcForm').onsubmit = (e) => {
+const calcForm = $('calcForm')
+let autoRun = false // true while the run was not started by the button, so the cursor stays where it is
+
+calcForm.onsubmit = (e) => {
   e.preventDefault(); clearFail(); clearFieldErrors(e.target)
+  const keepFocus = autoRun ? document.activeElement : null
+  autoRun = false
   const f = new FormData(e.target)
   const form = Object.fromEntries(f.entries()); form.batchOk = e.target.batchOk.checked; form.skipFree = e.target.skipFree.checked
   call('/recommend', form).then((picks) => {
@@ -26,5 +32,23 @@ $('calcForm').onsubmit = (e) => {
         <div class="h-1.5 bg-muted rounded-full my-2.5 overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:${Math.max(2, p.cost.total / max * 100)}%"></div></div>
         <div class="text-xs text-muted-foreground">input $${p.cost.input.toFixed(2)} · cached $${p.cost.cached.toFixed(2)} · output $${p.cost.output.toFixed(2)}${p.price.contextWindow > 0 ? ' · context ' + size(p.price.contextWindow) : ''}</div>
       </div></div>`).join('')
-  }).catch((err) => { err.field ? fieldError(e.target, err.field, err.message) : fail(err); $('picks').innerHTML = '' })
+  }).catch((err) => { err.field ? fieldError(e.target, err.field, err.message) : fail(err); $('picks').innerHTML = ''; keepFocus?.focus() })
 }
+
+// an example workload fills the three numbers and shows the answer at once
+$('presets').onclick = (e) => {
+  const preset = e.target.closest('button')
+  if (!preset) return
+  calcForm.inputPerDay.value = preset.dataset.in
+  calcForm.outputPerDay.value = preset.dataset.out
+  calcForm.cachedPercent.value = preset.dataset.cached
+  autoRun = true
+  calcForm.requestSubmit()
+}
+
+// the list follows the form: a change (leaving a field, a tick, a pick) runs it again
+calcForm.onchange = () => { autoRun = true; calcForm.requestSubmit() }
+
+// show the answer for the example values when the tab opens
+autoRun = true
+calcForm.requestSubmit()
