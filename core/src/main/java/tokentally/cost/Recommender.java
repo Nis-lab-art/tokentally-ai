@@ -36,7 +36,8 @@ public class Recommender {
             if (w.minContext > 0 && (p.contextWindow < 0 || p.contextWindow < w.minContext)) {
                 continue;
             }
-            if (w.minContext > 0 && p.contextWindow > 0 && w.promptSize > p.contextWindow) {
+            // one request must fit too, even when no minimum context is given
+            if (p.contextWindow > 0 && w.promptSize > p.contextWindow) {
                 continue;
             }
             Pick pick = new Pick();

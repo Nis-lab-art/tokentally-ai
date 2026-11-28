@@ -131,6 +131,12 @@ public final class BuildCheck {
             Workload workload = WorkloadParser.parse("2M", "500K", "", "", "", "", "true", "", "");
             // hand check: 30 days of 2M input at $2 and 0.5M output at $6 is $210
             require(Math.abs(CostCalculator.monthly(price, workload).total - 210) < 1e-6, "monthly cost is not 210");
+            // a request bigger than a model's context window rules that model out, minimum context or not
+            Workload bigRequest = WorkloadParser.parse("2M", "500K", "", "250K", "", "", "", "", "");
+            for (Recommender.Pick pick : engine.recommend(bigRequest, 1000)) {
+                require(pick.price.contextWindow <= 0 || pick.price.contextWindow >= 250_000,
+                        pick.price.model + " cannot hold a 250K request");
+            }
             ArrayList<Recommender.Pick> picks = engine.recommend(workload, 5);
             require(picks.size() == 5, "fewer than five picks");
             for (int i = 1; i < picks.size(); i++) {
