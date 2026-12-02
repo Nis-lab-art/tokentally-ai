@@ -67,10 +67,26 @@ public class CrawlAll {
                 log.add("  " + e);
             }
         }
-        ArrayList<ModelPrice> prices = parseSaved(store);
-        store.savePrices(prices);
-        log.add("parsed " + prices.size() + " model prices");
+        ArrayList<ModelPrice> prices = reparse(store);
+        log.add("combined " + prices.size() + " model prices into prices.csv");
         return log;
+    }
+
+    // each provider to its own csv, then one combined csv
+    public static ArrayList<ModelPrice> reparse(DataStore store) throws Exception {
+        ArrayList<ModelPrice> all = parseSaved(store);
+        for (Crawler c : CRAWLERS) {
+            ArrayList<ModelPrice> mine = new ArrayList<>();
+            for (ModelPrice p : all) {
+                if (p.provider.equals(c.provider())) {
+                    mine.add(p);
+                }
+            }
+            if (!mine.isEmpty()) {
+                store.savePricesFor(c.provider(), mine);
+            }
+        }
+        return store.combine();
     }
 
     // parse saved pages
@@ -89,13 +105,23 @@ public class CrawlAll {
                     break;
                 }
             }
-            all.addAll(parserFor(c.provider()).parse(html, url));
+            try {
+                all.addAll(parserFor(c.provider()).parse(html, url));
+            } catch (RuntimeException e) {
+                // one broken parser must not stop the other four
+                System.out.println(c.provider() + " parser failed, skipped: " + e);
+            }
         }
         return all;
     }
 
+    // java CrawlAll [folder] crawls again, java CrawlAll [folder] --reparse only parses the saved pages
     public static void main(String[] args) throws Exception {
         DataStore store = new DataStore(args.length > 0 ? args[0] : "data");
+        if (args.length > 1 && args[1].equals("--reparse")) {
+            System.out.println("combined " + reparse(store).size() + " model prices");
+            return;
+        }
         for (String line : run(store, 20)) {
             System.out.println(line);
         }

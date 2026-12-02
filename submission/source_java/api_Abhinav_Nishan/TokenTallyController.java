@@ -124,6 +124,12 @@ public class TokenTallyController {
         return engine.patterns(url);
     }
 
+    // data quality per provider
+    @GetMapping("/quality")
+    public Object quality() {
+        return engine.quality();
+    }
+
     @GetMapping("/problems")
     public Object problems() {
         return engine.dataProblems();

@@ -374,6 +374,27 @@ public class TestRunner {
             + "openai,gpt-x,standard,1,0.1,2,,,,,,,n,u\nopenai,gpt-y,standard,abc,0.1,2,,,,,,,n,u\nshort,row\n\n");
         DataStore ds = new DataStore(dir.toString());
         check(ds.loadPrices().size() == 1 && ds.badRows == 2, "damaged prices rows are skipped and counted");
+
+        // every provider writes its own csv, combine joins them and refuses another schema
+        Path cdir = Files.createTempDirectory("combine");
+        DataStore cs = new DataStore(cdir.toString());
+        ArrayList<ModelPrice> a = new ArrayList<>();
+        a.add(price("gpt-x", "standard", 1, 0.1, 2));
+        ArrayList<ModelPrice> b = new ArrayList<>();
+        ModelPrice g = price("grok-x", "standard", 3, -1, 4);
+        g.provider = "xai";
+        b.add(g);
+        cs.savePricesFor("openai", a);
+        cs.savePricesFor("xai", b);
+        check(cs.combine().size() == 2 && cs.loadPrices().size() == 2, "two provider csv files combine into one");
+        Files.writeString(cdir.resolve("prices").resolve("zai.csv"), "model,price\nglm,1\n");
+        threw = false;
+        try {
+            cs.combine();
+        } catch (java.io.IOException ex) {
+            threw = ex.getMessage().contains("schema");
+        }
+        check(threw, "a csv with other columns is refused");
     }
 
     static void priceHistory() throws Exception {
