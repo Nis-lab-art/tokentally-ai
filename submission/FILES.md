@@ -69,6 +69,7 @@ Made by `submission/build.sh` from the `@author` lines of every file.
 
 - `cli/src/main/java/tokentally/cli/commands/HtmlCleanerCommand.java`
 - `cli/src/main/java/tokentally/cli/commands/SearchFrequencyCommand.java`
+- `core/src/main/java/tokentally/parser/HtmlCleaner.java`
 - `core/src/main/java/tokentally/provider/xai/XaiCrawler.java`
 - `core/src/main/java/tokentally/provider/xai/XaiParser.java`
 - `core/src/main/java/tokentally/searchfrequency/SearchFrequency.java`
@@ -113,7 +114,6 @@ Made by `submission/build.sh` from the `@author` lines of every file.
 - `core/src/main/java/tokentally/crawler/Fetcher.java`
 - `core/src/main/java/tokentally/crawler/RobotsTxtChecker.java`
 - `core/src/main/java/tokentally/crawler/WebCrawler.java`
-- `core/src/main/java/tokentally/parser/HtmlCleaner.java`
 - `core/src/main/java/tokentally/parser/HtmlTable.java`
 - `core/src/main/java/tokentally/parser/PriceParser.java`
 - `core/src/main/java/tokentally/parser/Prices.java`
