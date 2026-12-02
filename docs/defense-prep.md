@@ -157,40 +157,155 @@ From the saved crawl: 81 pages, 195 prices. "no context" counts price rows, a mo
 
 **How do you show what happened in the backend?** The **Backend log** at the bottom of the web page (closed by default) shows, for every request: the spell check suggestions with their edit distance, how many pages each keyword is on in the inverted index, the score of every ranked page split by keyword, the cost formula with real numbers for the top picks, the Boyer-Moore and KMP comparisons, and every page of a crawl.
 
-# 5 data structures we used (basic questions)
+# 5 data structures and storage (basic questions)
 
-Every member must know this table, and their own rows in detail. All of them are written by us or come from the JDK collections, no outside library.
+Every member must know this section, and their own structures in detail. All structures are written by us or are plain JDK collections, no outside library.
 
-| data structure | where (class) | owner | what it does for us | main operations and cost | why this one |
-|---|---|---|---|---|---|
-| queue (`ArrayDeque`) | WebCrawler | all five | urls still to visit, first in first out, so the crawl goes level by level (breadth first) | add at the end, take from the front, O(1) | BFS needs FIFO. A stack would go deep first and could follow one link chain to the page limit |
-| hash set (`HashSet`) | WebCrawler, ZaiParser | all five, Aakriti | urls already seen, model ids already read | add and contains, O(1) on average | checking "seen before?" in a list would be O(n) for every link |
-| hash map (`HashMap`) | InvertedIndex, SearchFrequency, Recommender, OpenAIParser, PriceHistory | Abhinav, Khem Raj, Nishan | key to value lookups: word → pages, search → count, model → cheapest tier, provider\|model\|tier → price | put and get, O(1) on average | the fastest lookup by key, order is not needed |
-| inverted index (hash map of hash maps of lists) | InvertedIndex | Abhinav | word → page url → list of positions | add a page O(words), find a word O(1), phrase by position + 1 | a search reads one entry, not 81 pages. Positions give exact phrases |
-| array list (`ArrayList`) | positions in the index, prices, pages, the heap's storage | everyone | ordered list that grows | get by index O(1), add at the end O(1) amortized | simple and fast for lists we read in order |
-| tree map (`TreeMap`) | SearchFrequency, Trie | Khem Raj, Aakriti | keys kept sorted: count → searches for the top list, letter → child node in the trie | put, get O(log n), in order walk | gives the top searches and the trie's words in a to z order without sorting afterwards |
-| trie | Trie, WordCompleter | Aakriti | words stored letter by letter, a count where a word ends | insert O(word length), find a prefix O(prefix length) | completion only walks the prefix, a list would check every word (about 30 times slower measured) |
-| binary heap, our own (`util/Heap`) | SpellChecker, WordCompleter, PageRanker, Recommender | Nishan | always gives the best item next. Min heap or max heap by a comparator | push and pop O(log n), peek O(1) | we need only the top few (best 5 words, top 10 pages, cheapest 10 models). Written by us because the course asks for it, `PriorityQueue` is not used |
-| 2D array (dynamic programming table) | EditDistance | Nishan | d[i][j] = fewest edits to turn the first i letters into the first j letters | fill the table O(a × b) time and space | the standard Levenshtein method, each cell from three neighbours |
-| lps array (KMP prefix table) | KMPMatcher | Abhinav | for each position, the longest prefix that is also a suffix | build O(m), search O(n + m) | after a mismatch the text never moves back |
-| bad character and good suffix tables | BoyerMoore | Abhinav | how far the word can jump after a mismatch | build O(m) for the bad character table, search usually far below n | skips most characters, 4.6 times fewer compared than KMP on our pages |
-| linked hash map (`LinkedHashMap`) | PatternExtractor, spell suggestions, data problems | Aakriti, Nishan, Shrijana | a map that keeps the order things were added | like a hash map, O(1) | the page and the menu show results in a fixed, readable order |
-| regular expressions (`java.util.regex`) | InputValidator, PatternExtractor, parsers | Shrijana, Aakriti, each parser owner | a pattern for tokens, money, dates, prices, context sizes | about linear in the text | the course features "data validation" and "finding patterns" are regex by definition |
-| record (`Snapshot`) in an `AtomicReference` | Engine, SnapshotBuilder | Abhinav | all loaded data in one object that never changes | swap the whole thing at once after a crawl | a request never sees half old, half new data while a crawl runs |
-| bounded queue (`ArrayDeque`) | Engine backend log | Abhinav, Nishan | the last 400 log lines for the page | add at the end, drop from the front, O(1) | old lines fall off, memory stays small |
-| csv file per provider, one schema | DataStore | Abhinav | the saved data of every member in the same 14 columns | write each file, combine reads them all O(rows) | every member's data fits together, a wrong file is refused |
+## 5.1 every data structure we used
 
-**Typical basic questions**
+**Queue (ArrayDeque)**
 
-- *What is the difference between a hash map and a tree map?* Hash map: O(1) on average, no order. Tree map: O(log n), keys always sorted. We use the tree map only where we need the order (top searches, letters in the trie).
-- *What is a heap, and how is it different from sorting?* A heap keeps the best item on top. Getting the top k is O(n + k log n) instead of sorting everything in O(n log n). With our small data both are about the same speed, we measured it and say so.
-- *Why BFS and not DFS for the crawler?* BFS visits the pages closest to the pricing page first. With a page limit of 20 those are the most useful pages. DFS could spend the whole limit on one deep chain of links.
-- *What is an inverted index?* A map from each word to where it appears, the opposite of a page that lists its words. A search looks up the word directly.
-- *How does a trie save time?* Words with the same start share the same path, so finding all words for a prefix only walks that prefix.
-- *Why a dp table for edit distance?* The distance of two words is built from the distances of their shorter prefixes, each cell needs only its left, top and top-left neighbour.
-- *What is the lps table in KMP?* For each position in the word, the length of the longest part that is both a prefix and a suffix. After a mismatch we jump to that length instead of starting over.
-- *Boyer-Moore in one sentence?* Compare from the right end of the word and, on a mismatch, jump as far as the bad character and good suffix tables allow.
-- *Worst case of your search features?* Spell check O(vocabulary × a × b) but words of very different length are skipped. Ranking O(p log p) for p pages. Completion O(prefix + words under it).
+- Where: WebCrawler (owner: all five)
+- What it does: holds the urls still to visit, first in first out, so the crawl goes level by level (breadth first)
+- Operations and cost: add at the end and take from the front, O(1)
+- Why this one: breadth first search needs first in first out. A stack would go deep first and could spend the 20 page limit on one chain of links
+
+**Hash set (HashSet)**
+
+- Where: WebCrawler, ZaiParser (owner: all five, Aakriti)
+- What it does: remembers urls already seen and model ids already read
+- Operations and cost: add and contains, O(1) on average
+- Why this one: checking "seen before?" in a list would cost O(n) for every link
+
+**Hash map (HashMap)**
+
+- Where: InvertedIndex, SearchFrequency, Recommender, OpenAIParser, PriceHistory (owner: Abhinav, Khem Raj, Nishan)
+- What it does: key to value lookups: word to pages, search to count, model to its cheapest tier, provider and model and tier to a price
+- Operations and cost: put and get, O(1) on average
+- Why this one: the fastest lookup by key when the order does not matter
+
+**Inverted index (hash map → hash map → list)**
+
+- Where: InvertedIndex (owner: Abhinav)
+- What it does: word → page url → list of positions where the word is
+- Operations and cost: add a page O(words), find a word O(1) on average, a phrase by checking position + 1
+- Why this one: a search reads one entry instead of all 81 pages, the positions give exact phrase search
+
+**Array list (ArrayList)**
+
+- Where: positions in the index, prices, pages, the inside of our heap (owner: everyone)
+- What it does: an ordered list that grows
+- Operations and cost: get by index O(1), add at the end O(1) on average
+- Why this one: simple and fast for lists we read in order
+
+**Tree map (TreeMap)**
+
+- Where: SearchFrequency (top list), Trie (children of a node) (owner: Khem Raj, Aakriti)
+- What it does: keeps keys sorted: count → searches, letter → child node
+- Operations and cost: put and get O(log n), walk in sorted order
+- Why this one: the top searches and the completed words come out already in order, no sort afterwards
+
+**Trie**
+
+- Where: Trie, WordCompleter (owner: Aakriti)
+- What it does: stores words letter by letter, with a count where a word ends
+- Operations and cost: insert O(word length), find a prefix O(prefix length), then collect the words below it
+- Why this one: completion only walks the prefix, a list checks every word, about 30 times slower when we measured
+
+**Binary heap, our own (util/Heap)**
+
+- Where: SpellChecker, WordCompleter, PageRanker, Recommender (owner: Nishan)
+- What it does: always gives the best item next, a comparator makes it a min heap or a max heap
+- Operations and cost: push and pop O(log n), peek O(1)
+- Why this one: we only need the top few (5 suggestions, 10 pages, 10 models). We wrote it ourselves, java.util.PriorityQueue is not used
+
+**2D array, dynamic programming table**
+
+- Where: EditDistance (owner: Nishan)
+- What it does: d[i][j] = fewest inserts, deletes and replaces to turn the first i letters of one word into the first j letters of the other
+- Operations and cost: fill the table O(a × b) time and space
+- Why this one: the standard Levenshtein method, each cell comes from its left, top and top-left neighbours
+
+**lps array (KMP prefix table)**
+
+- Where: KMPMatcher (owner: Abhinav)
+- What it does: for each position of the word, the longest part that is both a prefix and a suffix
+- Operations and cost: build O(m), search O(n + m)
+- Why this one: after a mismatch the text never moves back
+
+**Bad character and good suffix tables**
+
+- Where: BoyerMoore (owner: Abhinav)
+- What it does: how far the word may jump after a mismatch
+- Operations and cost: build the tables once per word, the search usually checks far fewer than n characters
+- Why this one: on our pages it compares about 4.6 times fewer characters than KMP
+
+**Linked hash map (LinkedHashMap)**
+
+- Where: PatternExtractor, spell suggestions, data problems (owner: Aakriti, Nishan, Shrijana)
+- What it does: a map that keeps the order things were added
+- Operations and cost: like a hash map, O(1)
+- Why this one: results show in a fixed, readable order
+
+**Regular expressions (java.util.regex)**
+
+- Where: InputValidator, PatternExtractor, WorkloadParser, the parsers (owner: Shrijana, Aakriti, Nishan, each parser owner)
+- What it does: patterns for tokens, money, dates, prices, context sizes, model ids
+- Operations and cost: about linear in the text
+- Why this one: the course features data validation and finding patterns are regular expressions by definition
+
+**Snapshot record in an AtomicReference**
+
+- Where: Engine, SnapshotBuilder (owner: Abhinav)
+- What it does: all loaded data (prices, pages, index, trie, spell checker, ranker) in one object that never changes
+- Operations and cost: swap the whole object at once after a crawl, O(1)
+- Why this one: a request never sees half old, half new data while a crawl runs
+
+**Bounded queue for the backend log (ArrayDeque)**
+
+- Where: Engine (owner: Abhinav, Nishan)
+- What it does: the last 400 lines of what the server did
+- Operations and cost: add at the end and drop from the front, O(1)
+- Why this one: old lines fall off, so memory stays small
+
+## 5.2 where we store things
+
+We use **plain files in the `data/` folder**, no database. Everything the program needs is loaded into memory when it starts.
+
+| file | what is in it | written by | read by |
+|---|---|---|---|
+| `data/raw/<provider>.html` | the pricing page of each provider, scripts and styles removed | the crawl (`DataStore.saveRaw`) | the parsers |
+| `data/pages/<provider>.txt` | the clean text of every crawled page, each page starts with `@@url` and `@@title` lines | the crawl (`DataStore.savePages`) | the inverted index, trie, spell checker, patterns, frequency count |
+| `data/prices/<provider>.csv` | one provider's prices in the 14 column schema | the parse step (`DataStore.savePricesFor`) | the combine step |
+| `data/prices.csv` | all prices, the five files joined | `DataStore.combine()` | everything at start up |
+| `data/price_history.csv` | date, provider, model, tier, input, cached, output, one line only when a price is new or changed, never rewritten | a crawl (`PriceHistory.record`) | the Price history tab, menu option 13 |
+| `data/search_history.txt` | count, a tab, the search text, one line per search word | every search (`SearchFrequency`) | top searches |
+
+In memory: after start up all data sits in one `Snapshot` (prices, pages, the index, the trie, the spell checker, the ranker). Requests only read it. A crawl builds a new snapshot and swaps it in when it is complete.
+
+**Questions about storage**
+
+- *Why files and not a database?* The data is small (about 2 MB, 195 prices, 81 pages) and is read once at start up. Files need no server, work offline and anyone can open them. A database would be the next step for many users or many crawls.
+- *Why csv for prices?* One row per price with fixed columns, easy to read and to check by hand or in Excel, and the same format for all five members.
+- *Why keep the raw html?* So we can parse again (`CrawlAll --reparse`) after fixing a parser, without crawling the sites again.
+- *How do you load the data?* `DataStore` reads `prices.csv` and the page files, `SnapshotBuilder` builds the index, trie, spell checker and ranker, and fills context windows from the model pages with regex.
+- *What happens if a file is damaged?* A damaged csv row is skipped and counted, a broken history line is skipped, a provider csv with other columns is refused, a missing data folder stops the program with one message.
+- *Can two people write at the same time?* Search counts are `synchronized`. Only a crawl writes the data files, and only one crawl runs at a time.
+- *How big does it get?* Price history only grows when a price changes, the search history has one line per distinct search, the rest is replaced by a crawl.
+- *Where is the data in memory?* In the `Snapshot`: lists of `ModelPrice` and `Page`, the `InvertedIndex` (hash maps), the `Trie` (tree maps), the spell checker's word counts (hash map).
+
+## 5.3 typical basic questions
+
+- *Hash map against tree map?* Hash map: O(1) on average, no order. Tree map: O(log n), keys always sorted. We use the tree map only where the order matters.
+- *What is a heap, and why not just sort?* A heap keeps the best item on top. The top k costs O(n + k log n) instead of O(n log n) for a full sort. With our small data both take about the same time, we measured it and say so.
+- *Why BFS and not DFS for the crawler?* BFS visits the pages closest to the pricing page first, and with a limit of 20 pages those are the most useful.
+- *What is an inverted index?* A map from each word to where it appears, the opposite of a page listing its words. A search looks the word up directly.
+- *How does a trie save time?* Words with the same start share one path, so a prefix is found by walking only that prefix.
+- *Why a dp table for edit distance?* The distance of two words is built from the distances of their shorter prefixes.
+- *What is the lps table?* For each position of the word, the length of the longest part that is both a prefix and a suffix, so after a mismatch we jump there instead of starting again.
+- *Boyer-Moore in one sentence?* Compare from the right end of the word and on a mismatch jump as far as the two tables allow.
+- *Worst cases?* Spell check O(vocabulary × a × b) but very different lengths are skipped. Ranking O(p log p) for p pages. Completion O(prefix + words under it). Boyer-Moore O(n × m) on text like aaaa, near n / m on normal text.
+- *Which structure did you write yourselves?* The heap, the trie, the inverted index, the dp table, the KMP and Boyer-Moore tables, the crawler's breadth first search. The JDK gives only the basic collections.
 
 # 6 each member
 
