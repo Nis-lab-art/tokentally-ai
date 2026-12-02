@@ -2,186 +2,185 @@ package tokentally.app;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
 
+import tokentally.catalog.Catalog;
 import tokentally.cost.Recommender;
 import tokentally.cost.Workload;
+import tokentally.crawler.CrawlAll;
+import tokentally.frequency.FrequencyCounter;
 import tokentally.model.ModelPrice;
 import tokentally.model.Page;
-import tokentally.rank.PageRanker;
-import tokentally.regex.InputValidator;
-import tokentally.regex.PatternExtractor;
-import tokentally.search.SearchFrequency;
-import tokentally.text.FrequencyCounter;
-import tokentally.text.InvertedIndex;
-import tokentally.text.SpellChecker;
-import tokentally.text.Tokenizer;
-import tokentally.text.Trie;
-import tokentally.text.WordCompleter;
+import tokentally.patterns.PatternExtractor;
+import tokentally.search.SearchService;
+import tokentally.searchfrequency.SearchFrequency;
+import tokentally.storage.DataStore;
+import tokentally.storage.PriceHistory;
+import tokentally.validation.InputValidator;
+import tokentally.validation.PriceChecks;
 
-// owner: Abhinav Pandey
-// loads data, runs features
+/**
+ * Entry point for the menu and the web app: loads the saved data and hands each request to its
+ * feature.
+ *
+ * @author Abhinav Pandey
+ */
 public class Engine {
 
-    public final DataStore store;
-    public ArrayList<ModelPrice> prices = new ArrayList<>();
-    public ArrayList<Page> pages = new ArrayList<>();
-    public InvertedIndex index;
-    public Trie trie;
-    public WordCompleter completer;
-    public SpellChecker spell;
-    public PageRanker ranker;
-    public SearchFrequency searches;
-    public PriceHistory history;
+    private final DataStore store;
+    private final SearchFrequency searches;
+    private final PriceHistory history;
+    // the loaded data, swapped as a whole after a crawl so a request never sees half old, half new data
+    private final AtomicReference<Snapshot> current = new AtomicReference<>();
+    // backend log: what each request did and how the result was worked out, shown on the web page
+    private final java.util.ArrayDeque<String> notes = new java.util.ArrayDeque<>();
+    private long noteCount;
+    private volatile boolean stopCrawl;
 
     public Engine(String dataFolder) {
-        store = new DataStore(dataFolder);
-        searches = new SearchFrequency(Path.of(dataFolder, "search_history.txt"));
-        history = new PriceHistory(Path.of(dataFolder));
+        Path folder = Path.of(dataFolder).toAbsolutePath().normalize();
+        store = new DataStore(folder.toString());
+        searches = new SearchFrequency(folder.resolve("search_history.txt"));
+        history = new PriceHistory(folder);
     }
 
-    // saved data first
+    /** Read the saved data. No crawl and no writes. */
     public void load() throws Exception {
         if (!store.hasData()) {
-            CrawlAll.run(store, 20);
+            throw new IllegalStateException("no saved data in " + store.folder()
+                    + ", copy the data folder there or run a crawl first (./run.sh crawl)");
         }
-        prices = store.loadPrices();
-        pages = store.loadPages();
+        ArrayList<ModelPrice> prices = store.loadPrices();
+        ArrayList<Page> pages = store.loadPages();
         if (prices.isEmpty() || pages.isEmpty()) {
-            throw new IllegalStateException("no saved data in " + store.folder() + " and the crawl found nothing, "
-                    + "check the internet connection and the data folder");
+            throw new IllegalStateException("the saved data in " + store.folder()
+                    + " has no prices or no pages, run a crawl first (./run.sh crawl)");
         }
-        history.record(today(), prices);
-        build();
+        current.set(SnapshotBuilder.build(prices, pages));
     }
 
-    // crawl again
+    /** Crawl again without reporting while it runs. */
     public ArrayList<String> recrawl() throws Exception {
-        ArrayList<String> log = CrawlAll.run(store, 20);
-        prices = store.loadPrices();
-        pages = store.loadPages();
-        int moved = history.record(today(), prices);
-        log.add("price history: " + moved + " new or changed price lines");
-        build();
+        return recrawl(line -> { });
+    }
+
+    /**
+     * Crawl again, one crawl at a time. The old data stays in use until the new snapshot is ready.
+     *
+     * @param progress receives every crawled page and provider summary as it happens
+     */
+    public synchronized ArrayList<String> recrawl(Consumer<String> progress) throws Exception {
+        stopCrawl = false;
+        note("crawl started: 5 providers, at most 20 pages each, depth 2, 400 ms between pages");
+        ArrayList<String> log = CrawlAll.run(store, 20, line -> {
+            progress.accept(line);
+            note("crawl: " + line);
+        }, () -> stopCrawl);
+        current.set(SnapshotBuilder.build(store.loadPrices(), store.loadPages()));
+        note((stopCrawl ? "crawl stopped, " : "crawl finished, ") + snapshot().prices().size() + " prices loaded");
+        stopCrawl = false;
         return log;
     }
 
-    private static String today() {
-        return java.time.LocalDate.now().toString();
+    /** Asks a running crawl to stop before its next page. Pages already saved stay. */
+    public void stopCrawl() {
+        stopCrawl = true;
+        note("stop asked, the crawl ends before its next page");
     }
 
-    private void build() {
-        fillSizesFromModelPages();
-
-        index = new InvertedIndex();
-        for (Page p : pages) {
-            index.add(p);
+    /** Adds one line to the backend log. */
+    public void note(String line) {
+        // own lock, not the engine's, so notes still work while a crawl holds the engine
+        synchronized (notes) {
+            addNote(line);
         }
-
-        // words and model ids
-        HashMap<String, Integer> vocab = new HashMap<>(index.totals());
-        for (ModelPrice p : prices) {
-            vocab.merge(p.model, 1, Integer::sum);
-        }
-        trie = new Trie();
-        for (var e : vocab.entrySet()) {
-            trie.insert(e.getKey(), e.getValue());
-        }
-        completer = new WordCompleter(trie);
-        spell = new SpellChecker(vocab, 2);
-        ranker = new PageRanker(index);
     }
 
-    // sizes from model pages
-    private void fillSizesFromModelPages() {
-        for (ModelPrice p : prices) {
-            for (Page page : pages) {
-                if (!page.provider.equals(p.provider) || !pageIsAbout(page.url, p.model)) {
-                    continue;
-                }
-                // try both word orders
-                if (p.contextWindow < 0) {
-                    p.contextWindow = PatternExtractor.firstSize(PatternExtractor.CONTEXT_WINDOW_FIRST, page.text);
-                }
-                if (p.contextWindow < 0) {
-                    p.contextWindow = PatternExtractor.firstSize(PatternExtractor.CONTEXT_WINDOW, page.text);
-                }
-                if (p.maxOutput < 0) {
-                    p.maxOutput = PatternExtractor.firstSize(PatternExtractor.MAX_OUTPUT_FIRST, page.text);
-                }
-                if (p.maxOutput < 0) {
-                    p.maxOutput = PatternExtractor.firstSize(PatternExtractor.MAX_OUTPUT, page.text);
+    private void addNote(String line) {
+        noteCount++;
+        notes.addLast(noteCount + "|" + java.time.LocalTime.now().withNano(0) + "|" + line);
+        while (notes.size() > 400) {
+            notes.removeFirst();
+        }
+    }
+
+    /** Log lines after the given number, each as number|time|text. */
+    public ArrayList<String> notesAfter(long after) {
+        ArrayList<String> out = new ArrayList<>();
+        synchronized (notes) {
+            for (String n : notes) {
+                if (Long.parseLong(n.substring(0, n.indexOf('|'))) > after) {
+                    out.add(n);
                 }
             }
         }
+        return out;
     }
 
-    // is this the model page
-    static boolean pageIsAbout(String url, String model) {
-        String u = url.endsWith("/overview") ? url.substring(0, url.length() - 9) : url;
-        String last = u.substring(u.lastIndexOf('/') + 1).toLowerCase();
-        return last.equals(model) || ("claude-" + last).equals(model);
+    /** Data quality of every provider. */
+    public ArrayList<PriceChecks.Quality> quality() {
+        return PriceChecks.quality(snapshot().prices(), snapshot().pages());
+    }
+
+    public Snapshot snapshot() {
+        Snapshot s = current.get();
+        if (s == null) {
+            throw new IllegalStateException("the data is not loaded yet");
+        }
+        return s;
+    }
+
+    public DataStore store() {
+        return store;
+    }
+
+    public SearchFrequency searches() {
+        return searches;
+    }
+
+    public PriceHistory history() {
+        return history;
     }
 
     // ---------------- search ----------------
 
-    public static class SearchResult {
-        public String query;
-        public int timesSearched;
-        public ArrayList<String> unknownWords = new ArrayList<>();
-        public LinkedHashMap<String, ArrayList<SpellChecker.Suggestion>> suggestions = new LinkedHashMap<>();
-        public ArrayList<PageRanker.Result> pages = new ArrayList<>();
-        public HashMap<String, Integer> phraseHits = new HashMap<>();
-        public ArrayList<ModelPrice> models = new ArrayList<>();
-        public String searchedInstead = ""; // suggestion used
-    }
-
-    public SearchResult search(String query) {
-        if (query == null || query.isBlank()) {
-            throw new IllegalArgumentException("type something to search for");
+    public SearchService.SearchResult search(String query) {
+        SearchService.SearchResult r;
+        try {
+            r = snapshot().search().search(query, searches);
+        } catch (IllegalArgumentException e) {
+            note("search \"" + query + "\" refused by the input regex: " + e.getMessage());
+            throw e;
         }
-        if (!InputValidator.searchWord(query)) {
-            throw new IllegalArgumentException("use letters, digits, spaces, dots and dashes only (max 60 chars)");
-        }
-        SearchResult r = new SearchResult();
-        r.query = query.trim().toLowerCase();
-        r.timesSearched = searches.record(r.query);
-
-        for (String w : Tokenizer.words(r.query)) {
-            if (!spell.isKnown(w)) {
-                r.unknownWords.add(w);
-                r.suggestions.put(w, spell.suggest(w, 5));
+        note("search \"" + r.query + "\": searched " + r.timesSearched + " time(s), counted in the search frequency hash map");
+        for (String w : r.unknownWords) {
+            StringBuilder s = new StringBuilder();
+            for (var x : r.suggestions.get(w)) {
+                s.append(' ').append(x.word).append(" (distance ").append(x.distance).append(", seen ").append(x.frequency).append(')');
             }
+            note("  spell check: \"" + w + "\" is not in the vocabulary, edit distance <= 2 gives" + (s.length() == 0 ? " nothing" : s));
         }
-        r.pages = ranker.rank(r.query, 10);
-
-        // retry with suggestion
-        if (r.pages.isEmpty() && !r.unknownWords.isEmpty()) {
-            StringBuilder fixed = new StringBuilder();
-            boolean allFixed = true;
-            for (String w : Tokenizer.words(r.query)) {
-                ArrayList<SpellChecker.Suggestion> s = r.suggestions.get(w);
-                if (s == null) {
-                    fixed.append(w).append(' ');
-                } else if (!s.isEmpty()) {
-                    fixed.append(s.get(0).word).append(' ');
-                } else {
-                    allFixed = false;
-                }
-            }
-            if (allFixed) {
-                r.searchedInstead = fixed.toString().trim();
-                r.pages = ranker.rank(r.searchedInstead, 10);
-            }
+        String used = r.searchedInstead.isEmpty() ? r.query : r.searchedInstead;
+        if (!r.searchedInstead.isEmpty()) {
+            note("  no page had the typed words, searched again with \"" + used + "\"");
         }
-        if (Tokenizer.words(r.query).size() > 1) {
-            r.phraseHits = index.phrase(r.query);
+        var index = snapshot().index();
+        for (String w : tokentally.index.Tokenizer.words(used)) {
+            note("  inverted index: \"" + w + "\" is on " + index.postings(w).size() + " page(s), " + index.total(w) + " time(s) in all");
         }
-        for (ModelPrice p : prices) {
-            if (p.tier.equals("standard") && p.model.contains(r.query.replace(' ', '-'))) {
-                r.models.add(p);
+        note("  page ranking: score = keyword hits on the page, max heap, top " + r.pages.size() + " taken");
+        int rank = 1;
+        for (var p : r.pages) {
+            if (rank > 5) {
+                break;
             }
+            StringBuilder parts = new StringBuilder();
+            for (String w : tokentally.index.Tokenizer.words(used)) {
+                parts.append(parts.length() == 0 ? "" : " + ").append(w).append(' ').append(index.count(w, p.url));
+            }
+            note("    " + rank++ + ". score " + p.score + " = " + parts + ", " + p.keywordsFound + " keyword(s)  " + p.url);
         }
         return r;
     }
@@ -190,7 +189,9 @@ public class Engine {
         if (prefix == null) {
             return new ArrayList<>();
         }
-        return completer.complete(prefix.trim().toLowerCase(), howMany);
+        ArrayList<String> words = snapshot().completer().complete(prefix.trim().toLowerCase(), howMany);
+        note("word completion \"" + prefix.trim() + "\": walked the trie, heap gave " + words.size() + " word(s) " + words);
+        return words;
     }
 
     public ArrayList<FrequencyCounter.Result> frequency(String word, String url) {
@@ -198,7 +199,7 @@ public class Engine {
             throw new IllegalArgumentException("not a valid word");
         }
         ArrayList<Page> scope = new ArrayList<>();
-        for (Page p : pages) {
+        for (Page p : snapshot().pages()) {
             if (url == null || url.isBlank() || p.url.equals(url.trim())) {
                 scope.add(p);
             }
@@ -206,86 +207,20 @@ public class Engine {
         if (scope.isEmpty()) {
             throw new IllegalArgumentException("no crawled page with that url");
         }
-        return FrequencyCounter.countAll(word.trim(), scope);
-    }
-
-    // ---------------- models ----------------
-
-    public ArrayList<ModelPrice> models(String provider, String tier) {
-        ArrayList<ModelPrice> out = new ArrayList<>();
-        for (ModelPrice p : prices) {
-            if ((provider == null || provider.isEmpty() || p.provider.equals(provider))
-                    && (tier == null || tier.isEmpty() || p.tier.equals(tier))) {
-                out.add(p);
-            }
+        ArrayList<FrequencyCounter.Result> found = FrequencyCounter.countAll(word.trim(), scope);
+        for (FrequencyCounter.Result f : found) {
+            note("frequency \"" + word.trim() + "\" on " + f.url + ": Boyer-Moore " + f.boyerMoore + " (" + f.bmComparisons
+                + " chars compared), KMP " + f.kmp + " (" + f.kmpComparisons + " chars compared)");
         }
-        return out;
-    }
-
-    // all tiers
-    public ArrayList<ModelPrice> card(String model) {
-        ArrayList<ModelPrice> out = new ArrayList<>();
-        if (model == null) {
-            return out;
+        if (found.isEmpty()) {
+            note("frequency \"" + word.trim() + "\": 0 on " + scope.size() + " page(s)");
         }
-        for (ModelPrice p : prices) {
-            if (p.model.equalsIgnoreCase(model.trim())) {
-                out.add(p);
-            }
-        }
-        return out;
-    }
-
-    public ArrayList<ModelPrice> compare(String[] models) {
-        ArrayList<ModelPrice> out = new ArrayList<>();
-        if (models == null || models.length == 0) {
-            throw new IllegalArgumentException("type at least one model name");
-        }
-        if (models.length > 10) {
-            throw new IllegalArgumentException("compare up to 10 models at a time");
-        }
-        for (String m : models) {
-            for (ModelPrice p : card(m)) {
-                if (p.tier.equals("standard")) {
-                    out.add(p);
-                }
-            }
-        }
-        return out;
-    }
-
-    public ArrayList<ModelPrice> freeModels() {
-        ArrayList<ModelPrice> out = new ArrayList<>();
-        for (ModelPrice p : prices) {
-            if (p.isFree()) {
-                out.add(p);
-            }
-        }
-        return out;
-    }
-
-    // price warnings
-    public ArrayList<ModelPrice> warnings() {
-        ArrayList<ModelPrice> out = new ArrayList<>();
-        for (ModelPrice p : prices) {
-            String n = p.notes.toLowerCase();
-            if (n.contains("price change") || n.contains("limited-time") || n.contains("deprecated")) {
-                out.add(p);
-            }
-        }
-        return out;
-    }
-
-    public ArrayList<Recommender.Pick> recommend(Workload w, int howMany) {
-        if (w.inputPerDay + w.outputPerDay <= 0) {
-            throw new IllegalArgumentException("enter some input or output tokens, a workload of zero costs nothing");
-        }
-        return Recommender.recommend(prices, w, howMany);
+        return found;
     }
 
     public LinkedHashMap<String, LinkedHashMap<String, Integer>> patterns(String url) {
         StringBuilder text = new StringBuilder();
-        for (Page p : pages) {
+        for (Page p : snapshot().pages()) {
             if (url == null || url.isBlank() || p.url.equals(url.trim())) {
                 text.append(p.text).append('\n');
             }
@@ -293,15 +228,56 @@ public class Engine {
         return PatternExtractor.summary(text.toString());
     }
 
-    // suspicious prices
-    public LinkedHashMap<String, ArrayList<String>> dataProblems() {
-        LinkedHashMap<String, ArrayList<String>> out = new LinkedHashMap<>();
-        for (ModelPrice p : prices) {
-            ArrayList<String> probs = InputValidator.problems(p);
-            if (!probs.isEmpty()) {
-                out.put(p.provider + " " + p.model + " " + p.tier, probs);
-            }
+    // ---------------- models ----------------
+
+    public ArrayList<ModelPrice> models(String provider, String tier) {
+        return Catalog.models(snapshot().prices(), provider, tier);
+    }
+
+    public ArrayList<ModelPrice> card(String model) {
+        return Catalog.card(snapshot().prices(), model);
+    }
+
+    public ArrayList<ModelPrice> compare(String[] models) {
+        ArrayList<ModelPrice> found = Catalog.compare(snapshot().prices(), models);
+        note("compare " + models.length + " name(s): " + found.size() + " standard price(s) found");
+        return found;
+    }
+
+    public ArrayList<ModelPrice> freeModels() {
+        return Catalog.freeModels(snapshot().prices());
+    }
+
+    public ArrayList<ModelPrice> warnings() {
+        return Catalog.warnings(snapshot().prices());
+    }
+
+    public ArrayList<Recommender.Pick> recommend(Workload w, int howMany) {
+        if (w.inputPerDay + w.outputPerDay <= 0) {
+            throw new IllegalArgumentException("enter some input or output tokens, a workload of zero costs nothing");
         }
-        return out;
+        ArrayList<Recommender.Pick> picks = Recommender.recommend(snapshot().prices(), w, howMany);
+        note("cost calculator: " + w.inputPerDay + " input and " + w.outputPerDay + " output tokens a day, "
+            + Math.round(w.cachedShare * 100) + "% cached, " + w.days + " days, batch " + (w.batchOk ? "ok" : "no")
+            + (w.provider.isEmpty() ? "" : ", only " + w.provider) + (w.budget >= 0 ? ", budget $" + w.budget : "")
+            + (w.minContext > 0 ? ", context at least " + w.minContext : "") + (w.skipFree ? ", free hidden" : ""));
+        note("  checked " + snapshot().prices().size() + " prices, cheapest tier per model, min heap gave " + picks.size() + " pick(s)");
+        double cached = w.inputPerDay * w.cachedShare;
+        int shown = 0;
+        for (Recommender.Pick p : picks) {
+            if (shown++ == 3) {
+                break;
+            }
+            double cachedPrice = cached > 0 ? p.cost.cached * 1_000_000 / (w.days * cached) : 0;
+            note(String.format("  %d. %s %s: %d days x (%.0f x $%s + %.0f x $%s + %d x $%s) / 1M = $%.2f (input $%.2f, cached $%.2f, output $%.2f)%s",
+                shown, p.price.model, p.price.tier, w.days, w.inputPerDay - cached, ModelPrice.money(p.price.input).replace("$", "").replace("free", "0"),
+                cached, ModelPrice.money(cachedPrice).replace("$", "").replace("free", "0"), w.outputPerDay, ModelPrice.money(p.price.output).replace("$", "").replace("free", "0"), p.cost.total,
+                p.cost.input, p.cost.cached, p.cost.output, p.cost.longPrices ? ", long context prices" : ""));
+        }
+        return picks;
+    }
+
+    public LinkedHashMap<String, ArrayList<String>> dataProblems() {
+        return PriceChecks.problems(snapshot().prices());
     }
 }

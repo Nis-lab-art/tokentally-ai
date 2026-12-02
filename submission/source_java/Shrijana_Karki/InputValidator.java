@@ -1,4 +1,4 @@
-package tokentally.regex;
+package tokentally.validation;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -7,8 +7,11 @@ import java.util.regex.Pattern;
 
 import tokentally.model.ModelPrice;
 
-// owner: Shrijana Karki
-// regex input checks
+/**
+ * Checks user input and parsed prices with regular expressions.
+ *
+ * @author Shrijana Karki
+ */
 public class InputValidator {
 
     // 2M, 500K, 1,000,000

@@ -1,12 +1,15 @@
-package tokentally.text;
+package tokentally.spellcheck;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
 import tokentally.util.Heap;
 
-// owner: Nishan Giri
-// suggests close words
+/**
+ * Suggests close known words with edit distance and a min heap.
+ *
+ * @author Nishan Giri
+ */
 public class SpellChecker {
 
     public static class Suggestion {

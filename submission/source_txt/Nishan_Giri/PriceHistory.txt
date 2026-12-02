@@ -1,4 +1,4 @@
-package tokentally.app;
+package tokentally.storage;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -10,8 +10,11 @@ import java.util.HashMap;
 
 import tokentally.model.ModelPrice;
 
-// owner: Nishan Giri
-// dated price log
+/**
+ * Dated log of prices, used to find price changes and new models.
+ *
+ * @author Nishan Giri
+ */
 public class PriceHistory {
 
     private static final String HEADER = "date,provider,model,tier,input,cached_input,output";

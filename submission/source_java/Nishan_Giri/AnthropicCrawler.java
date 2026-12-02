@@ -1,7 +1,12 @@
-package tokentally.crawl;
+package tokentally.provider.anthropic;
 
-// owner: Nishan Giri
-// claude pages
+import tokentally.crawler.Crawler;
+
+/**
+ * Crawler for the Claude pricing pages.
+ *
+ * @author Nishan Giri
+ */
 public class AnthropicCrawler implements Crawler {
 
     public String provider() {

@@ -1,12 +1,19 @@
-package tokentally.parse;
+package tokentally.provider.xai;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
 import tokentally.model.ModelPrice;
+import tokentally.parser.HtmlCleaner;
+import tokentally.parser.HtmlTable;
+import tokentally.parser.PriceParser;
+import tokentally.parser.Prices;
 
-// owner: Khem Raj Adhikari
-// xai price tables
+/**
+ * Reads xAI prices from the pricing tables.
+ *
+ * @author Khem Raj Adhikari
+ */
 public class XaiParser implements PriceParser {
 
     public ArrayList<ModelPrice> parse(String html, String url) {

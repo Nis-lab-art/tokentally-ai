@@ -1,9 +1,12 @@
-package tokentally.text;
+package tokentally.index;
 
 import java.util.ArrayList;
 
-// owner: Abhinav Pandey
-// splits text into words
+/**
+ * Splits text into lowercase words and keeps model names like gpt-6.1 as one word.
+ *
+ * @author Abhinav Pandey
+ */
 public class Tokenizer {
 
     public static ArrayList<String> words(String text) {

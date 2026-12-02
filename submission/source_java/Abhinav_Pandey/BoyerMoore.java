@@ -1,7 +1,11 @@
-package tokentally.text;
+package tokentally.frequency;
 
-// owner: Abhinav Pandey
-// boyer moore search
+/**
+ * Boyer-Moore search with the bad character and good suffix rules. Counts whole-word matches and
+ * the character comparisons it makes.
+ *
+ * @author Abhinav Pandey
+ */
 public class BoyerMoore {
 
     private final String word;

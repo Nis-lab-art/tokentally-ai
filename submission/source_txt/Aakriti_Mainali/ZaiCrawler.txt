@@ -1,7 +1,12 @@
-package tokentally.crawl;
+package tokentally.provider.zai;
 
-// owner: Aakriti Mainali
-// z.ai pages
+import tokentally.crawler.Crawler;
+
+/**
+ * Crawler for the Z.ai pricing pages.
+ *
+ * @author Aakriti Mainali
+ */
 public class ZaiCrawler implements Crawler {
 
     public String provider() {

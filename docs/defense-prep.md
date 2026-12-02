@@ -1,264 +1,240 @@
-# defense preparation (group 10)
+---
+title: "TokenTally AI: defense preparation"
+subtitle: "Group 10, COMP 8547, read this before the defense"
+---
 
-Read all of it. Every member must be able to answer the group questions and every question in their own section without looking at the code. Practise the "explain your file from top to bottom" part out loud.
+# 1 the rules for the day
 
-## 0 the rules from the email
+- Upload the report, the slides and the source code (.java and .txt) by **11:59 pm the day before the defense** (`submission/build.sh` makes all of it).
+- The talk is **7 to 10 minutes including the live demo**. Points are lost above 10 or under 7 minutes. Aim for **9 minutes** so there is a minute of room.
+- **Every member presents.** After the talk each member gets their own questions.
+- One laptop for slides and demo, do not switch. Bring a USB-C to HDMI adapter for a MacBook.
+- The demo runs on the **saved data** (the combined csv). We do **not** crawl live during the talk.
 
-- deadline for the upload is 11:59 pm the day **before** the defense: report, presentation, source code as .java and .txt (`submission/`)
-- 7 to 10 minutes including the live demo, every member must present, then questions to each person
-- one laptop for slides and demo, do not switch. bring a usb-c to hdmi adapter for a MacBook
-- about 50 minutes in total for the group, only one chance
+Before the talk, on the demo laptop:
 
-Before the day: run the app on the demo laptop, open the slides, test the adapter, and keep `docs/demo/TokenTally_AI_Demo_95s.mp4` as a backup only (the demo has to be live).
+```
+./run.sh web        (windows: run.bat web)   then open http://localhost:8080
+```
 
-## 1 who presents what (about 9 minutes)
+Open the slides, check the adapter, keep `docs/demo/TokenTally_AI_Demo_95s.mp4` only as a backup if the laptop fails.
 
-| time | slide | who | says |
+# 2 the 10 minute plan, everyone speaks
+
+One person keeps a phone timer. The "by" column is when that slide must be finished.
+
+| slide | who | seconds | by |
 |---|---|---|---|
-| 0:00 | 1 title, 2 task | Abhinav | group, the problem, the task copied from the proposal |
-| 0:50 | 3 how it is built | Khem Raj | crawler, cleaner, parsers, csv, engine, menu and web |
-| 1:35 | 4 who did what | Shrijana | the table, owner line in every file |
-| 2:05 | 5 Abhinav | Abhinav | index, frequency count |
-| 2:50 | 6 Nishan | Nishan | spell checking, cost calculator |
-| 3:35 | 7 Shrijana | Shrijana | ranking, validation |
-| 4:20 | 8 Aakriti | Aakriti | completion, patterns |
-| 5:05 | 9 Khem Raj | Khem Raj | html cleaning, search frequency |
-| 5:50 | 10 additional features | Nishan | see the table below |
-| 6:20 | 11 errors and experiments | Shrijana, Aakriti | 54 cases, measured results |
-| 6:50 | 12 live demo | Abhinav drives, each member says one line on their own step | see section 1.2 |
-| 8:35 | 13 limits, 14 references | Aakriti | limits, next steps, thank you |
+| 1 title, 2 our task | Abhinav | 60 | 1:00 |
+| 3 who did what | Aakriti | 45 | 1:45 |
+| 4 additional features | Nishan | 45 | 2:30 |
+| 5 the pipeline | Khem Raj | 45 | 3:15 |
+| 6 crawler, index, frequency, ranking | Abhinav (index, frequency), Shrijana (crawler line, ranking) | 70 | 4:25 |
+| 7 completion, patterns, search frequency, spell check, calculator, validation | Aakriti, Khem Raj, Nishan, Shrijana, each their own row | 80 | 5:45 |
+| 8 measured results | Shrijana | 45 | 6:30 |
+| 9 live demo | see below | 135 | 8:45 |
+| 10 references, thank you | Aakriti | 15 | 9:00 |
 
-### 1.1 additional features, who owns and presents them
+**Live demo, 2 minutes 15, on the web page:**
 
-| feature | owner | files |
-|---|---|---|
-| workload cost calculator and recommendation | Nishan | Workload, CostCalculator, Recommender |
-| price history | Nishan | PriceHistory |
-| web api and web page (not a course requirement) | Abhinav and Nishan | ApiApplication, TokenTallyController, index.html |
-| error handling demo, the 54 cases | Shrijana | ErrorDemo |
-| measured experiments | Aakriti | Experiments |
-| per provider csv and combine, data quality table | Abhinav | DataStore, Engine.quality |
-| compare, model card, free models, price warnings | Khem Raj presents (shared) | Engine.compare, card, freeModels, warnings |
+1. Nishan (45 s): Cost calculator, 2M input, 500K output, tick hide free models, read the best pick.
+2. Shrijana (15 s): type `2 million` in the input field, the field turns red and says why.
+3. Abhinav (45 s): Search `gemnii`, show the spell suggestion and the ranked pages, press **count** on the first page (Boyer-Moore and KMP).
+4. Khem Raj (30 s): open the **Backend log** at the bottom, it shows the spell check distances, the index lookups, every ranking score and the cost formula of the top picks. Then the Insights tab: the data check per provider.
 
-### 1.2 live demo, 1 minute 45 (start the app before the talk)
+If the timer shows more than 6:45 when the demo starts, skip step 4.
 
-```
-cd api && ./run.sh          (windows: run.bat)   then open http://localhost:8080
-```
+## 2.1 fixes the Google Slides still need
 
-1. Nishan: Cost calculator, 2M in, 500K out, hide free, Find the cheapest
-2. Shrijana: What if I… type "2 million" (field turns red with the reason)
-3. Nishan: Search `gemnii` (did you mean gemini, ranked pages)
-4. Abhinav: press count on the first page (Boyer-Moore and KMP numbers)
-5. Aakriti: type `claude-op` (completion)
-6. Khem Raj: Insights tab (top searches, data check per provider, patterns)
-7. Abhinav: in a terminal `cd core && ./run.sh data abhinav`, option 15 `batch` (same core without Spring Boot)
+- Slide 9 still plans a **live crawl**. Remove it, the demo uses the saved data. Use the four steps above.
+- Slide 3 lists HtmlCleaner under Khem Raj, the code now agrees (`@author Khem Raj Adhikari`).
+- Numbers on slide 5 (81 pages, 195 prices, 4,718 words) match the saved data. Keep them.
+- Speaker notes: change "./run.sh crawl" in slide 9 to the demo above.
 
-Do **not** press "Crawl the live pages again" in the talk, it takes about a minute.
+# 3 the product, in plain words
 
-## 2 group questions (everyone must know these)
+**What it does.** It reads the official pricing pages of OpenAI, Google Gemini, Anthropic Claude, Z.ai and xAI, puts every model price in one format, and tells you what your workload will cost per month on every model.
 
-**What does the project do?**
-It crawls the official pricing pages of five AI providers, turns every price into one format and lets the user search, compare and work out the monthly cost of a workload.
+**Who would use it outside the course.**
+
+- A developer or a startup picking a model for a new product: "we will send about 2 million tokens a day, which model is cheapest and how much will it cost?"
+- A team that already pays for one provider and wants to know if moving or using batch would save money.
+- Someone tracking price changes: price history shows when a provider got cheaper or more expensive.
+- A student or researcher who needs a model with a large context window under a budget.
+
+**Why it is useful.** For the same workload one model can cost over 100 times more than another, every provider shows prices differently (tiers, cached input, long context, batch), and third-party comparison sites often disagree. We only read the providers' own pages.
+
+# 4 group questions, everyone must know these
 
 **How did you combine five people's work?**
-We agreed on three things first:
-1. the `Crawler` interface: every crawler gives `provider()`, `startUrl()` and `follow(url)`
-2. the `PriceParser` interface: every parser takes the html and returns a list of `ModelPrice`
-3. the csv schema below
+We agreed on three things first: the `Crawler` interface (start url and which links to follow), the `PriceParser` interface (html in, list of `ModelPrice` out) and the csv schema. `Providers` is one list of crawler and parser pairs. `CrawlAll` runs each pair, each parser's prices are written to its own file `data/prices/<provider>.csv`, and `DataStore.combine()` joins the five files into `data/prices.csv`. A file with different columns is refused ("does not follow the csv schema"), so one member can not break the combined file.
 
-Each member wrote their crawler, parser and two features against those. `CrawlAll` runs the five crawlers one after the other, each parser writes its own csv `core/data/prices/<provider>.csv`, then `DataStore.combine()` joins the five files into `core/data/prices.csv`. A file with different columns is refused ("does not follow the csv schema"), so one member can not break the combined file.
+**Did every csv use the same pattern?** Yes, the same 14 columns in the same order:
 
-**Did you use the same pattern for every csv?**
-Yes, the same 14 columns in the same order for all five:
-
-| column | meaning | if the page does not list it |
+| column | meaning | when the page does not list it |
 |---|---|---|
-| provider | openai, gemini, anthropic, zai, xai | always set |
-| model | model id, for example gpt-6.2-astra | always set |
-| tier | standard, batch, flex, priority, fast | always set |
-| input, cached_input, output | dollars per 1 million tokens | empty (-1 in java) |
+| provider, model, tier | who, which model, standard / batch / flex / priority / fast | always set |
+| input, cached_input, output | dollars per 1 million tokens | empty (-1 in Java) |
 | long_input, long_cached_input, long_output | price for long prompts | empty |
 | long_threshold | prompt size where the long price starts | empty |
-| context_window, max_output | tokens | empty, filled later from the model pages |
+| context_window, max_output | tokens | empty, filled from the model pages when we load |
 | notes | cache write price, free, deprecated, scheduled change | empty text |
-| url | page the price came from | always set |
+| url | the page the price came from | always set |
 
-0 means free, empty means not listed. We never guess a missing value.
+0 means free, empty means not listed. We never guess a value.
 
-**Is the core using Spring Boot?**
-No. `core` uses only the JDK, it compiles with `javac` and has its own menu (`TokenTallyApp`). Nothing in `core` imports Spring (`grep springframework core` finds nothing). `api` is a separate Spring Boot project that calls the same `Engine`. It was added by Abhinav and Nishan, it is not a required feature, so it is not counted as a feature.
+**Is the core using Spring Boot?** No. `core` is plain Java with only the JDK. `cli` (the menu) uses only `core`. `api` is a separate Spring Boot module that serves the web page and calls the same `core` classes. Each member's code is in `core` and runs without Spring Boot: `./run.sh cli nishan` shows only Nishan's menu options (also abhinav, shrijana, aakriti, khem).
 
-**Why does every crawler class look the same?**
-The crawling itself is shared (`WebCrawler`, breadth first). A provider crawler only says where to start and which links to follow, so the five classes have the same shape on purpose. The differences are in the start url, the follow rule and above all in the parsers, because every page is built differently (see each member).
+**Why do the five crawler classes look alike?** The crawling is shared (`WebCrawler`, breadth first). A provider crawler only says where to start and which links to follow, so they have the same shape on purpose. The parsers are very different, because every page is built differently.
 
-**How is the code split for the presentation?**
-`submission/presentation_code/java` and `/txt` have every file side by side, not split by member or package. `submission/source_java` and `/source_txt` have the same files split by member. `submission/FILES.md` lists who owns what.
+**What is the spell checker's word list (corpus)?** It is built from our own crawled pages: every word in the 81 pages with how often it appears, plus every model id. About 4,700 words. No outside dictionary, so it knows `gemini` and `glm-4.5` but not general English words that are not on these pages. Suggestions are words within edit distance 2, the closest first, then the most common.
 
-### 2.1 crawling and failure (asked a lot)
+## 4.1 crawling and failure
 
 | question | answer |
 |---|---|
-| How do you crawl? | breadth first from the pricing page, a queue of urls to visit and a hash set of urls seen, depth 2, at most 20 pages per provider |
-| How do you avoid the same page twice? | urls are normalized (no #part, no ?query, no trailing /) before they go into the hash set |
-| Do you respect the site? | robots.txt is read once per site and checked before every page, 400 ms wait between pages, a user agent that names the course |
+| How do you crawl? | breadth first from the pricing page: a queue of urls to visit and a hash set of urls seen, depth 2, at most 20 pages per provider |
+| How do you avoid a page twice? | urls are normalized (no #part, no ?query, no trailing /) before the hash set |
+| Are you polite to the sites? | robots.txt is read once per site and checked before every page, 400 ms between pages, the user agent names our course |
 | How long does it wait for a page? | 15 seconds to connect, 30 seconds for the whole answer |
-| What if a page does not answer? | a timeout, a dropped connection, http 429 or 5xx is tried once more after 1.5 seconds. If it fails again the error goes into the log and the crawl moves to the next url |
+| What if a page does not answer? | a timeout, a lost connection, http 429 or 5xx is tried once more after 1.5 seconds. If it fails again it is logged and the crawl goes to the next url |
 | Worst case for one page? | about 61.5 seconds (30 + 1.5 + 30) |
-| What if it is a 404? | not retried, logged ("http 404 for ..."), the crawl goes on. Our real crawl has two 404 links on the Z.ai docs |
-| What if the whole site is down? | the first page fails, so nothing is saved for that provider and the old saved data stays. The log says "failed, keeping the old saved data" |
-| What if the site changed its layout? | the parser finds no price, so the old saved data is kept and the log says "page changed and no price was found" |
-| What if one parser crashes? | it is caught per provider, the other four still parse |
-| What if robots.txt can not be read? | we treat it as no rules (allowed). We still keep the page limit and the wait |
-| What if robots.txt blocks a page? | it is skipped and logged ("robots.txt blocks ...") |
-| How long is a full crawl? | about one minute for 81 pages |
-| What if there is no internet at all? | the app uses the saved crawl in `core/data`, every feature works. Only "crawl again" needs internet |
-| What if there is no saved data and no internet? | the program stops with one clear message: check the connection and the data folder |
+| A 404? | not retried, logged, the crawl goes on (our crawl has two 404 links on the Z.ai docs) |
+| The whole site is down? | nothing is saved for that provider, the old saved data stays, the log says "failed, keeping the old saved data" |
+| The page layout changed? | the parser finds no price, the old saved data stays, the log says "page changed and no price was found" |
+| One parser crashes? | caught for that provider, the other four still parse |
+| robots.txt can not be read? | treated as no rules, the page limit and the wait still apply |
+| Can a crawl be stopped? | yes, the web page has **Stop the crawl**. It ends before the next page. A provider stopped half way keeps its old data, providers that finished keep their new data |
+| How long is a crawl? | about one minute for 81 pages |
+| No internet? | everything works on the saved data, only a new crawl needs internet |
+| No saved data and no internet? | the program stops with one message that names the data folder |
 
-### 2.2 how exceptions are handled (the main question)
+## 4.2 how exceptions are handled (asked every time)
 
-| layer | what can go wrong | what we do |
+| where | what can go wrong | what we do |
 |---|---|---|
-| user input (menu and page) | "2 million", symbols, 150 percent, empty text | regex check in `InputValidator`, an `IllegalArgumentException` with a plain sentence. The menu prints "input problem: ...", the page marks the field |
+| user input, menu and page | "2 million", `-`, `+`, symbols, 150 percent, empty | regex check (`InputValidator`, `WorkloadParser`) throws `IllegalArgumentException` with a short sentence. The menu prints "input problem: ...", the page marks the field |
 | features | null or empty word, prefix or page | refused with a message or an empty result, never a crash (54 cases in `ErrorDemo`) |
 | network | timeout, no connection, 404, 429, 5xx | `Fetcher` turns it into a short message, retries once when it makes sense |
-| crawl | one page fails | logged, the crawl goes on |
-| parse | parser crashes or finds nothing | caught per provider, old data kept |
-| files | damaged csv row, broken history line, missing folder | the row or line is skipped and counted, the rest loads |
-| two users at once | search counter | `synchronized`, tested with 20 threads |
-| api | bad value, missing parameter, broken json, anything else | 400 with a sentence and the field name, or 500 "something went wrong", the stack trace only goes to the server log |
-| menu | anything unexpected | caught in the menu loop, "something went wrong: ...", the menu keeps running |
+| crawl | one page fails, user presses stop | logged, the crawl goes on, or ends before the next page |
+| parse | a parser crashes or finds nothing | caught per provider, old data kept |
+| files | a damaged csv row, a broken history line, a csv with other columns | the row or line is skipped and counted, a wrong schema is refused |
+| two users at once | search counter, a crawl while people search | `synchronized` counter, the crawl builds a new snapshot and swaps it in only when it is complete |
+| api | bad value, missing parameter, broken json, anything else | `ApiErrors`: 400 with a sentence and the field name, or a short 500. The stack trace only goes to the server log |
+| menu | anything unexpected | caught in the menu loop, the menu keeps running |
 
-Where we catch `Exception` broadly: the menu loop, the api handler, `Fetcher.getQuietly` (only used for robots.txt, null means no rules) and the per page and per provider crawl loops. Everywhere else we catch the specific type.
+## 4.3 strange input questions
 
-### 2.3 data quality per provider (menu option 11, Insights tab)
+All of these were run on the real code.
 
-From the saved crawl (81 pages, 196 prices). "no context" counts price rows, a model has one row per tier.
+| you type in a token field | result |
+|---|---|
+| `-`, `+`, `--5`, `-500K`, `+2M` | refused: not a token amount, use 2M, 500K or 1,000,000 |
+| empty or only spaces | refused: enter the input tokens per day |
+| `1e6`, `NaN`, `Infinity`, `2,00,000`, `2.5.5M`, full width digits | refused |
+| `999999999999B` | refused: not above 1000 trillion |
+| `0` input and `0` output | refused: a workload of zero costs nothing |
+| `2M`, ` 2m `, `2,000,000`, `2M tokens` | accepted as 2,000,000 |
+| `150` as cached percent | refused: a number from 0 to 100 |
+| `$12.345` as budget | refused: should look like 50 or $49.99 |
+| `<script>` in search | refused: letters, digits, spaces, dots and dashes only |
 
-| provider | pages | prices | models | no cached price | no context window | no max output | flagged |
-|---|---|---|---|---|---|---|---|
-| openai | 19 | 26 | 11 | 0 | 15 | 15 | 0 |
-| gemini | 20 | 92 | 35 | 36 | 74 | 74 | 0 |
-| anthropic | 20 | 41 | 18 | 5 | 0 | 0 | 0 |
-| zai | 5 | 22 | 22 | 2 | 19 | 19 | 0 |
-| xai | 17 | 15 | 8 | 0 | 1 | 15 | 0 |
+The fields are text boxes, not number boxes with + and - arrows, so there is no counter that can go below zero. Every value is checked by a regular expression on the server, so typing into the page and calling the api directly give the same answer.
 
-"flagged" means a price failed a sanity check (cached above input, no input and no output, over $1000, odd model name). All 196 pass. Missing values are left empty, never guessed. The reasons are in each member's section.
+## 4.4 data quality per provider (Insights tab, menu option 11)
 
-**How do you know the prices are right?**
-The test runner has prices copied by hand from the official pages on the crawl day and compares them with the parsed values. All checks pass.
+From the saved crawl: 81 pages, 195 prices. "no context" counts price rows, a model has one row per tier.
 
-## 3 each member
+| provider | owner | pages | prices | models | no cached | no context | no max output | flagged |
+|---|---|---|---|---|---|---|---|---|
+| openai | Abhinav | 19 | 26 | 11 | 0 | 15 | 15 | 0 |
+| gemini | Shrijana | 20 | 92 | 35 | 36 | 74 | 74 | 0 |
+| anthropic | Nishan | 20 | 41 | 18 | 5 | 0 | 0 | 0 |
+| zai | Aakriti | 5 | 22 | 22 | 2 | 19 | 19 | 0 |
+| xai | Khem Raj | 17 | 14 | 7 | 0 | 0 | 14 | 0 |
 
-For each file: say what the class is for, then go through the methods in order, then the data structure and its cost, then the errors it handles.
+"flagged" means a price failed a sanity check (cached above input, no price at all, over $1000, odd model id). All 195 pass. Missing values stay empty, we never guess. Each owner must explain their row (see section 5). The build check also compares parsed prices with values from the pages.
 
-### 3.1 Abhinav Pandey: OpenAI, inverted index, frequency count (+ shared Engine, DataStore, Tokenizer, WholeWord, + api with Nishan)
+**How do you show what happened in the backend?** The **Backend log** at the bottom of the web page (closed by default) shows, for every request: the spell check suggestions with their edit distance, how many pages each keyword is on in the inverted index, the score of every ranked page split by keyword, the cost formula with real numbers for the top picks, the Boyer-Moore and KMP comparisons, and every page of a crawl.
 
-**OpenAICrawler**: starts at `developers.openai.com/api/docs/pricing`, follows only `/api/docs/models` and the pages under it.
+# 5 each member
 
-**OpenAIParser**, top to bottom: `HtmlCleaner.tables(html)` gives every table with the tab it sits in (`data-content-switcher-pane data-value` = the tier). Skip tables that are not text tokens (no Model, Input, Output columns, or image, audio and fine tuning tables). For each row: skip it when it has no input and no output price, take the model id from the first word and skip it when it is not a real id (regex), then input, cached input, output with `Prices.first`. A hash map on provider|model|tier finds repeats. A second table for the same tier is a scheduled later price, so keep the first and write "scheduled price change, later input $x" into notes. The cache write price goes into notes. Returns the list.
+For your own files: say what the class is for, then go through it top to bottom, then the data structure and its cost, then the errors it handles. Your files are listed in `submission/FILES.md`.
 
-**InvertedIndex**: `HashMap<String, HashMap<String, ArrayList<Integer>>>`, word → url → positions. `add(page)` tokenizes the page and adds every word's position, O(words). `postings(word)` is one hash lookup, O(1) on average. `phrase()` checks that the next word is at position + 1, so exact phrases work. Null page or null text is skipped.
+## 5.1 Abhinav Pandey: OpenAI, inverted index, frequency count
 
-**FrequencyCounter, BoyerMoore, KMPMatcher**: count one word on one page with both algorithms and return both counts and the characters each compared. KMP builds the lps table O(m) and never goes back in the text, O(n + m). Boyer-Moore compares from the right end and jumps with the bad character table and the good suffix table, usually checking far fewer characters (4.6 times fewer on our data). Only whole words count (`WholeWord`). An empty or null word throws "the word to search is empty", an unknown url throws "no crawled page with that url".
+Files: OpenAICrawler, OpenAIParser, InvertedIndex, Tokenizer, FrequencyCounter, BoyerMoore, KMPMatcher, WholeWord, and Engine, Snapshot, SnapshotBuilder, SearchService, Catalog, DataStore, and the web api with Nishan.
 
-**DataStore**: saves the raw pricing page, the clean text of every page, one csv per provider and the combined csv. `combine()` checks every header against the schema. Damaged rows are counted in `badRows` and skipped.
+- **OpenAICrawler** starts at the OpenAI pricing page and follows only the model pages.
+- **OpenAIParser**: every tier sits in its own tab, so the tab name is the tier. Tables without Model, Input and Output, or image, audio and fine tuning tables, are skipped. A row without prices, or whose model id fails a regex, is skipped. A second table for the same tier is a scheduled later price, so the first is kept and the change goes into notes. The cache write price goes into notes.
+- **InvertedIndex**: hash map word → page → positions. Adding a page is O(words), a lookup O(1) on average, positions give phrase search.
+- **BoyerMoore and KMP**: both count a word on a page and count the characters they compare. KMP: lps table, never goes back in the text, O(n + m). Boyer-Moore: bad character and good suffix rules, compares from the right and jumps. Worst case O(n·m), on real text it checks about 4.6 times fewer characters.
+- **DataStore**: saves the pages, one csv per provider and the combined csv, `combine()` checks the schema.
+- Data quality: 15 of 26 rows have no context window, the batch and flex tiers share a model page and some model pages are past the 20 page limit.
 
-**Engine**: loads the data, builds the index, the trie, the spell checker and the ranker, and has one method per feature so the menu and the api call the same code. `quality()` gives the data quality table.
+## 5.2 Nishan Giri: Anthropic, spell checking, cost calculator
 
-Likely questions:
-- Why keep positions and not only counts? For phrase search.
-- Why both Boyer-Moore and KMP? To compare them, and KMP checks the Boyer-Moore count.
-- What is the worst case of Boyer-Moore? O(n·m), for example a word like aaaa in a text of only a. On normal text it skips most characters, which is why it checks 4.6 times fewer than KMP here.
-- OpenAI data quality: 15 of 26 rows have no context window because only the model pages we crawled list it, and some tiers (batch, flex) share the model page.
-- What if OpenAI changes its tabs? The parser finds no table, so the old data is kept.
+Files: AnthropicCrawler, AnthropicParser, SpellChecker, EditDistance, Workload, WorkloadParser, CostCalculator, Recommender, Heap, ModelPrice, PriceHistory, and the web api with Abhinav.
 
-### 3.2 Nishan Giri: Anthropic, spell checking, cost calculator (+ shared ModelPrice, Prices, PriceHistory, Heap, + api with Abhinav)
+- **AnthropicParser**: the tier comes from the heading above the table (Model pricing, Batch processing, Fast mode). The table has two header rows. A row without a model name is the long prompt row of the model above. Rows with the retired icon are skipped. Cache write prices go into notes.
+- **EditDistance**: dp table, d[i][j] = fewest inserts, deletes and replaces, O(a × b).
+- **SpellChecker**: words more than 2 letters longer or shorter are skipped before the table, words within distance 2 go into a min heap.
+- **Cost**: days × (uncached input × input price + cached input × cached price + output × output price) / 1 million, long prices for long requests, the cheapest tier per model, a min heap gives the cheapest ten. `WorkloadParser` is the one place that turns form text into a workload.
+- **Heap**: our own binary heap, O(log n) push and pop.
+- Data quality: every context window found, 5 rows have no cached price because the batch or fast table does not list one.
 
-**AnthropicCrawler**: starts at `platform.claude.com/docs/en/about-claude/pricing`, follows the models overview and every `/docs/en/models/<x>/overview` page.
+## 5.3 Shrijana Karki: Gemini, page ranking, data validation
 
-**AnthropicParser**, top to bottom: the tier comes from the heading above the table (Model pricing = standard, Batch processing = batch, Fast mode = fast), other tables are skipped. The table has two header rows, so the real columns come from the second. Rows without a model name belong to the model above (Haiku 5.5 has a second row for prompts over 100k tokens, that becomes the long price). Fast mode can list two models in one cell, both get the price. Cache write 5 minute and 1 hour prices go into notes. Batch cached price follows the docs that the cache discount stacks with the 50 percent batch discount. Rows with the retired icon are skipped.
+Files: GeminiCrawler, GeminiParser, PageRanker, InputValidator, PriceChecks, Page, ErrorDemo, BuildCheck.
 
-**EditDistance**: dp table `d[i][j]` = fewest inserts, deletes and replaces to turn the first i letters into the first j letters, O(a × b).
+- **GeminiParser**: the page is markdoc text, not html tables. `## Model name` starts a model, `{% tab title="Batch" %}` starts a tier, `---` separates rows, each cell starts with `* `. We keep the paid tier column. "$2.25 up to 200k, $4.50 above" becomes a short and a long price.
+- **PageRanker**: score = keyword hits on the page from the index, a repeated keyword counts once, ties go to more distinct keywords, a max heap gives the top ten, O(n log n). It is not link based.
+- **InputValidator**: regex for tokens, money, percent, dates (2026-02-30 fails), model ids, search text, menu choices. **PriceChecks**: sanity checks and the data quality table.
+- Data quality: 74 of 92 rows have no context window because Gemini has 35 models and we stop at 20 pages, 36 rows have no cached price because some tiers do not list one.
 
-**SpellChecker**: for an unknown word, compare it with every known word within 2 letters of its length, keep words within distance 2 in a heap (smaller distance first, then the more common word). Null or empty word gives no suggestions.
+## 5.4 Aakriti Mainali: Z.ai, word completion, finding patterns
 
-**Workload, CostCalculator, Recommender**: cost = days × (uncached input × input price + cached input × cached price + output × output price) / 1 million. Long prices when one request is as big as the long limit. Recommender filters tier, provider, context, budget and free models, keeps the cheapest tier per model and returns the cheapest ten from a min heap.
+Files: ZaiCrawler, ZaiParser, Trie, WordCompleter, PatternExtractor, Menu, Experiments.
 
-**PriceHistory**: append only log, a line is written only when a price is new or different. Changes come from walking the log with a hash map of the last price per model.
+- **ZaiParser**: plain tables with Model, Input, Cached Input, Cached Input Storage, Output. "Free" is 0, "-" is not listed. A model in two tables is kept once (hash set).
+- **Trie and WordCompleter**: words go in letter by letter with a count where they end, completion walks the prefix O(length) and a heap returns the most used words.
+- **PatternExtractor**: regex for prices, context sizes, dated prices, long context limits, model ids, free offers, and the context window on a model page in both word orders.
+- **Menu**: the command line, one command class per option, `./run.sh cli aakriti`.
+- Data quality: only 5 pages, the pricing page links to few model pages, so 19 of 22 rows have no context window.
 
-**Heap**: our own binary heap in an array list, push moves up, pop moves down, O(log n). A comparator makes it a min or max heap.
+## 5.5 Khem Raj Adhikari: xAI, search frequency, html cleaning
 
-Likely questions:
-- Why skip words with a very different length? The distance is at least the length difference, so the dp table can be skipped.
-- What does the calculator do with "2 million"? Refused, the field says to use 2M, 500K or 1,000,000.
-- What with 0 tokens, 150 percent cached, a $0.01 budget? Refused, refused, "no model fits".
-- What if a model has no cached price? Cached tokens are charged at the input price.
-- Anthropic data quality: every context window is found, 5 rows have no cached price because the batch or fast table does not list one.
+Files: XaiCrawler, XaiParser, SearchFrequency, HtmlCleaner, and the menu commands for them.
 
-### 3.3 Shrijana Karki: Gemini, page ranking, data validation (+ shared Page, PriceParser, ErrorDemo, TestRunner)
+- **XaiParser**: a text table with a context column, a short and a long context price (200k and above), a separate table for the batch discount, and a small table for grok 4.7 fast.
+- **HtmlCleaner**: removes script, style, svg, nav, header, footer and head, turns tags into text in one pass O(n). AI Studio keeps its text inside noscript, so if almost nothing is left it tries again keeping that. `tables()` reads every table with its heading and tab.
+- **SearchFrequency**: hash map search → count, saved to a file after every search, a tree map for the top list, broken lines are skipped, `synchronized`.
+- Also be ready for the shared crawler questions in 4.1.
+- Data quality: no xAI page lists the max output, so 14 of 14 rows are empty there, every context window is found.
 
-**GeminiCrawler**: starts at `ai.google.dev/gemini-api/docs/pricing` (it redirects to AI Studio), follows the model pages on both sites.
+# 6 rubric check
 
-**GeminiParser**, top to bottom: the page is markdoc text, not html tables. `## Gemini 3.8 Flash` starts a model (the real id is read from the `{% id %}` or the link), `{% tab title="Batch" %}` starts a tier, `---` separates rows, each cell starts with `* `. A row is feature, free tier, paid tier, we keep the paid price. "$2.25 prompts <= 200k, $4.50 prompts > 200k" becomes a short and a long price.
+| criterion | points | our evidence |
+|---|---|---|
+| feature development (each) | 3 | own crawler and parser plus two features each, `@author` on every file |
+| question answering (each) | 3 | this document, practise section 5 out loud |
+| presentation (each) | 3 | everyone speaks, section 2 |
+| error handling (each) | 3 | section 4.2 and 4.3, 54 cases, the Backend log |
+| teamwork | 3 | one shared interface and csv schema, combine step, `submission/FILES.md` |
+| data structure variety | 3 | queue, hash set, hash map, tree map, trie, own heap, dp table, KMP lps table, Boyer-Moore tables, regex |
+| testing | 3 | `./run.sh check` builds everything and runs `BuildCheck` on every feature, 54 bad input cases, experiments |
+| creativity | 3 | cost calculator, price history, backend log, measured experiments |
+| timing | 1 | 9 minutes planned, one timer |
+| week 11 bonus | 1 | only if we defend in week 11 |
 
-**PageRanker**: score = how many times the keywords are on the page (from the inverted index), a repeated keyword counts once, a tie goes to the page with more different keywords, then the url. All pages go into the max heap, the top ten come out, O(n log n).
+Weak spots to be honest about: the Error handling and Experiments tabs are hidden in the tab bar (the menu options 18 to 20 still show them), testing is one build check and not unit tests, Khem Raj has fewer files than the others, and Gemini misses most context windows.
 
-**InputValidator**: regular expressions for tokens (2M, 1.5m, 500K, 1,000,000, at most 1000 trillion), money ($49.99), percent (0 to 100), dates (a real date, 2026-02-30 fails), model ids, search text (letters, digits, spaces, dots and dashes, at most 60) and menu choices. `problems(price)` flags prices that look wrong.
-
-**ErrorDemo**: runs 54 bad inputs through every feature and reports how each was handled.
-
-Likely questions:
-- Why a max heap and not sort? Only the top ten are needed. At 81 pages it is as fast as a sort, we measured it and say so.
-- Is this PageRank? No, it ranks by keyword count, as the course asks.
-- How do you stop script tags in the search? The search regex only allows letters, digits, spaces, dots and dashes.
-- Gemini data quality: 74 of 92 rows have no context window because Gemini has 35 models and we crawl at most 20 pages. 36 rows have no cached price because the free or batch tier does not list one.
-
-### 3.4 Aakriti Mainali: Z.ai, word completion, finding patterns (+ shared Crawler, CrawlAll, TokenTallyApp, Experiments)
-
-**ZaiCrawler**: starts at `docs.z.ai/guides/overview/pricing`, follows `/guides/llm/` and `/guides/vlm/`.
-
-**ZaiParser**, top to bottom: plain tables with Model, Input, Cached Input, Cached Input Storage, Output. The heading says text or vision. "Free" is price 0, "-" means not listed. A model in two tables is kept once (hash set).
-
-**Trie and WordCompleter**: every word goes in letter by letter with a count where it ends. Completion walks down the prefix, O(prefix length), then collects the words under it into a heap and returns the most used ones. Empty or null prefix gives nothing.
-
-**PatternExtractor**: regular expressions for prices, context sizes, dated prices, long context limits, model ids and free offers, and the patterns that read the context window from a model page in both orders ("1M context window" and "context window 1M").
-
-**CrawlAll**: runs the five crawlers, keeps old data when a crawl or parse fails, writes each provider csv and combines them.
-
-**TokenTallyApp**: the menu, `./run.sh data aakriti` shows only Aakriti's options.
-
-**Experiments**: measures our structures against the plain way on the real data.
-
-Likely questions:
-- Why a trie and not a list? A list checks every word, the trie only the prefix, about 30 times faster on our words.
-- How are ties in completion ordered? Count first, then a to z.
-- Z.ai data quality: only 5 pages because the pricing page links to few model pages, so 19 of 22 rows have no context window.
-
-### 3.5 Khem Raj Adhikari: xAI, search frequency, html cleaning (+ shared HtmlTable, WebCrawler, Fetcher, RobotsTxtChecker)
-
-**XaiCrawler**: starts at `docs.x.ai/developers/pricing`, follows `/developers/models`.
-
-**XaiParser**, top to bottom: a text table with a context column, a short context price and a long context price (200k and above). A separate table gives the batch discount (20 percent) for a list of models. Grok 4.7 fast has its own small table with below and above 200k rows.
-
-**HtmlCleaner**: removes script, style, svg, nav, header, footer, head, turns block tags into new lines and the rest into spaces, decodes entities, one pass O(n). AI Studio keeps its text inside noscript, so if almost nothing is left it tries again keeping that. `tables()` reads every table with the heading above it and the tab it is in.
-
-**SearchFrequency**: hash map search → count, saved to a file after every search so it survives a restart, a tree map sorts the top list. Broken lines in the file are skipped, the methods are synchronized.
-
-**WebCrawler, Fetcher, RobotsTxtChecker**: see 2.1.
-
-Likely questions:
-- Why save after every search? A crash loses nothing. It costs about 100 microseconds.
-- What if the html is never closed? The text is still kept.
-- xAI data quality: no page lists the max output, so 15 of 15 rows are empty there. Context windows are found for 14 of 15.
-
-## 4 hard questions
+# 7 hard questions
 
 | question | answer |
 |---|---|
-| Did you use AI? | Yes, some code was written with an AI assistant, it says so in the report. Each of us reviewed and tested our part and can explain it |
-| Your proposal said jsoup, why not? | We wanted no libraries in the core, so we wrote `HtmlCleaner` ourselves |
-| Why is the git history one author? | Say how your group worked honestly |
+| Did you use AI? | answer honestly, the report says some code was written with an AI assistant, each of us reviewed and can explain our part |
+| The proposal said jsoup, why not? | we wanted no libraries in the core, so we wrote the HTML cleaner and parsers ourselves |
 | Why only 20 pages per provider? | to be polite to the sites and keep a crawl near one minute, the cost is missing context windows for Gemini |
-| Can you change something now? | be ready: change the spell checker distance from 2 to 1, add a token format to the regex, change the crawl delay, then run `./test.sh` |
-| What would you do next? | more pages for Gemini, link based ranking, more price history |
+| Change something now? | practise: spell distance 2 to 1, a new token format in the regex, the crawl delay, then `./run.sh check` |
+| What next? | more pages for Gemini, link based ranking, price alerts from price history |

@@ -1,24 +1,28 @@
-package tokentally.app;
+package tokentally.demo;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
+import tokentally.app.Engine;
 import tokentally.cost.Recommender;
 import tokentally.cost.Workload;
+import tokentally.frequency.BoyerMoore;
+import tokentally.frequency.KMPMatcher;
 import tokentally.model.ModelPrice;
 import tokentally.model.Page;
-import tokentally.parse.HtmlCleaner;
-import tokentally.rank.PageRanker;
-import tokentally.regex.InputValidator;
-import tokentally.regex.PatternExtractor;
-import tokentally.search.SearchFrequency;
-import tokentally.text.BoyerMoore;
-import tokentally.text.EditDistance;
-import tokentally.text.KMPMatcher;
+import tokentally.parser.HtmlCleaner;
+import tokentally.patterns.PatternExtractor;
+import tokentally.ranking.PageRanker;
+import tokentally.searchfrequency.SearchFrequency;
+import tokentally.spellcheck.EditDistance;
+import tokentally.validation.InputValidator;
 
-// owner: Aakriti Mainali
-// timing experiments
+/**
+ * Timing experiments that compare each feature's algorithm with a simple approach.
+ *
+ * @author Aakriti Mainali
+ */
 public class Experiments {
 
     public static class Row {
@@ -58,10 +62,10 @@ public class Experiments {
         String m = "Abhinav Pandey";
         // index vs page scan
         String word = "batch";
-        double index = micros(() -> sink += engine.index.postings(word).size(), 2000);
+        double index = micros(() -> sink += engine.snapshot().index().postings(word).size(), 2000);
         double scan = micros(() -> {
             int pagesWith = 0;
-            for (Page p : engine.pages) {
+            for (Page p : engine.snapshot().pages()) {
                 if (p.text.toLowerCase().contains(word)) {
                     pagesWith++;
                 }
@@ -69,7 +73,7 @@ public class Experiments {
             sink += pagesWith;
         }, 20);
         add(m, "inverted index", "find the pages that have a word",
-            "How much faster is the index than reading all " + engine.pages.size() + " pages every time?",
+            "How much faster is the index than reading all " + engine.snapshot().pages().size() + " pages every time?",
             "inverted index (hash map)", index, "read every page", scan, "microseconds per search");
         note("a hash map lookup is O(1) on average, reading every page is O(total characters).");
 
@@ -80,7 +84,7 @@ public class Experiments {
         for (String w : words) {
             BoyerMoore bm = new BoyerMoore(w);
             KMPMatcher kmp = new KMPMatcher(w);
-            for (Page p : engine.pages) {
+            for (Page p : engine.snapshot().pages()) {
                 String text = p.text.toLowerCase();
                 bm.count(text);
                 bmCompare += bm.comparisons;
@@ -94,7 +98,7 @@ public class Experiments {
 
         // speed
         String longest = "";
-        for (Page p : engine.pages) {
+        for (Page p : engine.snapshot().pages()) {
             if (p.text.length() > longest.length()) {
                 longest = p.text.toLowerCase();
             }
@@ -113,11 +117,11 @@ public class Experiments {
 
     private void nishan() {
         String m = "Nishan Giri";
-        ArrayList<String> vocab = new ArrayList<>(engine.index.words());
+        ArrayList<String> vocab = new ArrayList<>(engine.snapshot().index().words());
 
         // heap vs sort
         String typo = "gemnii";
-        double heap = micros(() -> sink += engine.spell.suggest(typo, 5).size(), 60);
+        double heap = micros(() -> sink += engine.snapshot().spell().suggest(typo, 5).size(), 60);
         double sort = micros(() -> {
             ArrayList<int[]> all = new ArrayList<>();
             ArrayList<String> names = new ArrayList<>();
@@ -156,23 +160,23 @@ public class Experiments {
         Workload w = new Workload();
         w.inputPerDay = 2_000_000;
         w.outputPerDay = 500_000;
-        double top = micros(() -> sink += Recommender.recommend(engine.prices, w, 10).size(), 2000);
+        double top = micros(() -> sink += Recommender.recommend(engine.snapshot().prices(), w, 10).size(), 2000);
         double all = micros(() -> {
-            ArrayList<Recommender.Pick> picks = Recommender.recommend(engine.prices, w, Integer.MAX_VALUE);
+            ArrayList<Recommender.Pick> picks = Recommender.recommend(engine.snapshot().prices(), w, Integer.MAX_VALUE);
             Collections.sort(picks, Comparator.comparingDouble(p -> p.cost.total));
             sink += picks.size();
         }, 2000);
-        add(m, "cost calculator", "price " + engine.prices.size() + " model prices and take the cheapest 10",
+        add(m, "cost calculator", "price " + engine.snapshot().prices().size() + " model prices and take the cheapest 10",
             "Taking only the top 10 from the min heap against taking and sorting all of them.",
             "top 10 from the heap", top, "all models, sorted", all, "microseconds per request");
-        note("only " + engine.prices.size() + " prices, so sorting all of them is as quick as the heap. With thousands of models the heap would win.");
+        note("only " + engine.snapshot().prices().size() + " prices, so sorting all of them is as quick as the heap. With thousands of models the heap would win.");
     }
 
     // ---------------- shrijana ----------------
 
     private void shrijana() {
         String m = "Shrijana Karki";
-        PageRanker ranker = engine.ranker;
+        PageRanker ranker = engine.snapshot().ranker();
         String q = "token price";
         double top10 = micros(() -> sink += ranker.rank(q, 10).size(), 3000);
         double everything = micros(() -> sink += ranker.rank(q, Integer.MAX_VALUE).size(), 3000);
@@ -200,12 +204,12 @@ public class Experiments {
 
     private void aakriti() {
         String m = "Aakriti Mainali";
-        ArrayList<String> vocab = new ArrayList<>(engine.index.words());
-        for (ModelPrice p : engine.prices) {
+        ArrayList<String> vocab = new ArrayList<>(engine.snapshot().index().words());
+        for (ModelPrice p : engine.snapshot().prices()) {
             vocab.add(p.model);
         }
         String prefix = "claude-op";
-        double trie = micros(() -> sink += engine.trie.wordsWithPrefix(prefix).size(), 2000);
+        double trie = micros(() -> sink += engine.snapshot().trie().wordsWithPrefix(prefix).size(), 2000);
         double scan = micros(() -> {
             int n = 0;
             for (String v : vocab) {
@@ -221,14 +225,14 @@ public class Experiments {
         note("the trie only walks the letters of the prefix, a list checks every word.");
 
         StringBuilder all = new StringBuilder();
-        for (Page p : engine.pages) {
+        for (Page p : engine.snapshot().pages()) {
             all.append(p.text).append('\n');
         }
         String text = all.toString();
         double regex = micros(() -> sink += PatternExtractor.summary(text).size(), 3);
-        add(m, "finding patterns", "find 6 kinds of patterns in " + engine.pages.size() + " pages (" + text.length() / 1000 + " thousand characters)",
+        add(m, "finding patterns", "find 6 kinds of patterns in " + engine.snapshot().pages().size() + " pages (" + text.length() / 1000 + " thousand characters)",
             "How long do the regex patterns need for all the crawled text?",
-            "all 6 patterns", regex / 1000.0, "one page on average", regex / 1000.0 / Math.max(1, engine.pages.size()),
+            "all 6 patterns", regex / 1000.0, "one page on average", regex / 1000.0 / Math.max(1, engine.snapshot().pages().size()),
             "milliseconds");
         Row r = rows.get(rows.size() - 1);
         r.takeaway = "The regex pass over the whole text takes " + (long) (regex / 1000) + " ms, so it is fine to run on every click of the Insights tab.";
@@ -243,7 +247,7 @@ public class Experiments {
         double ms = 0;
         for (String provider : new String[] {"openai", "gemini", "anthropic", "zai", "xai"}) {
             try {
-                String html = engine.store.loadRaw(provider);
+                String html = engine.store().loadRaw(provider);
                 if (html == null) {
                     continue;
                 }

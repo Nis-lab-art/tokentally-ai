@@ -1,7 +1,12 @@
-package tokentally.text;
+package tokentally.frequency;
 
-// owner: Abhinav Pandey
-// whole word check
+import tokentally.index.Tokenizer;
+
+/**
+ * Checks that a match is a whole word and not part of a longer word.
+ *
+ * @author Abhinav Pandey
+ */
 public class WholeWord {
 
     public static boolean at(String text, int start, int length) {

@@ -1,7 +1,10 @@
 package tokentally.model;
 
-// owner: Shrijana Karki
-// one crawled page
+/**
+ * One crawled page: provider, url, title and text.
+ *
+ * @author Shrijana Karki
+ */
 public class Page {
 
     public String provider;

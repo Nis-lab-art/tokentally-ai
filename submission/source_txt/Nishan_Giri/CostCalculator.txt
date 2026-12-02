@@ -2,8 +2,11 @@ package tokentally.cost;
 
 import tokentally.model.ModelPrice;
 
-// owner: Nishan Giri
-// monthly cost
+/**
+ * Monthly cost of a workload on one model price.
+ *
+ * @author Nishan Giri
+ */
 public class CostCalculator {
 
     public static class Breakdown {

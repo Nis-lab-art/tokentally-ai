@@ -5,11 +5,7 @@ import java.util.ArrayList;
 /**
  * Turns html into plain text and tables by scanning the tags, with no html library.
  *
- * @author Aakriti Mainali
- * @author Abhinav Pandey
  * @author Khem Raj Adhikari
- * @author Nishan Giri
- * @author Shrijana Karki
  */
 public class HtmlCleaner {
 

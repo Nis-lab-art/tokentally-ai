@@ -1,11 +1,17 @@
-package tokentally.parse;
+package tokentally.provider.gemini;
 
 import java.util.ArrayList;
 
 import tokentally.model.ModelPrice;
+import tokentally.parser.HtmlCleaner;
+import tokentally.parser.PriceParser;
+import tokentally.parser.Prices;
 
-// owner: Shrijana Karki
-// gemini prices
+/**
+ * Reads Gemini prices from the saved pricing page.
+ *
+ * @author Shrijana Karki
+ */
 public class GeminiParser implements PriceParser {
 
     private String model;

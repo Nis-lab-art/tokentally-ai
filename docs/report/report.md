@@ -261,15 +261,16 @@ See the README in the repository. In short, open the core folder in eclipse and 
 
 # 11 team work and contribution
 
-Every java file starts with an `owner` line with the same names as below. Each member crawls and parses one provider and builds two features. The shared files were divided equally, four to each member. The web api is not a course requirement and was done by Abhinav and Nishan.
+Every java file starts with a Javadoc header with `@author` and the same names as below. Each member crawls and parses one provider and builds two features. The shared crawler and parser tools are by all five members. The web api and page are not a course requirement and were done by Abhinav and Nishan. The full list is in `submission/FILES.md`.
 
-| member | crawler and feature files | shared files | extra work |
+| member | crawler, parser and feature files | other files | menu commands |
 |---|---|---|---|
-| Abhinav Pandey | OpenAICrawler, OpenAIParser, InvertedIndex, FrequencyCounter, BoyerMoore, KMPMatcher | Engine, DataStore, Tokenizer, WholeWord | web api and page with Nishan: ApiApplication, TokenTallyController, index.html |
-| Nishan Giri | AnthropicCrawler, AnthropicParser, SpellChecker, EditDistance, Workload, CostCalculator, Recommender | ModelPrice, Prices, PriceHistory, Heap | web api and page with Abhinav: ApiApplication, TokenTallyController, index.html |
-| Shrijana Karki | GeminiCrawler, GeminiParser, PageRanker, InputValidator | Page, PriceParser, ErrorDemo, TestRunner | error handling demo and tests |
-| Aakriti Mainali | ZaiCrawler, ZaiParser, Trie, WordCompleter, PatternExtractor | Crawler, CrawlAll, TokenTallyApp, Experiments | menu and experiments |
-| Khem Raj Adhikari | XaiCrawler, XaiParser, HtmlCleaner, SearchFrequency | HtmlTable, WebCrawler, Fetcher, RobotsTxtChecker | shared web crawler |
+| Abhinav Pandey | OpenAICrawler, OpenAIParser, InvertedIndex, Tokenizer, FrequencyCounter, BoyerMoore, KMPMatcher, WholeWord | Engine, Snapshot, SnapshotBuilder, SearchService, Catalog, DataStore, web api and page with Nishan | FrequencyCommand, IndexCommand |
+| Nishan Giri | AnthropicCrawler, AnthropicParser, SpellChecker, EditDistance, Workload, WorkloadParser, CostCalculator, Recommender | Heap, ModelPrice, PriceHistory, web api and page with Abhinav | CostCommand, SpellCheckCommand |
+| Shrijana Karki | GeminiCrawler, GeminiParser, PageRanker, InputValidator, PriceChecks | Page, ErrorDemo, BuildCheck | ValidationCommand |
+| Aakriti Mainali | ZaiCrawler, ZaiParser, Trie, WordCompleter, PatternExtractor | Menu, Experiments | CompletionCommand, PatternsCommand |
+| Khem Raj Adhikari | XaiCrawler, XaiParser, HtmlCleaner, SearchFrequency | | HtmlCleanerCommand, SearchFrequencyCommand |
+| all five | WebCrawler, Fetcher, RobotsTxtChecker, Crawler, CrawlAll, HtmlTable, PriceParser, Prices, Provider, Providers | | SearchCommand, CatalogCommand, CrawlCommand, HistoryCommand, DemoCommand |
 
 | member | features | data structures and algorithms | figures |
 |---|---|---|---|

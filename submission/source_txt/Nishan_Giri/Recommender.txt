@@ -6,8 +6,11 @@ import java.util.HashMap;
 import tokentally.model.ModelPrice;
 import tokentally.util.Heap;
 
-// owner: Nishan Giri
-// cheapest models, min heap
+/**
+ * Finds the cheapest models for a workload with a min heap.
+ *
+ * @author Nishan Giri
+ */
 public class Recommender {
 
     public static class Pick {
@@ -33,7 +36,8 @@ public class Recommender {
             if (w.minContext > 0 && (p.contextWindow < 0 || p.contextWindow < w.minContext)) {
                 continue;
             }
-            if (w.minContext > 0 && p.contextWindow > 0 && w.promptSize > p.contextWindow) {
+            // one request must fit too, even when no minimum context is given
+            if (p.contextWindow > 0 && w.promptSize > p.contextWindow) {
                 continue;
             }
             Pick pick = new Pick();

@@ -1,7 +1,11 @@
-package tokentally.text;
+package tokentally.frequency;
 
-// owner: Abhinav Pandey
-// kmp search
+/**
+ * Knuth-Morris-Pratt search with an LPS table. Counts whole-word matches and the character
+ * comparisons it makes.
+ *
+ * @author Abhinav Pandey
+ */
 public class KMPMatcher {
 
     private final String word;

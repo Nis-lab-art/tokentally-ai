@@ -1,14 +1,18 @@
-package tokentally.rank;
+package tokentally.ranking;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import tokentally.text.InvertedIndex;
-import tokentally.text.Tokenizer;
+import tokentally.index.InvertedIndex;
+import tokentally.index.Tokenizer;
 import tokentally.util.Heap;
 
-// owner: Shrijana Karki
-// ranks pages, max heap
+/**
+ * Ranks pages by how often the keywords occur, with a max heap. Ties go to the page with more
+ * distinct keywords.
+ *
+ * @author Shrijana Karki
+ */
 public class PageRanker {
 
     public static class Result {

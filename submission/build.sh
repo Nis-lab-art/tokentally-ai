@@ -1,41 +1,48 @@
 #!/bin/sh
-# builds the files to upload: source as .java and .txt per member, a full zip, report and slides
+# builds the upload files: source as .java and .txt (by member and side by side), a zip, report and slides
+# commit first, the zip is made from the committed files
 cd "$(dirname "$0")/.."
 python3 - <<'PY'
 import glob, os, re, shutil
-files = sorted(glob.glob('core/src/**/*.java', recursive=True) + glob.glob('api/src/**/*.java', recursive=True))
-# api files are not java only, they go in as txt too
-extra = ['api/src/main/resources/static/index.html', 'api/src/main/resources/application.properties', 'api/pom.xml']
-for d in ('submission/source_java', 'submission/source_txt'):
-    shutil.rmtree(d, ignore_errors=True)
+files = sorted(f for m in ('core', 'cli', 'api') for f in glob.glob(m + '/src/**/*.java', recursive=True))
+web = sorted(glob.glob('api/src/main/resources/static/**/*.*', recursive=True))
+web = [f for f in web if not f.endswith('tailwind.js')] + ['api/src/main/resources/application.properties']
+for d in ('source_java', 'source_txt', 'presentation_code'):
+    shutil.rmtree('submission/' + d, ignore_errors=True)
+def owners(f):
+    return re.findall(r'@author ([^\n*]+?)\s*$', open(f, encoding='utf-8').read(), re.M) or ['unknown']
+def folder(names):
+    if len(names) >= 5:
+        return 'shared_by_all_five'
+    return '_and_'.join(n.replace(' ', '_') for n in names)
 by = {}
-for f in files:
-    owner = re.search(r'^// owner: (.+)$', open(f, encoding='utf-8').read(), re.M).group(1)
-    by.setdefault(owner, []).append(f)
-def folder(owner):
-    return 'api_Abhinav_Nishan' if ',' in owner else owner.replace(' ', '_')
-for owner, fs in by.items():
+for f in files + web:
+    names = owners(f) if f.endswith(('.java', '.js')) else ['Abhinav Pandey', 'Nishan Giri']
+    by.setdefault(folder(names), []).append(f)
+for group, fs in by.items():
     for f in fs:
         name = os.path.basename(f)
-        for d, target in (('source_java', name), ('source_txt', name[:-5] + '.txt')):
-            os.makedirs('submission/%s/%s' % (d, folder(owner)), exist_ok=True)
-            shutil.copy(f, 'submission/%s/%s/%s' % (d, folder(owner), target))
-for f in extra:
-    shutil.copy(f, 'submission/source_txt/api_Abhinav_Nishan/' + os.path.basename(f).replace('.', '_') + '.txt')
-out = ['# source files by member', '', 'Made by `submission/build.sh` from the `// owner:` line of every file.', '']
-for owner in sorted(by, key=lambda o: (',' in o, o)):
-    out += ['## ' + (owner.replace(',', ' and') + ' (web api)' if ',' in owner else owner), '']
-    out += ['- `%s`' % f for f in by[owner]]
-    if ',' in owner:
-        out += ['- `%s`' % f for f in extra]
-    out.append('')
+        base, ext = os.path.splitext(name)
+        if ext == '.java':
+            os.makedirs('submission/source_java/' + group, exist_ok=True)
+            shutil.copy(f, 'submission/source_java/%s/%s' % (group, name))
+        os.makedirs('submission/source_txt/' + group, exist_ok=True)
+        shutil.copy(f, 'submission/source_txt/%s/%s' % (group, base + ('.txt' if ext == '.java' else ext.replace('.', '_') + '.txt')))
+# presentation copy: every java file side by side, not split by member or package
+for d, ext in (('presentation_code/java', '.java'), ('presentation_code/txt', '.txt')):
+    os.makedirs('submission/' + d)
+    for f in files:
+        shutil.copy(f, 'submission/%s/%s' % (d, os.path.basename(f)[:-5] + ext))
+out = ['# source files by member', '', 'Made by `submission/build.sh` from the `@author` lines of every file.', '']
+for group in sorted(by):
+    out += ['## ' + group.replace('_', ' '), ''] + ['- `%s`' % f for f in by[group]] + ['']
 open('submission/FILES.md', 'w').write('\n'.join(out))
-for o, fs in by.items():
-    print(len(fs), o)
+for g, fs in sorted(by.items()):
+    print(len(fs), g)
 PY
 rm -f submission/TokenTally_source.zip
-# the zip takes the committed files, so commit before running this
-git archive --format=zip -o submission/TokenTally_source.zip HEAD core api README.md
+git archive --format=zip -o submission/TokenTally_source.zip HEAD core cli api data pom.xml mvnw mvnw.cmd .mvn run.sh run.bat README.md
 cp docs/report/TokenTally_AI_Report.docx submission/
 [ -f docs/slides/TokenTally_AI_Presentation.pptx ] && cp docs/slides/TokenTally_AI_Presentation.pptx submission/
+[ -f docs/defense-prep.pdf ] && cp docs/defense-prep.pdf submission/
 ls submission

@@ -1,4 +1,4 @@
-package tokentally.parse;
+package tokentally.provider.anthropic;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -6,9 +6,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import tokentally.model.ModelPrice;
+import tokentally.parser.HtmlCleaner;
+import tokentally.parser.HtmlTable;
+import tokentally.parser.PriceParser;
+import tokentally.parser.Prices;
 
-// owner: Nishan Giri
-// claude price tables
+/**
+ * Reads Claude prices from the pricing tables.
+ *
+ * @author Nishan Giri
+ */
 public class AnthropicParser implements PriceParser {
 
     private static final Pattern NAME = Pattern.compile("Claude (Fable|Mythos|Opus|Sonnet|Haiku) ([0-9]+(?:\\.[0-9]+)?)");

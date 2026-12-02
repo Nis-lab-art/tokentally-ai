@@ -1,11 +1,14 @@
-package tokentally.text;
+package tokentally.frequency;
 
 import java.util.ArrayList;
 
 import tokentally.model.Page;
 
-// owner: Abhinav Pandey
-// word count on a page
+/**
+ * Counts a word on crawled pages with both Boyer-Moore and KMP.
+ *
+ * @author Abhinav Pandey
+ */
 public class FrequencyCounter {
 
     public static class Result {

@@ -1,7 +1,10 @@
-package tokentally.text;
+package tokentally.spellcheck;
 
-// owner: Nishan Giri
-// edit distance, dp table
+/**
+ * Levenshtein edit distance with a dynamic programming table.
+ *
+ * @author Nishan Giri
+ */
 public class EditDistance {
 
     public static int between(String a, String b) {

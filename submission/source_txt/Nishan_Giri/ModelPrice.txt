@@ -1,7 +1,10 @@
 package tokentally.model;
 
-// owner: Nishan Giri
-// one model price, usd per 1M tokens
+/**
+ * One model price in one tier, in US dollars per 1M tokens.
+ *
+ * @author Nishan Giri
+ */
 public class ModelPrice {
 
     public String provider;

@@ -1,12 +1,19 @@
-package tokentally.parse;
+package tokentally.provider.openai;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
 import tokentally.model.ModelPrice;
+import tokentally.parser.HtmlCleaner;
+import tokentally.parser.HtmlTable;
+import tokentally.parser.PriceParser;
+import tokentally.parser.Prices;
 
-// owner: Abhinav Pandey
-// openai price tables
+/**
+ * Reads OpenAI prices from the pricing tables.
+ *
+ * @author Abhinav Pandey
+ */
 public class OpenAIParser implements PriceParser {
 
     public ArrayList<ModelPrice> parse(String html, String url) {

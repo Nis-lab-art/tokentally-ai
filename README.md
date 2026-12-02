@@ -16,6 +16,15 @@ TokenTally AI crawls the official pricing pages of five AI providers (OpenAI, Go
 
 The slides are `docs/slides/TokenTally_AI_Presentation.pptx` (made by `docs/slides/make_slides.js`). Every java class has a Javadoc header with an `@author` tag for each owner, and every javascript file and `index.html` has an `@author` comment. The list by member is in `submission/FILES.md`. Run `submission/build.sh` to make the upload files (source as `.java` and `.txt`, a zip, the report and the slides).
 
+## For the defense
+
+- `core` is every member's code in plain Java (only the JDK). It runs without Spring Boot: `./run.sh cli` or `./run.sh cli <member>` (nishan, abhinav, shrijana, aakriti, khem) for one member's options.
+- `api` is a separate Spring Boot module by Abhinav and Nishan that serves the web page and calls the same `core`. It is not a required feature.
+- Each provider's parser writes its own `data/prices/<provider>.csv` with the same 14 columns. `DataStore.combine()` joins them into `data/prices.csv` and refuses a file with other columns.
+- The web page has a **Backend log** at the bottom (closed by default) that shows what the server computed: spell check distances, index lookups, ranking scores and the cost formula. A live crawl can be stopped with **Stop the crawl**.
+- `submission/build.sh` makes the upload: `source_java` and `source_txt` by member (from the `@author` lines), `presentation_code` with every file side by side, a zip, the report, the slides and `docs/defense-prep.pdf`.
+- `docs/defense-prep.pdf`: the 10 minute plan where everyone speaks, and the answers to the questions we expect.
+
 ## Folders
 
 One Maven build (`pom.xml` at the top) with three modules:

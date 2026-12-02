@@ -1,12 +1,19 @@
-package tokentally.parse;
+package tokentally.provider.zai;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 
 import tokentally.model.ModelPrice;
+import tokentally.parser.HtmlCleaner;
+import tokentally.parser.HtmlTable;
+import tokentally.parser.PriceParser;
+import tokentally.parser.Prices;
 
-// owner: Aakriti Mainali
-// z.ai price tables
+/**
+ * Reads Z.ai prices from the pricing tables.
+ *
+ * @author Aakriti Mainali
+ */
 public class ZaiParser implements PriceParser {
 
     public ArrayList<ModelPrice> parse(String html, String url) {

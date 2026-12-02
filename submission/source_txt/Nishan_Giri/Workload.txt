@@ -1,7 +1,10 @@
 package tokentally.cost;
 
-// owner: Nishan Giri
-// user workload
+/**
+ * A workload: tokens per day and the limits the user sets.
+ *
+ * @author Nishan Giri
+ */
 public class Workload {
 
     public long inputPerDay;          // tokens per day

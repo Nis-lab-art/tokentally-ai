@@ -31,11 +31,12 @@ Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell c
 
 ### Owners of code the proposal does not name
 
-- Shared crawler and parser tools (`WebCrawler`, `Fetcher`, `RobotsTxtChecker`, `Crawler`, `CrawlAll`, `HtmlCleaner`, `HtmlTable`, `PriceParser`, `Prices`, `Provider`, `Providers`): all five members, because the proposal gives Web Crawler and HTML Parser to "all members".
+- Shared crawler and parser tools (`WebCrawler`, `Fetcher`, `RobotsTxtChecker`, `Crawler`, `CrawlAll`, `HtmlTable`, `PriceParser`, `Prices`, `Provider`, `Providers`): all five members, because the proposal gives Web Crawler and HTML Parser to "all members".
 - Additional features (catalog): shared. List the members who wrote each class.
 - Everything else (`Engine`, `DataStore`, `PriceHistory`, `ModelPrice`, `Page`, `Heap`, `ErrorDemo`, `Experiments`, CLI, api, `index.html`): keep the owner named in the file's current `// owner:` line.
 - Classes split out of another class carry that class's owner: `Snapshot`, `SnapshotBuilder`, `SearchService`, `Catalog` came from `Engine` (Abhinav Pandey); the api controllers, `ApiErrors` and the `dto/` records came from the old `TokenTallyController` (Abhinav Pandey, Nishan Giri). Exceptions, because they belong to a proposal feature: `PriceChecks` (Data Validation, Shrijana Karki) and `WorkloadParser` (Workload Cost Calculator, Nishan Giri).
 - CLI: `Menu` is Aakriti Mainali's (she owned `TokenTallyApp`). Each command class takes the owner the team gave its menu option: `CostCommand`, `SpellCheckCommand` Nishan Giri; `FrequencyCommand`, `IndexCommand` Abhinav Pandey; `ValidationCommand` Shrijana Karki; `CompletionCommand`, `PatternsCommand` Aakriti Mainali; `SearchFrequencyCommand`, `HtmlCleanerCommand` Khem Raj Adhikari. Options marked "all" (`SearchCommand`, `CatalogCommand`, `CrawlCommand`, `HistoryCommand`, `DemoCommand`) list all five members.
+- `HtmlCleaner` is Khem Raj Adhikari's: the proposal gives him HTML cleaning (as in the proposal and the slides, set 2026-12-02).
 - Never guess an owner. If a new class has no clear owner, ask.
 
 ## Commands

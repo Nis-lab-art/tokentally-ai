@@ -1,4 +1,4 @@
-package tokentally.app;
+package tokentally.demo;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -7,23 +7,30 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.function.Supplier;
 
+import tokentally.app.Engine;
+import tokentally.completion.Trie;
+import tokentally.crawler.Fetcher;
 import tokentally.cost.Recommender;
 import tokentally.cost.Workload;
-import tokentally.crawl.Fetcher;
+import tokentally.cost.WorkloadParser;
+import tokentally.frequency.FrequencyCounter;
+import tokentally.index.InvertedIndex;
 import tokentally.model.ModelPrice;
 import tokentally.model.Page;
-import tokentally.parse.HtmlCleaner;
-import tokentally.parse.OpenAIParser;
-import tokentally.parse.XaiParser;
-import tokentally.regex.InputValidator;
-import tokentally.regex.PatternExtractor;
-import tokentally.search.SearchFrequency;
-import tokentally.text.FrequencyCounter;
-import tokentally.text.InvertedIndex;
-import tokentally.text.Trie;
+import tokentally.parser.HtmlCleaner;
+import tokentally.patterns.PatternExtractor;
+import tokentally.provider.openai.OpenAIParser;
+import tokentally.provider.xai.XaiParser;
+import tokentally.searchfrequency.SearchFrequency;
+import tokentally.storage.DataStore;
+import tokentally.storage.PriceHistory;
+import tokentally.validation.InputValidator;
 
-// owner: Shrijana Karki
-// bad input cases
+/**
+ * Bad input and edge cases for every feature, used to show that none of them crashes.
+ *
+ * @author Shrijana Karki
+ */
 public class ErrorDemo {
 
     public static class Case {
@@ -82,33 +89,29 @@ public class ErrorDemo {
     private void nishan() {
         String m = "Nishan Giri";
         check(m, "spell checking", "empty word", "(nothing)",
-            () -> engine.spell.suggest("", 5).isEmpty() ? "no suggestions, nothing crashed" : "unexpected");
+            () -> engine.snapshot().spell().suggest("", 5).isEmpty() ? "no suggestions, nothing crashed" : "unexpected");
         check(m, "spell checking", "missing word (null)", "null",
-            () -> engine.spell.isKnown(null) ? "unexpected" : "treated as unknown, no suggestions: " + engine.spell.suggest(null, 5).size());
+            () -> engine.snapshot().spell().isKnown(null) ? "unexpected" : "treated as unknown, no suggestions: " + engine.snapshot().spell().suggest(null, 5).size());
         check(m, "spell checking", "nonsense word", "qzxqzxqzx",
-            () -> engine.spell.suggest("qzxqzxqzx", 5).isEmpty() ? "nothing close enough, the page says so" : "unexpected");
+            () -> engine.snapshot().spell().suggest("qzxqzxqzx", 5).isEmpty() ? "nothing close enough, the page says so" : "unexpected");
         check(m, "spell checking", "very long word", "a x 1000",
             () -> {
                 long t = System.currentTimeMillis();
-                int n = engine.spell.suggest("a".repeat(1000), 5).size();
+                int n = engine.snapshot().spell().suggest("a".repeat(1000), 5).size();
                 return n + " suggestions in " + (System.currentTimeMillis() - t) + " ms (long words are skipped by the length check)";
             });
         check(m, "spell checking", "typo of a model name", "claude-opus-5-6x",
-            () -> engine.spell.suggest("claude-opus-5-6x", 3).isEmpty() ? "no match" : "suggests " + engine.spell.suggest("claude-opus-5-6x", 3).get(0).word);
+            () -> engine.snapshot().spell().suggest("claude-opus-5-6x", 3).isEmpty() ? "no match" : "suggests " + engine.snapshot().spell().suggest("claude-opus-5-6x", 3).get(0).word);
 
+        // the same checks and messages as the web page and the menu
         check(m, "cost calculator", "token amount with words", "2 million",
-            () -> need(InputValidator.tokens("2 million"), "\"2 million\" is not a token amount, use 2M, 500K or 1,000,000"));
+            () -> "accepted " + WorkloadParser.tokens("inputPerDay", "input tokens per day", "2 million", true));
         check(m, "cost calculator", "token amount far too big", "999999999999B",
-            () -> need(InputValidator.tokens("999999999999B"), "that number is too big to be a real workload"));
+            () -> "accepted " + WorkloadParser.tokens("inputPerDay", "input tokens per day", "999999999999B", true));
         check(m, "cost calculator", "negative token amount", "-500K",
-            () -> need(InputValidator.tokens("-500K"), "\"-500K\" is not a token amount, use 2M, 500K or 1,000,000"));
+            () -> "accepted " + WorkloadParser.tokens("inputPerDay", "input tokens per day", "-500K", true));
         check(m, "cost calculator", "cached share above 100 percent", "150",
-            () -> {
-                if (InputValidator.percent("150") < 0) {
-                    throw new IllegalArgumentException("cached share must be 0 to 100 percent");
-                }
-                return "accepted";
-            });
+            () -> "accepted " + WorkloadParser.cachedShare("150"));
         check(m, "cost calculator", "budget nobody can meet", "$0.01 a month, no free models",
             () -> {
                 Workload w = new Workload();
@@ -140,9 +143,9 @@ public class ErrorDemo {
     private void abhinav() {
         String m = "Abhinav Pandey";
         check(m, "inverted index", "word that is on no page", "zzzunknownzzz",
-            () -> engine.index.postings("zzzunknownzzz").isEmpty() ? "empty result, no crash" : "unexpected");
+            () -> engine.snapshot().index().postings("zzzunknownzzz").isEmpty() ? "empty result, no crash" : "unexpected");
         check(m, "inverted index", "missing word (null)", "null",
-            () -> engine.index.postings(null).isEmpty() ? "empty result, no crash" : "unexpected");
+            () -> engine.snapshot().index().postings(null).isEmpty() ? "empty result, no crash" : "unexpected");
         check(m, "inverted index", "page with no text", "page with empty text and a null page",
             () -> {
                 InvertedIndex i = new InvertedIndex();
@@ -152,11 +155,11 @@ public class ErrorDemo {
                 return "skipped safely, index has " + i.words().size() + " words";
             });
         check(m, "inverted index", "phrase that is not on any page", "batch unicorn pricing",
-            () -> engine.index.phrase("batch unicorn pricing").isEmpty() ? "no page has the phrase" : "unexpected");
+            () -> engine.snapshot().index().phrase("batch unicorn pricing").isEmpty() ? "no page has the phrase" : "unexpected");
 
-        String url = engine.pages.isEmpty() ? "" : engine.pages.get(0).url;
+        String url = engine.snapshot().pages().isEmpty() ? "" : engine.snapshot().pages().get(0).url;
         check(m, "frequency count", "empty word", "(nothing)",
-            () -> FrequencyCounter.count("", engine.pages.get(0)).url);
+            () -> FrequencyCounter.count("", engine.snapshot().pages().get(0)).url);
         check(m, "frequency count", "weird characters", "@@@",
             () -> engine.frequency("@@@", url).toString());
         check(m, "frequency count", "page that was never crawled", "https://example.com/nothing",
@@ -170,7 +173,7 @@ public class ErrorDemo {
             () -> {
                 StringBuilder out = new StringBuilder();
                 for (String w : new String[] {"price", "token", "batch"}) {
-                    FrequencyCounter.Result r = FrequencyCounter.count(w, engine.pages.get(0));
+                    FrequencyCounter.Result r = FrequencyCounter.count(w, engine.snapshot().pages().get(0));
                     out.append(w).append(" BM ").append(r.boyerMoore).append(" KMP ").append(r.kmp);
                     if (r.boyerMoore != r.kmp) {
                         throw new IllegalStateException("the two algorithms disagree on " + w);
@@ -186,17 +189,17 @@ public class ErrorDemo {
     private void shrijana() {
         String m = "Shrijana Karki";
         check(m, "page ranking", "blank search", "(spaces)",
-            () -> engine.ranker.rank("   ", 10).isEmpty() ? "no ranking, the page asks for a keyword" : "unexpected");
+            () -> engine.snapshot().ranker().rank("   ", 10).isEmpty() ? "no ranking, the page asks for a keyword" : "unexpected");
         check(m, "page ranking", "same keyword 200 times", "gemini x 200",
             () -> {
-                int one = engine.ranker.rank("gemini", 1).get(0).score;
-                int many = engine.ranker.rank("gemini ".repeat(200), 1).get(0).score;
+                int one = engine.snapshot().ranker().rank("gemini", 1).get(0).score;
+                int many = engine.snapshot().ranker().rank("gemini ".repeat(200), 1).get(0).score;
                 return "score " + many + " (same as one keyword, " + one + "), repeats do not count twice";
             });
         check(m, "page ranking", "keyword that is on no page", "zzzunknownzzz",
-            () -> engine.ranker.rank("zzzunknownzzz", 10).isEmpty() ? "empty list" : "unexpected");
+            () -> engine.snapshot().ranker().rank("zzzunknownzzz", 10).isEmpty() ? "empty list" : "unexpected");
         check(m, "page ranking", "ask for zero results", "howMany = 0",
-            () -> engine.ranker.rank("gemini", 0).isEmpty() ? "empty list" : "unexpected");
+            () -> engine.snapshot().ranker().rank("gemini", 0).isEmpty() ? "empty list" : "unexpected");
 
         check(m, "data validation", "search text with symbols", "<script>alert(1)</script>",
             () -> engine.search("<script>alert(1)</script>").query);
@@ -205,7 +208,7 @@ public class ErrorDemo {
         check(m, "data validation", "date that does not exist", "2026-02-30",
             () -> InputValidator.date("2026-02-30") ? "accepted" : "rejected, 30 February is not a real date");
         check(m, "data validation", "money with 3 decimals", "$12.345",
-            () -> need(InputValidator.money("$12.345"), "budget should look like 50 or $49.99"));
+            () -> "accepted " + WorkloadParser.budget("$12.345"));
         check(m, "data validation", "good values still pass", "2.5M, 1,000,000, 500k, $1,200.50, 99%",
             () -> {
                 if (InputValidator.tokens("2.5M") != 2_500_000 || InputValidator.tokens("1,000,000") != 1_000_000
@@ -373,20 +376,6 @@ public class ErrorDemo {
     }
 
     // ---------------- helpers ----------------
-
-    private static String need(long value, String message) {
-        if (value < 0) {
-            throw new IllegalArgumentException(message);
-        }
-        return "accepted " + value;
-    }
-
-    private static String need(double value, String message) {
-        if (value < 0) {
-            throw new IllegalArgumentException(message);
-        }
-        return "accepted " + value;
-    }
 
     private static Path temp(String name, String ext) {
         try {

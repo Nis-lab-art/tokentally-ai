@@ -1,0 +1,239 @@
+<!doctype html>
+<!--
+  TokenTally AI web page: markup only. The colours are in css/theme.css, the Tailwind settings in
+  js/tailwind-config.js and each tab's code in js/<tab>.js (js/main.js starts the page).
+
+  @author Abhinav Pandey
+  @author Nishan Giri
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TokenTally AI</title>
+<link rel="stylesheet" href="css/theme.css" />
+<!-- tailwind play script saved in this folder (v3.4.17) so the page works without internet -->
+<script src="tailwind.js"></script>
+<script src="js/tailwind-config.js"></script>
+<style>
+  .dot::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: var(--c, #a1a1aa); }
+  .dot.openai { --c: #10a37f } .dot.gemini { --c: #4285f4 } .dot.anthropic { --c: #d97757 }
+  .dot.zai { --c: #8b5cf6 } .dot.xai { --c: #71717a }
+</style>
+</head>
+<body class="antialiased">
+<div class="max-w-5xl mx-auto px-5 py-8">
+
+  <header class="flex items-center justify-between flex-wrap gap-3">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-md bg-primary text-primary-foreground grid place-items-center text-sm font-bold">T</div>
+      <h1 class="text-lg font-semibold tracking-tight">TokenTally AI</h1>
+    </div>
+    <div id="stats" class="flex gap-1.5 text-xs text-muted-foreground"></div>
+  </header>
+
+  <div class="mt-8 mb-6">
+    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">What will your AI workload really cost?</h2>
+    <p class="mt-2 text-muted-foreground max-w-xl">Prices from OpenAI, Gemini, Claude, Z.ai and xAI in one place. Search, compare and find the cheapest model.</p>
+    <p class="mt-1 text-sm text-muted-foreground max-w-2xl">For developers and teams who pick an AI model for a product: enter your usage and see the monthly cost on every provider before you sign up.</p>
+  </div>
+
+  <nav id="tabs" class="tabs-list"></nav>
+  <div id="toasts" class="fixed top-4 right-4 z-50 flex flex-col gap-2 w-[min(22rem,calc(100vw-2rem))]"></div>
+
+  <!-- calculator -->
+  <section id="calculator" class="tab grid md:grid-cols-[400px_1fr] gap-10 items-start">
+    <form id="calcForm" class="box !p-6">
+      <h3 class="font-semibold text-base mb-1 flex items-center"><span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-semibold mr-2.5">1</span>Describe your workload</h3>
+      <p class="text-sm text-muted-foreground mb-4">Tell us how much text you send to a model and how much you get back. We work out the monthly cost on every model.</p>
+
+      <div class="grid grid-cols-2 gap-4">
+        <label class="lab">Tokens you send per day<input name="inputPerDay" value="2M" class="inp" /></label>
+        <label class="lab">Tokens you get back per day<input name="outputPerDay" value="500K" class="inp" /></label>
+      </div>
+      <p class="text-xs text-muted-foreground -mt-1 mb-6">Type 2M, 500K or 1,000,000. A token is about three quarters of a word, so 2M tokens is roughly 1.5 million words.</p>
+
+      <label class="lab">Provider<select name="provider" class="inp"><option value="">all providers</option></select></label>
+      <label class="flex items-center gap-2 text-sm mb-2"><input type="checkbox" name="batchOk" class="accent-primary" /> batch or flex is fine (cheaper, but slower answers)</label>
+      <label class="flex items-center gap-2 text-sm mb-6"><input type="checkbox" name="skipFree" class="accent-primary" /> hide free models</label>
+
+      <details class="mb-6" open>
+        <summary class="cursor-pointer text-sm font-medium mb-3">Fine tuning (optional)</summary>
+        <div class="grid grid-cols-2 gap-4">
+          <label class="lab">Input that is cached (%)<input name="cachedPercent" value="0" class="inp" /><span class="block mt-1 font-normal">text you send again and again</span></label>
+          <label class="lab">Tokens in one request<input name="promptSize" placeholder="like 250K" class="inp" /><span class="block mt-1 font-normal">models that cannot hold it are left out</span></label>
+          <label class="lab">Smallest context window<input name="minContext" placeholder="like 200K" class="inp" /><span class="block mt-1 font-normal">how much a model can read at once</span></label>
+          <label class="lab">Monthly budget ($)<input name="budget" placeholder="no limit" class="inp" /><span class="block mt-1 font-normal">models above it are left out</span></label>
+        </div>
+      </details>
+      <button class="btn w-full">Show the cheapest models</button>
+      <p class="text-xs text-muted-foreground text-center mt-3">The list updates when you change a value.</p>
+    </form>
+    <div>
+      <h3 class="font-semibold text-base mb-1 flex items-center"><span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-semibold mr-2.5">2</span><span id="picksTitle">Cheapest per month</span></h3>
+      <p class="text-sm text-muted-foreground mb-4">The cheapest model is first. Each bar compares a model with the most expensive one shown.</p>
+      <div id="picks"><div class="empty">working out the cheapest models ...</div></div>
+    </div>
+  </section>
+
+  <!-- search -->
+  <section id="search" class="tab hidden">
+    <form id="searchForm" class="flex gap-2">
+      <div class="relative flex-1">
+        <input id="q" autocomplete="off" placeholder="try gemnii, batch api or claude-opus" class="inp !h-11 !text-base" />
+        <ul id="hints" class="menu hidden"></ul>
+      </div>
+      <button class="btn !h-11 !px-6">Search</button>
+    </form>
+    <div id="searchOut" class="mt-4"></div>
+  </section>
+
+  <!-- models -->
+  <section id="models" class="tab hidden">
+    <div class="flex gap-2 items-center flex-wrap mb-3">
+      <select id="mProvider" class="inp !w-auto"><option value="">all providers</option></select>
+      <select id="mTier" class="inp !w-auto"></select>
+      <select id="mSort" class="inp !w-auto">
+        <option value="input">cheapest input</option><option value="output">cheapest output</option>
+        <option value="contextWindow">biggest context</option><option value="model">name</option>
+      </select>
+      <span id="mCount" class="text-sm text-muted-foreground"></span>
+    </div>
+    <div id="card"></div>
+    <div id="mTable"></div>
+  </section>
+
+  <!-- compare -->
+  <section id="compare" class="tab hidden">
+    <form id="cmpForm" class="relative">
+      <input id="cmpText" type="hidden" value="gpt-6.2-astra, claude-opus-5-5, gemini-4-carbon, grok-4.7, glm-5.3" />
+      <div id="cmpBox" class="flex flex-wrap items-center gap-1.5 p-1.5 min-h-10 rounded-md border border-input bg-background ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 cursor-text">
+        <div id="cmpChips" class="contents"></div>
+        <input id="cmpAdd" autocomplete="off" role="combobox" aria-label="Add a model to compare" class="flex-1 min-w-[11rem] bg-transparent outline-none text-sm px-2 py-1.5 placeholder:text-muted-foreground" />
+      </div>
+      <ul id="cmpList" class="menu hidden max-h-72 overflow-auto"></ul>
+    </form>
+    <p class="text-xs text-muted-foreground mt-2">Click the box and pick a model, or type part of its name. × removes it. Up to 10.</p>
+    <p id="cmpBest" class="text-sm text-muted-foreground my-3"></p>
+    <div id="cmpTable" class="mt-3"></div>
+  </section>
+
+  <!-- price history -->
+  <section id="history" class="tab hidden">
+    <p class="text-sm text-muted-foreground mb-4">Every crawl is saved with its date. A line shows up here when a price moves, so you can see who got cheaper or more expensive.</p>
+    <div id="histOut"></div>
+  </section>
+
+  <!-- error handling -->
+  <section id="errors" class="tab hidden">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-4">
+      <p class="text-sm text-muted-foreground max-w-2xl">Bad, odd and extreme inputs go through every feature of every member. The program must answer with a clear message or a safe result and never crash. These cases run on the real code when you open this tab.</p>
+      <button id="errRun" class="btn btn-outline">Run again</button>
+    </div>
+    <div id="errSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+    <div id="errChips" class="flex gap-1.5 flex-wrap mb-4"></div>
+    <div id="errList" class="space-y-2.5"></div>
+
+    <div class="box mt-8">
+      <h3 class="h">Try to break it yourself</h3>
+      <p class="text-xs text-muted-foreground mb-3">Type anything. Empty text, symbols, a huge number, a wrong name. The server checks it and answers.</p>
+      <form id="tryForm" class="flex gap-2 flex-wrap">
+        <select id="tryKind" class="inp !w-auto">
+          <option value="search">Search text</option>
+          <option value="complete">Word completion</option>
+          <option value="tokens">Token amount (calculator)</option>
+          <option value="compare">Compare models</option>
+          <option value="card">Model card</option>
+          <option value="frequency">Frequency count of a word</option>
+        </select>
+        <input id="tryInput" class="inp flex-1 min-w-[12rem]" placeholder="try: <script>, 2 million, 999999999999B, nothing-here" />
+        <button class="btn">Send</button>
+      </form>
+      <div id="tryOut" class="mt-3"></div>
+    </div>
+  </section>
+
+  <!-- experiments -->
+  <section id="experiments" class="tab hidden">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-4">
+      <p class="text-sm text-muted-foreground max-w-2xl">Each member compares their data structure or algorithm with the plain way of doing it, measured on the real crawled data. The numbers change a little on every run, the ratio is what matters.</p>
+      <button id="expRun" class="btn">Run the experiments</button>
+    </div>
+    <div id="expOut"><div class="empty">press the button, it takes a few seconds</div></div>
+  </section>
+
+  <!-- insights -->
+  <section id="insights" class="tab hidden">
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="box"><h3 class="h">Top searches</h3><div id="top"></div></div>
+      <div class="box">
+        <h3 class="h">Data check</h3><div id="quality" class="text-xs mb-3 overflow-x-auto"></div><div id="problems" class="text-sm mb-3"></div>
+        <div class="flex gap-2">
+          <button id="crawlBtn" class="btn btn-outline flex-1">Crawl the live pages again</button>
+          <button id="stopBtn" class="btn btn-secondary hidden">Stop the crawl</button>
+        </div>
+        <pre id="crawlLog" class="text-xs whitespace-pre-wrap max-h-56 overflow-auto mt-3"></pre>
+      </div>
+    </div>
+    <h3 class="h mt-7">Free models</h3><div id="free"></div>
+    <h3 class="h mt-7">Price warnings</h3><div id="warnings"></div>
+    <h3 class="h mt-7">Patterns found with regex</h3>
+    <select id="patUrl" class="inp !w-auto"></select>
+    <div id="patterns" class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mt-3 text-sm"></div>
+  </section>
+
+  <!-- backend log: what the server did for each request, closed by default -->
+  <details id="logBox" class="box mt-12">
+    <summary class="cursor-pointer text-sm font-semibold">Backend log <span class="font-normal text-muted-foreground">what the server computed for each request (ranking, costs, crawl)</span></summary>
+    <div class="flex justify-end mt-2"><button id="logClear" class="btn btn-outline btn-sm">Clear</button></div>
+    <pre id="logLines" class="text-xs whitespace-pre-wrap max-h-80 overflow-auto mt-2 font-mono"></pre>
+  </details>
+
+  <footer class="mt-14 text-xs text-center text-muted-foreground">COMP 8547 Group 10 · prices come from the official pricing pages</footer>
+</div>
+
+<!-- shadcn style components, built from the theme colours -->
+<style type="text/tailwindcss">
+  @layer base {
+    * { @apply border-border; }
+    body { @apply bg-background text-foreground; }
+  }
+  @layer components {
+    .inp { @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
+    select.inp { @apply appearance-none pr-9 cursor-pointer; background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 14px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E"); }
+    .lab { @apply block text-xs font-medium text-muted-foreground mb-3.5; }
+    .lab .inp { @apply mt-1.5 text-foreground; }
+
+    .btn { @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm ring-offset-background transition-colors hover:bg-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50; }
+    .btn-secondary { @apply bg-secondary text-secondary-foreground hover:bg-secondary/80; }
+    .btn-outline { @apply border border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground; }
+    .btn-sm { @apply h-8 px-3 text-xs; }
+
+    .tabs-list { @apply inline-flex flex-wrap items-center gap-1 rounded-lg bg-muted p-1 mb-7 text-muted-foreground; }
+    .tab-trigger { @apply inline-flex items-center justify-center whitespace-nowrap rounded-md px-3.5 py-1.5 text-[13px] font-medium transition-all hover:text-foreground; }
+    .tab-trigger[data-active] { @apply bg-primary text-primary-foreground shadow-sm hover:text-primary-foreground; }
+
+    .box { @apply rounded-lg border bg-card p-5 text-card-foreground shadow-sm; }
+    .h { @apply font-semibold text-sm mb-3 tracking-tight; }
+    .table-wrap { @apply overflow-x-auto rounded-lg border bg-card shadow-sm; }
+    .th { @apply h-10 px-3.5 text-left align-middle text-xs font-medium text-muted-foreground whitespace-nowrap; }
+    .td { @apply px-3.5 py-2.5 align-middle border-t whitespace-nowrap; }
+    .empty { @apply rounded-lg border border-dashed p-12 text-center text-muted-foreground; }
+
+    .menu { @apply absolute z-10 left-0 right-0 mt-1.5 rounded-md border bg-card p-1 text-card-foreground shadow-md; }
+    .menu-item { @apply px-3 py-2 text-sm rounded-sm cursor-pointer hover:bg-accent hover:text-accent-foreground; }
+
+    .note { @apply my-3 rounded-md bg-accent px-4 py-3 text-sm text-accent-foreground; }
+    .alert { @apply flex gap-3 items-start rounded-lg border px-4 py-3 text-sm; }
+    .alert-ok { @apply border-transparent bg-secondary text-secondary-foreground; }
+    .alert-warn { @apply border-transparent bg-warning text-warning-foreground; }
+
+    .badge { @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs; }
+    .link { @apply font-medium text-link underline-offset-4 hover:underline cursor-pointer; }
+  }
+</style>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-package tokentally.text;
+package tokentally.index;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -6,8 +6,11 @@ import java.util.Set;
 
 import tokentally.model.Page;
 
-// owner: Abhinav Pandey
-// word -> page -> positions
+/**
+ * Inverted index from word to page to the list of positions, with phrase search.
+ *
+ * @author Abhinav Pandey
+ */
 public class InvertedIndex {
 
     private final HashMap<String, HashMap<String, ArrayList<Integer>>> index = new HashMap<>();
