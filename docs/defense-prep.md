@@ -153,15 +153,50 @@ From the saved crawl: 81 pages, 195 prices. "no context" counts price rows, a mo
 | zai | Aakriti | 5 | 22 | 22 | 2 | 19 | 19 | 0 |
 | xai | Khem Raj | 17 | 14 | 7 | 0 | 0 | 14 | 0 |
 
-"flagged" means a price failed a sanity check (cached above input, no price at all, over $1000, odd model id). All 195 pass. Missing values stay empty, we never guess. Each owner must explain their row (see section 5). The build check also compares parsed prices with values from the pages.
+"flagged" means a price failed a sanity check (cached above input, no price at all, over $1000, odd model id). All 195 pass. Missing values stay empty, we never guess. Each owner must explain their row (see section 6). The build check also compares parsed prices with values from the pages.
 
 **How do you show what happened in the backend?** The **Backend log** at the bottom of the web page (closed by default) shows, for every request: the spell check suggestions with their edit distance, how many pages each keyword is on in the inverted index, the score of every ranked page split by keyword, the cost formula with real numbers for the top picks, the Boyer-Moore and KMP comparisons, and every page of a crawl.
 
-# 5 each member
+# 5 data structures we used (basic questions)
+
+Every member must know this table, and their own rows in detail. All of them are written by us or come from the JDK collections, no outside library.
+
+| data structure | where (class) | owner | what it does for us | main operations and cost | why this one |
+|---|---|---|---|---|---|
+| queue (`ArrayDeque`) | WebCrawler | all five | urls still to visit, first in first out, so the crawl goes level by level (breadth first) | add at the end, take from the front, O(1) | BFS needs FIFO. A stack would go deep first and could follow one link chain to the page limit |
+| hash set (`HashSet`) | WebCrawler, ZaiParser | all five, Aakriti | urls already seen, model ids already read | add and contains, O(1) on average | checking "seen before?" in a list would be O(n) for every link |
+| hash map (`HashMap`) | InvertedIndex, SearchFrequency, Recommender, OpenAIParser, PriceHistory | Abhinav, Khem Raj, Nishan | key to value lookups: word → pages, search → count, model → cheapest tier, provider\|model\|tier → price | put and get, O(1) on average | the fastest lookup by key, order is not needed |
+| inverted index (hash map of hash maps of lists) | InvertedIndex | Abhinav | word → page url → list of positions | add a page O(words), find a word O(1), phrase by position + 1 | a search reads one entry, not 81 pages. Positions give exact phrases |
+| array list (`ArrayList`) | positions in the index, prices, pages, the heap's storage | everyone | ordered list that grows | get by index O(1), add at the end O(1) amortized | simple and fast for lists we read in order |
+| tree map (`TreeMap`) | SearchFrequency, Trie | Khem Raj, Aakriti | keys kept sorted: count → searches for the top list, letter → child node in the trie | put, get O(log n), in order walk | gives the top searches and the trie's words in a to z order without sorting afterwards |
+| trie | Trie, WordCompleter | Aakriti | words stored letter by letter, a count where a word ends | insert O(word length), find a prefix O(prefix length) | completion only walks the prefix, a list would check every word (about 30 times slower measured) |
+| binary heap, our own (`util/Heap`) | SpellChecker, WordCompleter, PageRanker, Recommender | Nishan | always gives the best item next. Min heap or max heap by a comparator | push and pop O(log n), peek O(1) | we need only the top few (best 5 words, top 10 pages, cheapest 10 models). Written by us because the course asks for it, `PriorityQueue` is not used |
+| 2D array (dynamic programming table) | EditDistance | Nishan | d[i][j] = fewest edits to turn the first i letters into the first j letters | fill the table O(a × b) time and space | the standard Levenshtein method, each cell from three neighbours |
+| lps array (KMP prefix table) | KMPMatcher | Abhinav | for each position, the longest prefix that is also a suffix | build O(m), search O(n + m) | after a mismatch the text never moves back |
+| bad character and good suffix tables | BoyerMoore | Abhinav | how far the word can jump after a mismatch | build O(m) for the bad character table, search usually far below n | skips most characters, 4.6 times fewer compared than KMP on our pages |
+| linked hash map (`LinkedHashMap`) | PatternExtractor, spell suggestions, data problems | Aakriti, Nishan, Shrijana | a map that keeps the order things were added | like a hash map, O(1) | the page and the menu show results in a fixed, readable order |
+| regular expressions (`java.util.regex`) | InputValidator, PatternExtractor, parsers | Shrijana, Aakriti, each parser owner | a pattern for tokens, money, dates, prices, context sizes | about linear in the text | the course features "data validation" and "finding patterns" are regex by definition |
+| record (`Snapshot`) in an `AtomicReference` | Engine, SnapshotBuilder | Abhinav | all loaded data in one object that never changes | swap the whole thing at once after a crawl | a request never sees half old, half new data while a crawl runs |
+| bounded queue (`ArrayDeque`) | Engine backend log | Abhinav, Nishan | the last 400 log lines for the page | add at the end, drop from the front, O(1) | old lines fall off, memory stays small |
+| csv file per provider, one schema | DataStore | Abhinav | the saved data of every member in the same 14 columns | write each file, combine reads them all O(rows) | every member's data fits together, a wrong file is refused |
+
+**Typical basic questions**
+
+- *What is the difference between a hash map and a tree map?* Hash map: O(1) on average, no order. Tree map: O(log n), keys always sorted. We use the tree map only where we need the order (top searches, letters in the trie).
+- *What is a heap, and how is it different from sorting?* A heap keeps the best item on top. Getting the top k is O(n + k log n) instead of sorting everything in O(n log n). With our small data both are about the same speed, we measured it and say so.
+- *Why BFS and not DFS for the crawler?* BFS visits the pages closest to the pricing page first. With a page limit of 20 those are the most useful pages. DFS could spend the whole limit on one deep chain of links.
+- *What is an inverted index?* A map from each word to where it appears, the opposite of a page that lists its words. A search looks up the word directly.
+- *How does a trie save time?* Words with the same start share the same path, so finding all words for a prefix only walks that prefix.
+- *Why a dp table for edit distance?* The distance of two words is built from the distances of their shorter prefixes, each cell needs only its left, top and top-left neighbour.
+- *What is the lps table in KMP?* For each position in the word, the length of the longest part that is both a prefix and a suffix. After a mismatch we jump to that length instead of starting over.
+- *Boyer-Moore in one sentence?* Compare from the right end of the word and, on a mismatch, jump as far as the bad character and good suffix tables allow.
+- *Worst case of your search features?* Spell check O(vocabulary × a × b) but words of very different length are skipped. Ranking O(p log p) for p pages. Completion O(prefix + words under it).
+
+# 6 each member
 
 For your own files: say what the class is for, then go through it top to bottom, then the data structure and its cost, then the errors it handles. Your files are listed in `submission/FILES.md`.
 
-## 5.1 Abhinav Pandey: OpenAI, inverted index, frequency count
+## 6.1 Abhinav Pandey: OpenAI, inverted index, frequency count
 
 Files: OpenAICrawler, OpenAIParser, InvertedIndex, Tokenizer, FrequencyCounter, BoyerMoore, KMPMatcher, WholeWord, and Engine, Snapshot, SnapshotBuilder, SearchService, Catalog, DataStore, and the web api with Nishan.
 
@@ -172,7 +207,7 @@ Files: OpenAICrawler, OpenAIParser, InvertedIndex, Tokenizer, FrequencyCounter, 
 - **DataStore**: saves the pages, one csv per provider and the combined csv, `combine()` checks the schema.
 - Data quality: 15 of 26 rows have no context window, the batch and flex tiers share a model page and some model pages are past the 20 page limit.
 
-## 5.2 Nishan Giri: Anthropic, spell checking, cost calculator
+## 6.2 Nishan Giri: Anthropic, spell checking, cost calculator
 
 Files: AnthropicCrawler, AnthropicParser, SpellChecker, EditDistance, Workload, WorkloadParser, CostCalculator, Recommender, Heap, ModelPrice, PriceHistory, and the web api with Abhinav.
 
@@ -183,7 +218,7 @@ Files: AnthropicCrawler, AnthropicParser, SpellChecker, EditDistance, Workload, 
 - **Heap**: our own binary heap, O(log n) push and pop.
 - Data quality: every context window found, 5 rows have no cached price because the batch or fast table does not list one.
 
-## 5.3 Shrijana Karki: Gemini, page ranking, data validation
+## 6.3 Shrijana Karki: Gemini, page ranking, data validation
 
 Files: GeminiCrawler, GeminiParser, PageRanker, InputValidator, PriceChecks, Page, ErrorDemo, BuildCheck.
 
@@ -192,7 +227,7 @@ Files: GeminiCrawler, GeminiParser, PageRanker, InputValidator, PriceChecks, Pag
 - **InputValidator**: regex for tokens, money, percent, dates (2026-02-30 fails), model ids, search text, menu choices. **PriceChecks**: sanity checks and the data quality table.
 - Data quality: 74 of 92 rows have no context window because Gemini has 35 models and we stop at 20 pages, 36 rows have no cached price because some tiers do not list one.
 
-## 5.4 Aakriti Mainali: Z.ai, word completion, finding patterns
+## 6.4 Aakriti Mainali: Z.ai, word completion, finding patterns
 
 Files: ZaiCrawler, ZaiParser, Trie, WordCompleter, PatternExtractor, Menu, Experiments.
 
@@ -202,7 +237,7 @@ Files: ZaiCrawler, ZaiParser, Trie, WordCompleter, PatternExtractor, Menu, Exper
 - **Menu**: the command line, one command class per option, `./run.sh cli aakriti`.
 - Data quality: only 5 pages, the pricing page links to few model pages, so 19 of 22 rows have no context window.
 
-## 5.5 Khem Raj Adhikari: xAI, search frequency, html cleaning
+## 6.5 Khem Raj Adhikari: xAI, search frequency, html cleaning
 
 Files: XaiCrawler, XaiParser, SearchFrequency, HtmlCleaner, and the menu commands for them.
 
@@ -212,12 +247,12 @@ Files: XaiCrawler, XaiParser, SearchFrequency, HtmlCleaner, and the menu command
 - Also be ready for the shared crawler questions in 4.1.
 - Data quality: no xAI page lists the max output, so 14 of 14 rows are empty there, every context window is found.
 
-# 6 rubric check
+# 7 rubric check
 
 | criterion | points | our evidence |
 |---|---|---|
 | feature development (each) | 3 | own crawler and parser plus two features each, `@author` on every file |
-| question answering (each) | 3 | this document, practise section 5 out loud |
+| question answering (each) | 3 | this document, practise section 6 out loud |
 | presentation (each) | 3 | everyone speaks, section 2 |
 | error handling (each) | 3 | section 4.2 and 4.3, 54 cases, the Backend log |
 | teamwork | 3 | one shared interface and csv schema, combine step, `submission/FILES.md` |
@@ -229,7 +264,7 @@ Files: XaiCrawler, XaiParser, SearchFrequency, HtmlCleaner, and the menu command
 
 Weak spots to be honest about: the Error handling and Experiments tabs are hidden in the tab bar (the menu options 18 to 20 still show them), testing is one build check and not unit tests, Khem Raj has fewer files than the others, and Gemini misses most context windows.
 
-# 7 hard questions
+# 8 hard questions
 
 | question | answer |
 |---|---|
