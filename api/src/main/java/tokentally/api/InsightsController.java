@@ -57,6 +57,25 @@ public class InsightsController {
         return engine.dataProblems();
     }
 
+    /** Data quality of every provider. */
+    @GetMapping("/quality")
+    public ArrayList<tokentally.validation.PriceChecks.Quality> quality() {
+        return engine.quality();
+    }
+
+    /** Backend log lines after the given number, for the collapsed log at the bottom of the page. */
+    @GetMapping("/log")
+    public ArrayList<String> log(@RequestParam(defaultValue = "0") long after) {
+        return engine.notesAfter(after);
+    }
+
+    /** Stops a running crawl before its next page. Not synchronized, so it works while the crawl runs. */
+    @PostMapping("/crawl/stop")
+    public String stopCrawl() {
+        engine.stopCrawl();
+        return "stopping";
+    }
+
     /** One crawl at a time, Engine.recrawl is synchronized. Every page is also printed in the terminal of the server. */
     @PostMapping("/crawl")
     public ArrayList<String> crawl() throws Exception {

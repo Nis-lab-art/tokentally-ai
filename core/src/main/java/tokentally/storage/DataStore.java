@@ -95,7 +95,45 @@ public class DataStore {
     }
 
     public void savePrices(ArrayList<ModelPrice> prices) throws IOException {
-        Files.createDirectories(dir);
+        writeCsv(dir.resolve("prices.csv"), prices);
+    }
+
+    /** Saves one provider's prices to prices/&lt;provider&gt;.csv, with the same columns for every provider. */
+    public void savePricesFor(String provider, ArrayList<ModelPrice> prices) throws IOException {
+        writeCsv(dir.resolve("prices").resolve(provider + ".csv"), prices);
+    }
+
+    /**
+     * Joins every provider csv into prices.csv. A file whose header is not the shared schema is
+     * refused, so one provider can not break the combined file.
+     */
+    public ArrayList<ModelPrice> combine() throws IOException {
+        ArrayList<ModelPrice> all = new ArrayList<>();
+        Path folder = dir.resolve("prices");
+        if (!Files.exists(folder)) {
+            return all;
+        }
+        int bad = 0;
+        try (var files = Files.list(folder)) {
+            for (Path f : files.sorted().toList()) {
+                if (!f.getFileName().toString().endsWith(".csv")) {
+                    continue;
+                }
+                String first = Files.readAllLines(f, StandardCharsets.UTF_8).stream().findFirst().orElse("");
+                if (!first.equals(String.join(",", CSV_HEADER))) {
+                    throw new IOException(f.getFileName() + " does not follow the csv schema");
+                }
+                all.addAll(readCsv(f));
+                bad += badRows;
+            }
+        }
+        badRows = bad;
+        savePrices(all);
+        return all;
+    }
+
+    private void writeCsv(Path file, ArrayList<ModelPrice> prices) throws IOException {
+        Files.createDirectories(file.getParent());
         StringBuilder out = new StringBuilder(String.join(",", CSV_HEADER)).append('\n');
         for (ModelPrice p : prices) {
             String[] v = {p.provider, p.model, p.tier, num(p.input), num(p.cachedInput), num(p.output),
@@ -109,13 +147,16 @@ public class DataStore {
             }
             out.append('\n');
         }
-        Files.writeString(dir.resolve("prices.csv"), out.toString(), StandardCharsets.UTF_8);
+        Files.writeString(file, out.toString(), StandardCharsets.UTF_8);
     }
 
     public ArrayList<ModelPrice> loadPrices() throws IOException {
+        return readCsv(dir.resolve("prices.csv"));
+    }
+
+    private ArrayList<ModelPrice> readCsv(Path f) throws IOException {
         ArrayList<ModelPrice> list = new ArrayList<>();
         badRows = 0;
-        Path f = dir.resolve("prices.csv");
         if (!Files.exists(f)) {
             return list;
         }

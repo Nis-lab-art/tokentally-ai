@@ -18,6 +18,10 @@ public class ValidationCommand {
     }
 
     public void checkData() {
+        System.out.printf("   %-10s %6s %7s %7s %10s %11s %11s %8s%n", "provider", "pages", "prices", "models", "no cached", "no context", "no max out", "flagged");
+        for (var q : menu.engine().quality()) {
+            System.out.printf("   %-10s %6d %7d %7d %10d %11d %11d %8d%n", q.provider(), q.pages(), q.prices(), q.models(), q.noCached(), q.noContext(), q.noMaxOutput(), q.flagged());
+        }
         var probs = menu.engine().dataProblems();
         if (probs.isEmpty()) {
             System.out.println("all " + menu.engine().snapshot().prices().size() + " prices passed the checks");

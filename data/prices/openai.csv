@@ -1,0 +1,27 @@
+provider,model,tier,input,cached_input,output,long_input,long_cached_input,long_output,long_threshold,context_window,max_output,notes,url
+openai,gpt-6.2-astra,standard,8,0.4,40,,,,,,,cache write 30m $10,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-sol,standard,2,0.1,10,,,,,,,cache write 30m $2.5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-astra,standard,10,1,50,,,,,,,cache write 30m $12.5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-sol,standard,2,0.1,10,,,,,,,cache write 30m $2.5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra,batch,4,0.2,20,,,,,,,cache write 30m $5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-sol,batch,1,0.05,5,,,,,,,cache write 30m $1.25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-astra,batch,5,0.5,25,,,,,,,cache write 30m $6.25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-sol,batch,1,0.05,5,,,,,,,cache write 30m $1.25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-astra,flex,5,0.5,25,,,,,,,cache write 30m $6.25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-sol,flex,1,0.05,5,,,,,,,cache write 30m $1.25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-terra,flex,0.5,0.025,2.5,,,,,,,cache write 30m $0.625,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-luna,flex,0.05,0.005,0.25,,,,,,,cache write 30m $0.0625,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra,fast,16,0.8,80,,,,,,,cache write 30m $20,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-sol,fast,4,0.2,20,,,,,,,cache write 30m $5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-astra,fast,20,2,100,,,,,,,cache write 30m $25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-sol,fast,4,0.2,20,,,,,,,cache write 30m $5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-astra,ultrafast,60,6,300,,,,,,,cache write 30m $75,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-sol,ultrafast,12,0.6,60,,,,,,,cache write 30m $15,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra,ultrafast,24,1.2,120,,,,,,,"cache write 30m $30 | scheduled price change, later input $48",https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-sol,ultrafast,6,0.3,30,,,,,,,"cache write 30m $7.5 | scheduled price change, later input $12",https://developers.openai.com/api/docs/pricing
+openai,gpt-6-cyber,standard,20,2,100,,,,,,,cache write 30m $25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-rosalind,standard,10,1,50,,,,,,,cache write 30m $12.5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra-law,standard,8,0.4,40,,,,,,,cache write 30m $10,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra-healthcare,standard,8,0.4,40,,,,,,,cache write 30m $10,https://developers.openai.com/api/docs/pricing
+openai,chat-latest,standard,5,0.5,30,,,,,,,,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra-healthcare,fast,16,0.8,80,,,,,,,,https://developers.openai.com/api/docs/pricing

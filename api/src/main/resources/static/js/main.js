@@ -15,6 +15,7 @@ import { runCompare } from './compare.js'
 import { loadHistory } from './history.js'
 import { loadInsights } from './insights.js'
 import { loadErrors } from './errors.js'
+import './log.js'
 
 // the Error handling and Experiments tabs are hidden for now. To show them again add
 // ['errors', 'Error handling'] and ['experiments', 'Experiments'] at the end of this list

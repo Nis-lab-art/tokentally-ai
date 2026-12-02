@@ -34,11 +34,29 @@ public class CrawlAll {
      * @return the summary lines of the whole crawl
      */
     public static ArrayList<String> run(DataStore store, int maxPages, Consumer<String> progress) throws Exception {
+        return run(store, maxPages, progress, () -> false);
+    }
+
+    /**
+     * Same crawl, but it ends early when {@code stop} becomes true. A provider that was stopped half
+     * way keeps its old saved data, providers that finished keep their new data.
+     */
+    public static ArrayList<String> run(DataStore store, int maxPages, Consumer<String> progress,
+                                        java.util.function.BooleanSupplier stop) throws Exception {
         ArrayList<String> log = new ArrayList<>();
         for (Provider provider : Providers.ALL) {
             String id = provider.id();
+            if (stop.getAsBoolean()) {
+                say(log, progress, id + " not crawled, the crawl was stopped, old saved data kept");
+                continue;
+            }
             WebCrawler crawler = new WebCrawler(maxPages, 2, 400, progress);
+            crawler.stopWhen(stop);
             ArrayList<Page> pages = crawler.crawl(provider.crawler());
+            if (stop.getAsBoolean()) {
+                say(log, progress, id + " stopped half way, old saved data kept");
+                continue;
+            }
             if (crawler.startHtml == null) {
                 say(log, progress, id + " failed, keeping the old saved data " + crawler.errors);
                 continue;
@@ -63,9 +81,8 @@ public class CrawlAll {
                 log.add("  " + e);
             }
         }
-        ArrayList<ModelPrice> prices = parseSaved(store);
-        store.savePrices(prices);
-        say(log, progress, "parsed " + prices.size() + " model prices");
+        ArrayList<ModelPrice> prices = reparse(store);
+        say(log, progress, "combined " + prices.size() + " model prices from the five provider csv files");
         // only a crawl writes the price history, loading never does
         int moved = new PriceHistory(store.folder()).record(LocalDate.now().toString(), prices);
         say(log, progress, "price history: " + moved + " new or changed price lines");
@@ -76,6 +93,23 @@ public class CrawlAll {
     private static void say(ArrayList<String> log, Consumer<String> progress, String line) {
         log.add(line);
         progress.accept(line);
+    }
+
+    /** Parses the saved pages, writes one csv per provider, then combines them into prices.csv. */
+    public static ArrayList<ModelPrice> reparse(DataStore store) throws Exception {
+        ArrayList<ModelPrice> all = parseSaved(store);
+        for (Provider provider : Providers.ALL) {
+            ArrayList<ModelPrice> mine = new ArrayList<>();
+            for (ModelPrice p : all) {
+                if (p.provider.equals(provider.id())) {
+                    mine.add(p);
+                }
+            }
+            if (!mine.isEmpty()) {
+                store.savePricesFor(provider.id(), mine);
+            }
+        }
+        return store.combine();
     }
 
     // parse saved pages
@@ -94,13 +128,22 @@ public class CrawlAll {
                     break;
                 }
             }
-            all.addAll(provider.parser().parse(html, url));
+            try {
+                all.addAll(provider.parser().parse(html, url));
+            } catch (RuntimeException e) {
+                // one broken parser must not stop the other four
+                System.out.println(provider.id() + " parser failed, skipped: " + e);
+            }
         }
         return all;
     }
 
     public static void main(String[] args) throws Exception {
         DataStore store = new DataStore(args.length > 0 ? args[0] : "../data");
+        if (args.length > 1 && args[1].equals("--reparse")) {
+            System.out.println("combined " + reparse(store).size() + " model prices");
+            return;
+        }
         run(store, 20, System.out::println);
     }
 }

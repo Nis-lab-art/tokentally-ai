@@ -156,6 +156,27 @@ public final class BuildCheck {
             engine.warnings();
             require(!engine.models("openai", "").isEmpty(), "no openai models");
         });
+        step("provider csv files, combine and data quality", () -> {
+            // same columns for every provider, a file with other columns is refused
+            Path dir = Files.createTempDirectory("combine");
+            DataStore store = new DataStore(dir.toString());
+            ArrayList<tokentally.model.ModelPrice> one = new ArrayList<>(engine.models("openai", "standard").subList(0, 1));
+            ArrayList<tokentally.model.ModelPrice> two = new ArrayList<>(engine.models("xai", "standard").subList(0, 1));
+            store.savePricesFor("openai", one);
+            store.savePricesFor("xai", two);
+            require(store.combine().size() == 2 && store.loadPrices().size() == 2, "two provider files did not combine");
+            Files.writeString(dir.resolve("prices").resolve("zai.csv"), "model,price\nglm,1\n");
+            boolean refused = false;
+            try {
+                store.combine();
+            } catch (java.io.IOException e) {
+                refused = e.getMessage().contains("schema");
+            }
+            require(refused, "a csv with other columns was not refused");
+            require(engine.quality().size() == 5, "no quality line for every provider");
+            engine.search("gemnii");
+            require(!engine.notesAfter(0).isEmpty(), "the backend log is empty");
+        });
         step("price history", () -> {
             require(!engine.history().load().isEmpty(), "price history is empty");
         });

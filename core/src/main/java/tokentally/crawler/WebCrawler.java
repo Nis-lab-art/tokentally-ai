@@ -32,6 +32,7 @@ public class WebCrawler {
     private final int maxDepth;
     private final long delayMs;
     private final Consumer<String> progress;
+    private java.util.function.BooleanSupplier stop = () -> false;
 
     // first page html
     public String startHtml;
@@ -53,6 +54,11 @@ public class WebCrawler {
         this.progress = progress;
     }
 
+    /** The crawl checks this before every page and ends early when it is true. */
+    public void stopWhen(java.util.function.BooleanSupplier stop) {
+        this.stop = stop;
+    }
+
     public ArrayList<Page> crawl(Crawler site) {
         ArrayList<Page> pages = new ArrayList<>();
         ArrayDeque<String> queue = new ArrayDeque<>();
@@ -66,6 +72,10 @@ public class WebCrawler {
         seen.add(first);
 
         while (!queue.isEmpty() && pages.size() < maxPages) {
+            if (stop.getAsBoolean()) {
+                errors.add("stopped by the user");
+                break;
+            }
             String url = queue.poll();
             int depth = depths.poll();
 

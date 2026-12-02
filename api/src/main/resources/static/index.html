@@ -35,6 +35,7 @@
   <div class="mt-8 mb-6">
     <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">What will your AI workload really cost?</h2>
     <p class="mt-2 text-muted-foreground max-w-xl">Prices from OpenAI, Gemini, Claude, Z.ai and xAI in one place. Search, compare and find the cheapest model.</p>
+    <p class="mt-1 text-sm text-muted-foreground max-w-2xl">For developers and teams who pick an AI model for a product: enter your usage and see the monthly cost on every provider before you sign up.</p>
   </div>
 
   <nav id="tabs" class="tabs-list"></nav>
@@ -166,8 +167,11 @@
     <div class="grid md:grid-cols-2 gap-4">
       <div class="box"><h3 class="h">Top searches</h3><div id="top"></div></div>
       <div class="box">
-        <h3 class="h">Data check</h3><div id="problems" class="text-sm mb-3"></div>
-        <button id="crawlBtn" class="btn btn-outline w-full">Crawl the live pages again</button>
+        <h3 class="h">Data check</h3><div id="quality" class="text-xs mb-3 overflow-x-auto"></div><div id="problems" class="text-sm mb-3"></div>
+        <div class="flex gap-2">
+          <button id="crawlBtn" class="btn btn-outline flex-1">Crawl the live pages again</button>
+          <button id="stopBtn" class="btn btn-secondary hidden">Stop the crawl</button>
+        </div>
         <pre id="crawlLog" class="text-xs whitespace-pre-wrap max-h-56 overflow-auto mt-3"></pre>
       </div>
     </div>
@@ -177,6 +181,13 @@
     <select id="patUrl" class="inp !w-auto"></select>
     <div id="patterns" class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mt-3 text-sm"></div>
   </section>
+
+  <!-- backend log: what the server did for each request, closed by default -->
+  <details id="logBox" class="box mt-12">
+    <summary class="cursor-pointer text-sm font-semibold">Backend log <span class="font-normal text-muted-foreground">what the server computed for each request (ranking, costs, crawl)</span></summary>
+    <div class="flex justify-end mt-2"><button id="logClear" class="btn btn-outline btn-sm">Clear</button></div>
+    <pre id="logLines" class="text-xs whitespace-pre-wrap max-h-80 overflow-auto mt-2 font-mono"></pre>
+  </details>
 
   <footer class="mt-14 text-xs text-center text-muted-foreground">COMP 8547 Group 10 · prices come from the official pricing pages</footer>
 </div>
