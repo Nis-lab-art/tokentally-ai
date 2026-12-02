@@ -293,6 +293,54 @@ public class Engine {
         return PatternExtractor.summary(text.toString());
     }
 
+    // data quality of one provider
+    public static class Quality {
+        public String provider;
+        public int pages;
+        public int prices;
+        public int models;
+        public int noCached;
+        public int noContext;
+        public int noMaxOutput;
+        public int flagged;
+    }
+
+    public ArrayList<Quality> quality() {
+        ArrayList<Quality> out = new ArrayList<>();
+        for (tokentally.crawl.Crawler c : CrawlAll.CRAWLERS) {
+            Quality q = new Quality();
+            q.provider = c.provider();
+            java.util.HashSet<String> models = new java.util.HashSet<>();
+            for (Page p : pages) {
+                if (p.provider.equals(q.provider)) {
+                    q.pages++;
+                }
+            }
+            for (ModelPrice p : prices) {
+                if (!p.provider.equals(q.provider)) {
+                    continue;
+                }
+                q.prices++;
+                models.add(p.model);
+                if (p.cachedInput < 0) {
+                    q.noCached++;
+                }
+                if (p.contextWindow < 0) {
+                    q.noContext++;
+                }
+                if (p.maxOutput < 0) {
+                    q.noMaxOutput++;
+                }
+                if (!InputValidator.problems(p).isEmpty()) {
+                    q.flagged++;
+                }
+            }
+            q.models = models.size();
+            out.add(q);
+        }
+        return out;
+    }
+
     // suspicious prices
     public LinkedHashMap<String, ArrayList<String>> dataProblems() {
         LinkedHashMap<String, ArrayList<String>> out = new LinkedHashMap<>();

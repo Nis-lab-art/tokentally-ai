@@ -1,0 +1,16 @@
+provider,model,tier,input,cached_input,output,long_input,long_cached_input,long_output,long_threshold,context_window,max_output,notes,url
+xai,grok-4.7,standard,2,0.5,6,4,1,12,200000,500000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.6,standard,2,0.5,6,4,1,12,200000,500000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.5,standard,2,0.3,6,4,0.6,12,200000,500000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.3,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.20-multi-agent-0309,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.20-0309-reasoning,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.20-0309-non-reasoning,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.7,batch,1.6,0.4,4.8,3.2,0.8,9.6,200000,500000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.6,batch,1.6,0.4,4.8,3.2,0.8,9.6,200000,500000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.5,batch,1.6,0.24,4.8,3.2,0.48,9.6,200000,500000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.3,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.20-0309-reasoning,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.20-0309-non-reasoning,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.20-multi-agent-0309,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.7-fast,fast,4,1,12,6,1.5,18,200000,,,only in cursor and grok build,https://docs.x.ai/developers/pricing

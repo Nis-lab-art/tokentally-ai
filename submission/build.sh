@@ -22,6 +22,12 @@ for owner, fs in by.items():
             shutil.copy(f, 'submission/%s/%s/%s' % (d, folder(owner), target))
 for f in extra:
     shutil.copy(f, 'submission/source_txt/api_Abhinav_Nishan/' + os.path.basename(f).replace('.', '_') + '.txt')
+# presentation copy: every file side by side, not split by member or package
+for d, ext in (('presentation_code/java', '.java'), ('presentation_code/txt', '.txt')):
+    shutil.rmtree('submission/' + d, ignore_errors=True)
+    os.makedirs('submission/' + d)
+    for f in files:
+        shutil.copy(f, 'submission/%s/%s' % (d, os.path.basename(f)[:-5] + ext))
 out = ['# source files by member', '', 'Made by `submission/build.sh` from the `// owner:` line of every file.', '']
 for owner in sorted(by, key=lambda o: (',' in o, o)):
     out += ['## ' + (owner.replace(',', ' and') + ' (web api)' if ',' in owner else owner), '']

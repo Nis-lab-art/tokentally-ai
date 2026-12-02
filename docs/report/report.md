@@ -44,6 +44,8 @@ crawler (queue + hash set)  ->  html cleaner  ->  parser per provider
 
 Figure 1 Data flow of the program (text diagram)
 
+Every member's parser writes its own csv `data/prices/<provider>.csv` with the same 14 columns (provider, model, tier, input, cached input, output, three long context prices, long threshold, context window, max output, notes, url). An empty value means the page did not list it. `DataStore.combine()` joins the five files into one `prices.csv` and refuses a file with other columns, so every member's data fits together.
+
 The folders are core (plain java, all features), api (spring boot, serves one html page) and docs. The core compiles with javac and also works as an eclipse project. The saved crawl in `core/data` lets the program run without internet.
 
 # 4 crawler and data collection

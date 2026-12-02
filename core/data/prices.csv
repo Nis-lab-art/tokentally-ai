@@ -1,30 +1,45 @@
 provider,model,tier,input,cached_input,output,long_input,long_cached_input,long_output,long_threshold,context_window,max_output,notes,url
-openai,gpt-6.2-astra,standard,8,0.4,40,,,,,,,cache write 30m $10,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.2-sol,standard,2,0.1,10,,,,,,,cache write 30m $2.5,https://developers.openai.com/api/docs/pricing
-openai,gpt-6-astra,standard,10,1,50,,,,,,,cache write 30m $12.5,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.1-sol,standard,2,0.1,10,,,,,,,cache write 30m $2.5,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.2-astra,batch,4,0.2,20,,,,,,,cache write 30m $5,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.2-sol,batch,1,0.05,5,,,,,,,cache write 30m $1.25,https://developers.openai.com/api/docs/pricing
-openai,gpt-6-astra,batch,5,0.5,25,,,,,,,cache write 30m $6.25,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.1-sol,batch,1,0.05,5,,,,,,,cache write 30m $1.25,https://developers.openai.com/api/docs/pricing
-openai,gpt-6-astra,flex,5,0.5,25,,,,,,,cache write 30m $6.25,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.1-sol,flex,1,0.05,5,,,,,,,cache write 30m $1.25,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.1-terra,flex,0.5,0.025,2.5,,,,,,,cache write 30m $0.625,https://developers.openai.com/api/docs/pricing
-openai,gpt-6-luna,flex,0.05,0.005,0.25,,,,,,,cache write 30m $0.0625,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.2-astra,fast,16,0.8,80,,,,,,,cache write 30m $20,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.2-sol,fast,4,0.2,20,,,,,,,cache write 30m $5,https://developers.openai.com/api/docs/pricing
-openai,gpt-6-astra,fast,20,2,100,,,,,,,cache write 30m $25,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.1-sol,fast,4,0.2,20,,,,,,,cache write 30m $5,https://developers.openai.com/api/docs/pricing
-openai,gpt-6-astra,ultrafast,60,6,300,,,,,,,cache write 30m $75,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.1-sol,ultrafast,12,0.6,60,,,,,,,cache write 30m $15,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.2-astra,ultrafast,24,1.2,120,,,,,,,"cache write 30m $30 | scheduled price change, later input $48",https://developers.openai.com/api/docs/pricing
-openai,gpt-6.2-sol,ultrafast,6,0.3,30,,,,,,,"cache write 30m $7.5 | scheduled price change, later input $12",https://developers.openai.com/api/docs/pricing
-openai,gpt-6-cyber,standard,20,2,100,,,,,,,cache write 30m $25,https://developers.openai.com/api/docs/pricing
-openai,gpt-6-rosalind,standard,10,1,50,,,,,,,cache write 30m $12.5,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.2-astra-law,standard,8,0.4,40,,,,,,,cache write 30m $10,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.2-astra-healthcare,standard,8,0.4,40,,,,,,,cache write 30m $10,https://developers.openai.com/api/docs/pricing
-openai,chat-latest,standard,5,0.5,30,,,,,,,,https://developers.openai.com/api/docs/pricing
-openai,gpt-6.2-astra-healthcare,fast,16,0.8,80,,,,,,,,https://developers.openai.com/api/docs/pricing
+anthropic,claude-fable-5-2,standard,8,0.2,40,,,,,,,cache write 5m $10 1h $16,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-5-5,standard,4,0.2,20,,,,,,,cache write 5m $5 1h $8,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-sonnet-5-5,standard,2,0.1,10,,,,,,,cache write 5m $2.5 1h $4,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-haiku-5-5,standard,0.1,0.01,0.5,0.5,0.05,2.5,100000,,,cache write 5m $0.125 1h $0.2 short price is for prompts up to 100k,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-mythos-5-2,standard,8,0.2,40,,,,,,,cache write 5m $10 1h $16,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-fable-5-1,standard,10,0.25,50,,,,,,,cache write 5m $12.5 1h $20,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-mythos-5-1,standard,10,0.25,50,,,,,,,cache write 5m $12.5 1h $20,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-fable-5,standard,10,1,50,,,,,,,cache write 5m $12.5 1h $20,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-mythos-5,standard,10,1,50,,,,,,,cache write 5m $12.5 1h $20,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-5,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-4-8,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-4-7,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-4-6,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-4-5,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-sonnet-5,standard,2,0.2,10,,,,,,,cache write 5m $2.5 1h $4,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-sonnet-4-6,standard,3,0.3,15,,,,,,,cache write 5m $3.75 1h $6,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-sonnet-4-5,standard,3,0.3,15,,,,,,,cache write 5m $3.75 1h $6,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-haiku-4-5,standard,1,0.1,5,,,,,,,cache write 5m $1.25 1h $2,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-fable-5-2,fast,16,,80,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-mythos-5-2,fast,16,,80,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-5-5,fast,8,,40,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-5,fast,10,,50,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-4-8,fast,10,,50,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-fable-5-2,batch,4,0.1,20,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-5-5,batch,2,0.1,10,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-sonnet-5-5,batch,1,0.05,5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-haiku-5-5,batch,0.05,0.005,0.25,0.25,,1.25,100000,,,short price is for prompts up to 100k,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-mythos-5-2,batch,4,0.1,20,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-fable-5-1,batch,5,0.125,25,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-mythos-5-1,batch,5,0.125,25,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-fable-5,batch,5,0.5,25,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-mythos-5,batch,5,0.5,25,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-5,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-4-8,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-4-7,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-4-6,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-opus-4-5,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-sonnet-5,batch,1,0.1,5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-sonnet-4-6,batch,1.5,0.15,7.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-sonnet-4-5,batch,1.5,0.15,7.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+anthropic,claude-haiku-4-5,batch,0.5,0.05,2.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
 gemini,gemini-4-carbon,standard,2,0.1,10,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-4-carbon,batch,1,0.05,5,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-4-carbon,flex,1,0.05,5,,,,,,,,https://aistudio.google.com/docs/pricing
@@ -117,47 +132,47 @@ gemini,gemini-embedding-001,batch,0.075,,,,,,,,,,https://aistudio.google.com/doc
 gemini,gemini-robotics-er-2-preview,standard,1,0.1,5,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-robotics-er-2-preview,batch,0.5,0.05,2.5,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-robotics-er-2-streaming-preview,standard,1,,5,,,,,,,,https://aistudio.google.com/docs/pricing
-anthropic,claude-fable-5-2,standard,8,0.2,40,,,,,,,cache write 5m $10 1h $16,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-5-5,standard,4,0.2,20,,,,,,,cache write 5m $5 1h $8,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-sonnet-5-5,standard,2,0.1,10,,,,,,,cache write 5m $2.5 1h $4,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-haiku-5-5,standard,0.1,0.01,0.5,0.5,0.05,2.5,100000,,,cache write 5m $0.125 1h $0.2 short price is for prompts up to 100k,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-mythos-5-2,standard,8,0.2,40,,,,,,,cache write 5m $10 1h $16,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-fable-5-1,standard,10,0.25,50,,,,,,,cache write 5m $12.5 1h $20,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-mythos-5-1,standard,10,0.25,50,,,,,,,cache write 5m $12.5 1h $20,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-fable-5,standard,10,1,50,,,,,,,cache write 5m $12.5 1h $20,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-mythos-5,standard,10,1,50,,,,,,,cache write 5m $12.5 1h $20,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-5,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-4-8,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-4-7,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-4-6,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-4-5,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-sonnet-5,standard,2,0.2,10,,,,,,,cache write 5m $2.5 1h $4,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-sonnet-4-6,standard,3,0.3,15,,,,,,,cache write 5m $3.75 1h $6,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-sonnet-4-5,standard,3,0.3,15,,,,,,,cache write 5m $3.75 1h $6,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-haiku-4-5,standard,1,0.1,5,,,,,,,cache write 5m $1.25 1h $2,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-fable-5-2,fast,16,,80,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-mythos-5-2,fast,16,,80,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-5-5,fast,8,,40,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-5,fast,10,,50,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-4-8,fast,10,,50,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-fable-5-2,batch,4,0.1,20,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-5-5,batch,2,0.1,10,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-sonnet-5-5,batch,1,0.05,5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-haiku-5-5,batch,0.05,0.005,0.25,0.25,,1.25,100000,,,short price is for prompts up to 100k,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-mythos-5-2,batch,4,0.1,20,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-fable-5-1,batch,5,0.125,25,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-mythos-5-1,batch,5,0.125,25,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-fable-5,batch,5,0.5,25,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-mythos-5,batch,5,0.5,25,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-5,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-4-8,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-4-7,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-4-6,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-4-5,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-sonnet-5,batch,1,0.1,5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-sonnet-4-6,batch,1.5,0.15,7.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-sonnet-4-5,batch,1.5,0.15,7.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-haiku-4-5,batch,0.5,0.05,2.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
+openai,gpt-6.2-astra,standard,8,0.4,40,,,,,,,cache write 30m $10,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-sol,standard,2,0.1,10,,,,,,,cache write 30m $2.5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-astra,standard,10,1,50,,,,,,,cache write 30m $12.5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-sol,standard,2,0.1,10,,,,,,,cache write 30m $2.5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra,batch,4,0.2,20,,,,,,,cache write 30m $5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-sol,batch,1,0.05,5,,,,,,,cache write 30m $1.25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-astra,batch,5,0.5,25,,,,,,,cache write 30m $6.25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-sol,batch,1,0.05,5,,,,,,,cache write 30m $1.25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-astra,flex,5,0.5,25,,,,,,,cache write 30m $6.25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-sol,flex,1,0.05,5,,,,,,,cache write 30m $1.25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-terra,flex,0.5,0.025,2.5,,,,,,,cache write 30m $0.625,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-luna,flex,0.05,0.005,0.25,,,,,,,cache write 30m $0.0625,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra,fast,16,0.8,80,,,,,,,cache write 30m $20,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-sol,fast,4,0.2,20,,,,,,,cache write 30m $5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-astra,fast,20,2,100,,,,,,,cache write 30m $25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-sol,fast,4,0.2,20,,,,,,,cache write 30m $5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-astra,ultrafast,60,6,300,,,,,,,cache write 30m $75,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.1-sol,ultrafast,12,0.6,60,,,,,,,cache write 30m $15,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra,ultrafast,24,1.2,120,,,,,,,"cache write 30m $30 | scheduled price change, later input $48",https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-sol,ultrafast,6,0.3,30,,,,,,,"cache write 30m $7.5 | scheduled price change, later input $12",https://developers.openai.com/api/docs/pricing
+openai,gpt-6-cyber,standard,20,2,100,,,,,,,cache write 30m $25,https://developers.openai.com/api/docs/pricing
+openai,gpt-6-rosalind,standard,10,1,50,,,,,,,cache write 30m $12.5,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra-law,standard,8,0.4,40,,,,,,,cache write 30m $10,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra-healthcare,standard,8,0.4,40,,,,,,,cache write 30m $10,https://developers.openai.com/api/docs/pricing
+openai,chat-latest,standard,5,0.5,30,,,,,,,,https://developers.openai.com/api/docs/pricing
+openai,gpt-6.2-astra-healthcare,fast,16,0.8,80,,,,,,,,https://developers.openai.com/api/docs/pricing
+xai,grok-4.7,standard,2,0.5,6,4,1,12,200000,500000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.6,standard,2,0.5,6,4,1,12,200000,500000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.5,standard,2,0.3,6,4,0.6,12,200000,500000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.3,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.20-multi-agent-0309,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.20-0309-reasoning,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.20-0309-non-reasoning,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
+xai,grok-4.7,batch,1.6,0.4,4.8,3.2,0.8,9.6,200000,500000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.6,batch,1.6,0.4,4.8,3.2,0.8,9.6,200000,500000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.5,batch,1.6,0.24,4.8,3.2,0.48,9.6,200000,500000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.3,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.20-0309-reasoning,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.20-0309-non-reasoning,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.20-multi-agent-0309,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
+xai,grok-4.7-fast,fast,4,1,12,6,1.5,18,200000,,,only in cursor and grok build,https://docs.x.ai/developers/pricing
 zai,glm-5.3,standard,1.4,0.26,4.4,,,,,,,text model | cached storage limited-time free,https://docs.z.ai/guides/overview/pricing
 zai,glm-5.3-flash,standard,0.15,0.03,0.5,,,,,,,text model | cached storage limited-time free,https://docs.z.ai/guides/overview/pricing
 zai,glm-5.3-flashx,standard,0.37,0.075,1.25,,,,,,,text model | cached storage limited-time free,https://docs.z.ai/guides/overview/pricing
@@ -180,18 +195,3 @@ zai,glm-ocr,standard,0.03,,0.03,,,,,,,vision model,https://docs.z.ai/guides/over
 zai,glm-4.6v-flashx,standard,0.04,0.004,0.4,,,,,,,vision model | cached storage limited-time free,https://docs.z.ai/guides/overview/pricing
 zai,glm-4.5v,standard,0.6,0.11,1.8,,,,,,,vision model | cached storage limited-time free,https://docs.z.ai/guides/overview/pricing
 zai,glm-4.6v-flash,standard,0,0,0,,,,,,,vision model | free,https://docs.z.ai/guides/overview/pricing
-xai,grok-4.7,standard,2,0.5,6,4,1,12,200000,500000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
-xai,grok-4.6,standard,2,0.5,6,4,1,12,200000,500000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
-xai,grok-4.5,standard,2,0.3,6,4,0.6,12,200000,500000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
-xai,grok-4.3,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
-xai,grok-4.20-multi-agent-0309,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
-xai,grok-4.20-0309-reasoning,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
-xai,grok-4.20-0309-non-reasoning,standard,1.25,0.2,2.5,2.5,0.4,5,200000,1000000,,long price for prompts of 200k tokens or more,https://docs.x.ai/developers/pricing
-xai,grok-4.7,batch,1.6,0.4,4.8,3.2,0.8,9.6,200000,500000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
-xai,grok-4.6,batch,1.6,0.4,4.8,3.2,0.8,9.6,200000,500000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
-xai,grok-4.5,batch,1.6,0.24,4.8,3.2,0.48,9.6,200000,500000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
-xai,grok-4.3,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
-xai,grok-4.20-0309-reasoning,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
-xai,grok-4.20-0309-non-reasoning,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
-xai,grok-4.20-multi-agent-0309,batch,1,0.16,2,2,0.32,4,200000,1000000,,batch api 20 percent off,https://docs.x.ai/developers/pricing
-xai,grok-4.7-fast,fast,4,1,12,6,1.5,18,200000,,,only in cursor and grok build,https://docs.x.ai/developers/pricing

@@ -16,6 +16,15 @@ TokenTally AI crawls the official pricing pages of five AI providers (OpenAI, Go
 
 The slides are `docs/slides/TokenTally_AI_Presentation.pptx` (made by `docs/slides/make_slides.js`). Every java file has an `owner` line. The list by member is in `submission/FILES.md`. Run `submission/build.sh` to make the upload files (source as `.java` and `.txt`, a zip, the report and the slides).
 
+## How the code is organized for the defense
+
+- `core` is the whole project in plain Java with only the JDK. Every member's crawler, parser and features are here, with an `// owner:` line at the top of each file. It does not use Spring Boot at all and runs on its own: `cd core && ./run.sh` (or `./run.sh data <member>` for one member's options).
+- `api` is a separate Spring Boot project by Abhinav and Nishan that serves the web page and calls the same `Engine`. It is not a required feature.
+- Every provider parser writes its own csv `core/data/prices/<provider>.csv` with the same 14 columns, then `DataStore.combine()` joins them into `core/data/prices.csv`. A file with other columns is refused.
+- `submission/presentation_code/java` and `/txt`: every file side by side for the presentation, not split by member or package.
+- `submission/source_java` and `/source_txt`: the same files split by member, `submission/FILES.md` lists them.
+- `docs/defense-prep.md`: who presents what and the answers to the questions we expect, for the group and for each member.
+
 ## Folders
 
 - `core` plain java back end. All the features live here. Only the jdk is used. Eclipse project files are included.
