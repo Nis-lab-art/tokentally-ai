@@ -23,6 +23,7 @@ The slides are `docs/slides/TokenTally_AI_Presentation.pptx` (made by `docs/slid
 - Each provider's parser writes its own `data/prices/<provider>.csv` with the same 14 columns. `DataStore.combine()` joins them into `data/prices.csv` and refuses a file with other columns.
 - The web page has a **Backend log** at the bottom (closed by default) that shows what the server computed: spell check distances, index lookups, ranking scores and the cost formula. A live crawl can be stopped with **Stop the crawl**.
 - `submission/build.sh` makes the upload: `source_java` and `source_txt` by member (from the `@author` lines), `presentation_code` with every file side by side, a zip, the report, the slides and `docs/defense-prep.pdf`.
+- `docs/repo-guide.pdf`: where everything is in the repository and where each member's code is.
 - `docs/defense-prep.pdf`: the 10 minute plan where everyone speaks, and the answers to the questions we expect.
 
 ## Folders
