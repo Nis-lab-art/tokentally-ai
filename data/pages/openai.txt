@@ -44,23 +44,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -142,10 +133,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -300,6 +291,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -772,7 +764,7 @@ Model Input Output Cached input 30m write 12h write
 gpt-6.2-astra $48.00 $240.00 $2.40 $60.00 $120.00
 gpt-6.2-sol $12.00 $60.00 $0.60 $15.00 $30.00
 For GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for eligible background requests are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.
-Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026. FedRAMP endpoints are also charged a 10% uplift. Priority processing was renamed Fast mode on July 30, 2026. GPT-5.6 Sol’s promotional pricing is available until November 30, 2026.
+Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026. FedRAMP endpoints are also charged a 10% uplift. Priority processing was renamed Fast mode on July 30, 2026.
 Multimodal models
 Prices per 1M tokens unless noted.
 Images
@@ -801,7 +793,7 @@ Audio
 GPT-Live
 Model Active rate Standby rate
 gpt-live-1.1 $0.05 / minute $0.02 / minute
-gpt-live-1 $0.05 / minute $0.02 / minute
+All models
 GPT-Live bills voice sessions per second.
 Realtime & Audio
 Model Modality Input Output Cached input
@@ -946,23 +938,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -1044,10 +1027,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -1202,6 +1185,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -1794,23 +1778,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -1892,10 +1867,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -2050,6 +2025,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -2470,12 +2446,9 @@ Models
 GPT-6.2 Astra
 gpt-6.2-astra
 Our most capable model for your hardest projects, from start to finish.
-Our most capable model for your hardest projects, from start to finish.
+Latest
+State-of-the-art intelligence
 Compare Try in Playground
-Reasoning
-Highest
-Speed
-Fast
 Price
 $8 • $40
 Input • Output
@@ -2635,23 +2608,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -2733,10 +2697,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -2891,6 +2855,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -3311,12 +3276,9 @@ Models
 GPT-6.2 Sol
 gpt-6.2-sol
 Our go-to model for everyday work, from coding to powering agents at scale.
-Our go-to model for everyday work, from coding to powering agents at scale.
+Latest
+Price-performance balance
 Compare Try in Playground
-Reasoning
-Highest
-Speed
-Fast
 Price
 $2 • $10
 Input • Output
@@ -3476,23 +3438,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -3574,10 +3527,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -3732,6 +3685,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -4152,12 +4106,9 @@ Models
 GPT-6 Luna
 gpt-6-luna
 Our most efficient model for focused, high-volume tasks.
-Our most efficient model for focused, high-volume tasks.
+Latest
+Cost efficiency
 Compare Try in Playground
-Reasoning
-High
-Speed
-Fast
 Price
 $0.1 • $0.5
 Input • Output
@@ -4333,23 +4284,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -4431,10 +4373,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -4589,6 +4531,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -5009,12 +4952,9 @@ Models
 GPT-6.1 Terra
 gpt-6.1-terra
 A fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.
-A fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.
+Latest
+Fast responses
 Compare Try in Playground
-Reasoning
-Highest
-Speed
-Fast
 Price
 $1 • $5
 Input • Output
@@ -5193,23 +5133,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -5291,10 +5222,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -5449,6 +5380,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -5869,12 +5801,7 @@ Models
 GPT-6 Cyber
 gpt-6-cyber
 Investigate a vulnerability, reproduce it in an authorized test environment, or verify a fix.
-Investigate a vulnerability, reproduce it in an authorized test environment, or verify a fix.
 Compare Try in Playground
-Reasoning
-Highest
-Speed
-Fast
 Price
 $20 • $100
 Input • Output
@@ -6037,23 +5964,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -6135,10 +6053,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -6293,6 +6211,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -6713,12 +6632,7 @@ Models
 GPT-5.6 Cyber
 gpt-5.6-cyber
 Cybersecurity model for authorized vulnerability research and security testing.
-Cybersecurity model for authorized vulnerability research and security testing.
 Compare Try in Playground
-Reasoning
-Highest
-Speed
-Fast
 Price
 $12.5 • $75
 Input • Output
@@ -6895,23 +6809,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -6993,10 +6898,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -7151,6 +7056,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -7571,14 +7477,9 @@ Models
 GPT-Image-2.6 Sunburst
 gpt-image-2.6-sunburst
 Image generation and editing for detailed visual work
-Image generation and editing for detailed visual work
+Latest
+Detailed image editing
 Compare
-Performance
-—
-Not specified
-Speed
-—
-Not specified
 Image output
 $ 30 / 1M tokens
 Price
@@ -7702,23 +7603,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -7800,10 +7692,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -7958,6 +7850,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -8378,14 +8271,9 @@ Models
 GPT-Image-2.6 Flare
 gpt-image-2.6-flare
 Image generation and editing for fast iteration
-Image generation and editing for fast iteration
+Latest
+Fast image generation
 Compare
-Performance
-—
-Not specified
-Speed
-—
-Not specified
 Image output
 $ 30 / 1M tokens
 Price
@@ -8509,23 +8397,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -8607,10 +8486,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -8765,6 +8644,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -9185,12 +9065,7 @@ Models
 GPT-Image-2.5 Sunburst
 Default
 Our most capable model for image generation and editing
-Our most capable model for image generation and editing
 Compare
-Performance
-Highest
-Speed
-Medium
 Price
 $5 • $30
 Input • Output
@@ -9339,23 +9214,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -9437,10 +9303,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -9595,6 +9461,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -10015,12 +9882,7 @@ Models
 GPT-Image-2.5 Flare
 Default
 Fast, high-quality everyday image generation
-Fast, high-quality everyday image generation
 Compare
-Performance
-Higher
-Speed
-Very fast
 Price
 $5 • $30
 Input • Output
@@ -10169,23 +10031,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -10267,10 +10120,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -10425,6 +10278,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -10845,14 +10699,7 @@ Models
 GPT-Live-1.1
 gpt-live-1.1
 Full-duplex voice model for multilingual conversations.
-Full-duplex voice model for multilingual conversations.
 Compare
-Performance
-—
-Not specified
-Speed
-—
-Not specified
 Price
 $0.05
 Active
@@ -10982,23 +10829,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -11080,10 +10918,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -11238,6 +11076,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -11658,12 +11497,7 @@ Models
 GPT-Realtime-2.1
 gpt-realtime-2.1
 Reasoning model with tool use
-Reasoning model with tool use
 Compare Try in Playground
-Reasoning
-Highest
-Speed
-Fast
 Price
 $4 • $24
 Input • Output
@@ -11823,23 +11657,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -11921,10 +11746,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -12079,6 +11904,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -12499,12 +12325,7 @@ Models
 GPT-Realtime-2.1 mini
 gpt-realtime-2.1-mini
 Reasoning model with tool use
-Reasoning model with tool use
 Compare Try in Playground
-Reasoning
-Higher
-Speed
-Very fast
 Price
 $0.6 • $2.4
 Input • Output
@@ -12663,23 +12484,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -12761,10 +12573,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -12919,6 +12731,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -13339,12 +13152,7 @@ Models
 GPT-Realtime-Translate
 gpt-realtime-translate
 Streaming speech-to-speech translation model
-Streaming speech-to-speech translation model
 Compare Try in Playground
-Performance
-Highest
-Speed
-Very fast
 Price
 $0.034
 Price
@@ -13477,23 +13285,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -13575,10 +13374,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -13733,6 +13532,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -14153,12 +13953,7 @@ Models
 GPT-Transcribe
 gpt-transcribe
 High-accuracy speech-to-text model for file and Realtime input transcription
-High-accuracy speech-to-text model for file and Realtime input transcription
 Compare
-Performance
-Highest
-Speed
-Medium
 Price
 $0.0045
 Price
@@ -14287,23 +14082,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -14385,10 +14171,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -14543,6 +14329,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -14963,12 +14750,7 @@ Models
 GPT-Live-Transcribe
 gpt-live-transcribe
 Low-latency speech-to-text model for realtime transcription
-Low-latency speech-to-text model for realtime transcription
 Compare
-Performance
-Highest
-Speed
-Very fast
 Price
 $0.017
 Price
@@ -15097,23 +14879,14 @@ Supported countries
 OpenAI Crawlers
 Terms and policies
 Legacy APIs
-Agent Builder
-Overview
-Migration guide
-Node reference
-Safety in building agents
-Evals
-Getting started
-Working with evals
-Prompt optimizer
-External models
-Graders
+Migrate from Agent Builder
+Migrate from Evals
 Fine-tuning
 Optimization cycle
 Supervised fine-tuning
 Vision fine-tuning
-Direct preference optimization
 Best practices
+Graders
 Assistants API
 Migration guide
 Model catalog
@@ -15195,10 +14968,10 @@ Integrations and observability
 Evaluate agent workflows
 ChatKit
 Overview
+Server setup
 Customize
 Widgets
 Actions
-Advanced integrations
 Overview
 Function calling
 Search and retrieval
@@ -15353,6 +15126,7 @@ Guides
 UI guidelines
 Optimize Metadata
 Submit a Claude Code plugin
+Widget origin migration
 Security & Privacy
 Troubleshooting
 Resources
@@ -15773,12 +15547,7 @@ Models
 GPT-Realtime-Whisper
 gpt-realtime-whisper
 Streaming speech-to-text model for realtime transcription
-Streaming speech-to-text model for realtime transcription
 Compare
-Performance
-Higher
-Speed
-Very fast
 Price
 $0.017
 Price
