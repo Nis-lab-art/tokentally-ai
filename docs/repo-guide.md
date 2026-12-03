@@ -180,7 +180,6 @@ web api (Spring Boot) and web page, not a course requirement
 | `experiments.js` | `api/src/main/resources/static/js/experiments.js` |
 | `history.js` | `api/src/main/resources/static/js/history.js` |
 | `insights.js` | `api/src/main/resources/static/js/insights.js` |
-| `log.js` | `api/src/main/resources/static/js/log.js` |
 | `main.js` | `api/src/main/resources/static/js/main.js` |
 | `models.js` | `api/src/main/resources/static/js/models.js` |
 | `search.js` | `api/src/main/resources/static/js/search.js` |

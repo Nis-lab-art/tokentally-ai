@@ -14,6 +14,7 @@ public class Catalog {
     private Catalog() {
     }
 
+    /** The prices of one provider and tier; an empty provider or tier means all. */
     public static ArrayList<ModelPrice> models(ArrayList<ModelPrice> prices, String provider, String tier) {
         ArrayList<ModelPrice> out = new ArrayList<>();
         for (ModelPrice p : prices) {
@@ -39,6 +40,7 @@ public class Catalog {
         return out;
     }
 
+    /** The standard prices of up to 10 models, for the Compare tab. */
     public static ArrayList<ModelPrice> compare(ArrayList<ModelPrice> prices, String[] models) {
         ArrayList<ModelPrice> out = new ArrayList<>();
         if (models == null || models.length == 0) {
@@ -57,6 +59,7 @@ public class Catalog {
         return out;
     }
 
+    /** The prices where both input and output are free. */
     public static ArrayList<ModelPrice> freeModels(ArrayList<ModelPrice> prices) {
         ArrayList<ModelPrice> out = new ArrayList<>();
         for (ModelPrice p : prices) {

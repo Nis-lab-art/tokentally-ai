@@ -14,7 +14,17 @@ import tokentally.search.SearchService;
 import tokentally.spellcheck.SpellChecker;
 
 /**
- * Builds the index, trie, spell checker and ranker from loaded prices and pages.
+ * Builds the search structures from the loaded prices and pages, once per load or crawl. This is
+ * where the features are wired to each other:
+ *
+ * <ol>
+ *   <li>finding patterns fills in missing context windows and max outputs from each model's own
+ *       page, which the cost calculator's context filter needs;</li>
+ *   <li>the inverted index is built from every page;</li>
+ *   <li>the vocabulary is every index word plus every model id, with how often it occurs;</li>
+ *   <li>the trie (word completion) and the spell checker are both built from that vocabulary;</li>
+ *   <li>the page ranker reads the index, and the search service uses all of them.</li>
+ * </ol>
  *
  * @author Abhinav Pandey
  */
@@ -23,6 +33,7 @@ public class SnapshotBuilder {
     private SnapshotBuilder() {
     }
 
+    /** Builds a new snapshot. The prices get their missing sizes filled in on the way. */
     public static Snapshot build(ArrayList<ModelPrice> prices, ArrayList<Page> pages) {
         fillSizesFromModelPages(prices, pages);
 
@@ -31,7 +42,7 @@ public class SnapshotBuilder {
             index.add(p);
         }
 
-        // words and model ids
+        // the vocabulary: words on the pages and model ids, with their counts
         HashMap<String, Integer> vocab = new HashMap<>(index.totals());
         for (ModelPrice p : prices) {
             vocab.merge(p.model, 1, Integer::sum);

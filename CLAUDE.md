@@ -27,7 +27,7 @@ These are the source of truth for ownership. The **algorithm column is a contrac
 | **Workload Cost Calculator** (main feature) | Nishan Giri | monthly cost formula + min heap for the cheapest models | `cost/Workload`, `cost/CostCalculator`, `cost/Recommender` |
 | Additional features: comparison, model card, warnings, free models | shared | plain filtering | `catalog/Catalog` |
 
-Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell checking, word completion, page ranking and the cost calculator.
+Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell checking, word completion, page ranking and the cost calculator, all through `Heap.top(items, k, bestFirst)` (keeps at most k items, O(n log k); decided 2026-12-03). Each feature only writes its own comparator. `docs/algorithm-map.md` maps every feature to its classes, methods, cost, UI place and call path: keep it in step when a feature changes.
 
 ### Owners of code the proposal does not name
 
@@ -82,6 +82,7 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
 - Reuse the component classes in `index.html` (`btn`, `btn-secondary`, `btn-outline`, `btn-sm`, `inp`, `lab`, `box`, `table-wrap`, `th`, `td`, `tabs-list`, `tab-trigger`, `menu`, `menu-item`, `note`, `alert` + `alert-ok`/`alert-warn`, `badge`, `link`, `empty`) instead of long class lists.
 - Provider dots and member colours are fixed identity colours, not theme colours.
 - Every JS file starts with a JSDoc header with `@author`; `index.html` with an HTML comment header.
+- The web page works like a product (decided 2026-12-02): no backend log, no ranking scores, no comparison counts, no "searched N times". Each algorithm shows up inside a feature (README, "Where each feature is on the web page"). The Insights tab is called "About the data" (id `insights`).
 - The "What if I..." buttons were removed from the web tabs on purpose. The menu keeps option 20 and the Error handling tab keeps the 54 cases and the "Try to break it yourself" form. The Error handling and Experiments tabs are hidden from the tab bar on purpose (the user decided on 2026-11-28); their code stays, and `TABS` in `js/main.js` shows them again. Do not add the buttons back unless asked.
 
 ### 4. Testing
@@ -151,7 +152,7 @@ api/    Spring Boot, depends on the core jar. tokentally/api/
           ApiApplication, ApiErrors (@RestControllerAdvice for tokentally.api only)
           CostController (/recommend), SearchController (/search /complete /frequency /top-searches),
           CatalogController (/models /models/{id} /compare /free /warnings), HistoryController (/history/*),
-          InsightsController (/stats /pages /patterns /problems /crawl), DemoController (/error-demo /experiments)
+          InsightsController (/stats /pages /patterns /problems /quality /crawl), DemoController (/error-demo /experiments)
           dto/ RecommendRequest, Stats, PageLink, TopSearch, ErrorMessage
         static/ index.html (markup + the component classes in <style type="text/tailwindcss">), tailwind.js,
           css/theme.css (colour tokens), js/tailwind-config.js (maps Tailwind colour names to the tokens),

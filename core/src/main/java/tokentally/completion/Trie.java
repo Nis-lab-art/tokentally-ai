@@ -4,21 +4,32 @@ import java.util.ArrayList;
 import java.util.TreeMap;
 
 /**
- * Trie of words with a count per word.
+ * Trie of words with a count per word, for word completion. Every node is one letter; a word is
+ * the path from the root to a node whose count is above 0.
+ *
+ * <p>It holds the same vocabulary as the spell checker (page words and model ids, built in
+ * {@code SnapshotBuilder}), and the count is how often the word occurs.
  *
  * @author Aakriti Mainali
  */
 public class Trie {
 
+    /** A word and how often it occurs. */
+    public record WordCount(String word, int count) {
+    }
+
     static class Node {
         TreeMap<Character, Node> children = new TreeMap<>();
-        int count; // 0 = no word
+        int count; // 0 = no word ends here
     }
 
     private final Node root = new Node();
     private int size;
 
-    // add word
+    /**
+     * Adds a word, or adds to its count when it is already there. Walks one node per letter and
+     * makes the missing ones. O(L) for a word of L letters.
+     */
     public void insert(String word, int times) {
         if (word == null || word.isEmpty() || times <= 0) {
             return; // ignore
@@ -33,6 +44,7 @@ public class Trie {
         cur.count += times;
     }
 
+    /** How often a word occurs, 0 when it is not in the trie. O(L). */
     public int count(String word) {
         if (word == null || word.isEmpty()) {
             return 0;
@@ -41,11 +53,12 @@ public class Trie {
         return n == null ? 0 : n.count;
     }
 
+    /** Number of different words in the trie. */
     public int size() {
         return size;
     }
 
-    // find prefix node
+    // walks the letters of the prefix, null when a letter is missing
     private Node find(String prefix) {
         Node cur = root;
         for (char c : prefix.toCharArray()) {
@@ -57,9 +70,13 @@ public class Trie {
         return cur;
     }
 
-    // words under prefix
-    public ArrayList<Object[]> wordsWithPrefix(String prefix) {
-        ArrayList<Object[]> out = new ArrayList<>();
+    /**
+     * Every word that starts with the prefix, with its count. Walks down the letters of the prefix
+     * (O(P)), then visits every node below it depth first (O(size of that part of the trie)).
+     * No other word is looked at.
+     */
+    public ArrayList<WordCount> wordsWithPrefix(String prefix) {
+        ArrayList<WordCount> out = new ArrayList<>();
         if (prefix == null || prefix.isEmpty()) {
             return out;
         }
@@ -71,9 +88,10 @@ public class Trie {
         return out;
     }
 
-    private void collect(Node node, StringBuilder path, ArrayList<Object[]> out) {
+    // depth first: the path so far is the word, add it when a word ends at this node
+    private void collect(Node node, StringBuilder path, ArrayList<WordCount> out) {
         if (node.count > 0) {
-            out.add(new Object[] {path.toString(), node.count});
+            out.add(new WordCount(path.toString(), node.count));
         }
         for (var e : node.children.entrySet()) {
             path.append(e.getKey());

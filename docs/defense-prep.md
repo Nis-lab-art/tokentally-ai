@@ -39,8 +39,8 @@ One person keeps a phone timer. The "by" column is when that slide must be finis
 
 1. Nishan (45 s): Cost calculator, 2M input, 500K output, tick hide free models, read the best pick.
 2. Shrijana (15 s): type `2 million` in the input field, the field turns red and says why.
-3. Abhinav (45 s): Search `gemnii`, show the spell suggestion and the ranked pages, press **count** on the first page (Boyer-Moore and KMP).
-4. Khem Raj (30 s): open the **Backend log** at the bottom, it shows the spell check distances, the index lookups, every ranking score and the cost formula of the top picks. Then the Insights tab: the data check per provider.
+3. Abhinav (45 s): Search `gemnii`: the spell suggestion, the search runs again with "gemini", the models and the official pricing pages ranked best first. Search `batch api`: the "exact phrase" badge comes from phrase search by positions. Then Models, click `claude-opus-5-5`: "Read more" lists the pages that name it most (Boyer-Moore and KMP), "Price notes" come from the regex patterns.
+4. Khem Raj (30 s): the "Popular" buttons under the search box (search frequency, typos left out). Then the About the data tab: the data check per provider.
 
 If the timer shows more than 6:45 when the demo starts, skip step 4.
 
@@ -141,7 +141,7 @@ All of these were run on the real code.
 
 The fields are text boxes, not number boxes with + and - arrows, so there is no counter that can go below zero. Every value is checked by a regular expression on the server, so typing into the page and calling the api directly give the same answer.
 
-## 4.4 data quality per provider (Insights tab, menu option 11)
+## 4.4 data quality per provider (About the data tab, menu option 11)
 
 From the saved crawl: 81 pages, 195 prices. "no context" counts price rows, a model has one row per tier.
 
@@ -155,7 +155,7 @@ From the saved crawl: 81 pages, 195 prices. "no context" counts price rows, a mo
 
 "flagged" means a price failed a sanity check (cached above input, no price at all, over $1000, odd model id). All 195 pass. Missing values stay empty, we never guess. Each owner must explain their row (see section 6). The build check also compares parsed prices with values from the pages.
 
-**How do you show what happened in the backend?** The **Backend log** at the bottom of the web page (closed by default) shows, for every request: the spell check suggestions with their edit distance, how many pages each keyword is on in the inverted index, the score of every ranked page split by keyword, the cost formula with real numbers for the top picks, the Boyer-Moore and KMP comparisons, and every page of a crawl.
+**How do you show what happened in the backend?** The web page only shows what a user needs, every algorithm sits inside a feature (README, "Where each feature is on the web page"). The numbers behind them are in the menu (`./run.sh cli`: spell check with edit distances, inverted index lookup, frequency count with the comparisons of Boyer-Moore and KMP) and on the Experiments tab.
 
 # 5 data structures and storage (basic questions)
 
@@ -215,8 +215,8 @@ Every member must know this section, and their own structures in detail. All str
 **Binary heap, our own (util/Heap)**
 
 - Where: SpellChecker, WordCompleter, PageRanker, Recommender (owner: Nishan)
-- What it does: always gives the best item next, a comparator makes it a min heap or a max heap
-- Operations and cost: push and pop O(log n), peek O(1)
+- What it does: always gives the best item next, a comparator makes it a min heap or a max heap. `Heap.top(items, k, bestFirst)` keeps only the best k: the worst of the kept items sits on top and is popped when a better one comes
+- Operations and cost: push and pop O(log n), peek O(1), top k of n items O(n log k)
 - Why this one: we only need the top few (5 suggestions, 10 pages, 10 models). We wrote it ourselves, java.util.PriorityQueue is not used
 
 **2D array, dynamic programming table**
@@ -261,13 +261,6 @@ Every member must know this section, and their own structures in detail. All str
 - Operations and cost: swap the whole object at once after a crawl, O(1)
 - Why this one: a request never sees half old, half new data while a crawl runs
 
-**Bounded queue for the backend log (ArrayDeque)**
-
-- Where: Engine (owner: Abhinav, Nishan)
-- What it does: the last 400 lines of what the server did
-- Operations and cost: add at the end and drop from the front, O(1)
-- Why this one: old lines fall off, so memory stays small
-
 ## 5.2 where we store things
 
 We use **plain files in the `data/` folder**, no database. Everything the program needs is loaded into memory when it starts.
@@ -297,7 +290,7 @@ In memory: after start up all data sits in one `Snapshot` (prices, pages, the in
 ## 5.3 typical basic questions
 
 - *Hash map against tree map?* Hash map: O(1) on average, no order. Tree map: O(log n), keys always sorted. We use the tree map only where the order matters.
-- *What is a heap, and why not just sort?* A heap keeps the best item on top. The top k costs O(n + k log n) instead of O(n log n) for a full sort. With our small data both take about the same time, we measured it and say so.
+- *What is a heap, and why not just sort?* A heap keeps the best item on top. `Heap.top` never holds more than k items, so the best k of n cost O(n log k) instead of O(n log n) for a full sort. With our small data both take about the same time, we measured it and say so.
 - *Why BFS and not DFS for the crawler?* BFS visits the pages closest to the pricing page first, and with a limit of 20 pages those are the most useful.
 - *What is an inverted index?* A map from each word to where it appears, the opposite of a page listing its words. A search looks the word up directly.
 - *How does a trie save time?* Words with the same start share one path, so a prefix is found by walking only that prefix.
@@ -328,8 +321,8 @@ Files: AnthropicCrawler, AnthropicParser, SpellChecker, EditDistance, Workload, 
 
 - **AnthropicParser**: the tier comes from the heading above the table (Model pricing, Batch processing, Fast mode). The table has two header rows. A row without a model name is the long prompt row of the model above. Rows with the retired icon are skipped. Cache write prices go into notes.
 - **EditDistance**: dp table, d[i][j] = fewest inserts, deletes and replaces, O(a × b).
-- **SpellChecker**: words more than 2 letters longer or shorter are skipped before the table, words within distance 2 go into a min heap.
-- **Cost**: days × (uncached input × input price + cached input × cached price + output × output price) / 1 million, long prices for long requests, the cheapest tier per model, a min heap gives the cheapest ten. `WorkloadParser` is the one place that turns form text into a workload.
+- **SpellChecker**: words more than 2 letters longer or shorter are skipped before the table, words within distance 2 go to `Heap.top`, which keeps the best 5 (closest, then most common).
+- **Cost**: days × (uncached input × input price + cached input × cached price + output × output price) / 1 million, long prices for long requests, the cheapest tier per model, `Heap.top` keeps the cheapest ten, O(n log k). `WorkloadParser` is the one place that turns form text into a workload.
 - **Heap**: our own binary heap, O(log n) push and pop.
 - Data quality: every context window found, 5 rows have no cached price because the batch or fast table does not list one.
 
@@ -338,7 +331,7 @@ Files: AnthropicCrawler, AnthropicParser, SpellChecker, EditDistance, Workload, 
 Files: GeminiCrawler, GeminiParser, PageRanker, InputValidator, PriceChecks, Page, ErrorDemo, BuildCheck.
 
 - **GeminiParser**: the page is markdoc text, not html tables. `## Model name` starts a model, `{% tab title="Batch" %}` starts a tier, `---` separates rows, each cell starts with `* `. We keep the paid tier column. "$2.25 up to 200k, $4.50 above" becomes a short and a long price.
-- **PageRanker**: score = keyword hits on the page from the index, a repeated keyword counts once, ties go to more distinct keywords, a max heap gives the top ten, O(n log n). It is not link based.
+- **PageRanker**: score = keyword hits on the page from the index, a repeated keyword counts once, ties go to more distinct keywords, `Heap.top` keeps the best ten, O(n log k). It is not link based.
 - **InputValidator**: regex for tokens, money, percent, dates (2026-02-30 fails), model ids, search text, menu choices. **PriceChecks**: sanity checks and the data quality table.
 - Data quality: 74 of 92 rows have no context window because Gemini has 35 models and we stop at 20 pages, 36 rows have no cached price because some tiers do not list one.
 
@@ -347,7 +340,7 @@ Files: GeminiCrawler, GeminiParser, PageRanker, InputValidator, PriceChecks, Pag
 Files: ZaiCrawler, ZaiParser, Trie, WordCompleter, PatternExtractor, Menu, Experiments.
 
 - **ZaiParser**: plain tables with Model, Input, Cached Input, Cached Input Storage, Output. "Free" is 0, "-" is not listed. A model in two tables is kept once (hash set).
-- **Trie and WordCompleter**: words go in letter by letter with a count where they end, completion walks the prefix O(length) and a heap returns the most used words.
+- **Trie and WordCompleter**: words go in letter by letter with a count where they end, completion walks the prefix O(length) and `Heap.top` keeps the most used words.
 - **PatternExtractor**: regex for prices, context sizes, dated prices, long context limits, model ids, free offers, and the context window on a model page in both word orders.
 - **Menu**: the command line, one command class per option, `./run.sh cli aakriti`.
 - Data quality: only 5 pages, the pricing page links to few model pages, so 19 of 22 rows have no context window.
@@ -369,11 +362,11 @@ Files: XaiCrawler, XaiParser, SearchFrequency, HtmlCleaner, and the menu command
 | feature development (each) | 3 | own crawler and parser plus two features each, `@author` on every file |
 | question answering (each) | 3 | this document, practise section 6 out loud |
 | presentation (each) | 3 | everyone speaks, section 2 |
-| error handling (each) | 3 | section 4.2 and 4.3, 54 cases, the Backend log |
+| error handling (each) | 3 | section 4.2 and 4.3, 54 cases |
 | teamwork | 3 | one shared interface and csv schema, combine step, `submission/FILES.md` |
 | data structure variety | 3 | queue, hash set, hash map, tree map, trie, own heap, dp table, KMP lps table, Boyer-Moore tables, regex |
 | testing | 3 | `./run.sh check` builds everything and runs `BuildCheck` on every feature, 54 bad input cases, experiments |
-| creativity | 3 | cost calculator, price history, backend log, measured experiments |
+| creativity | 3 | cost calculator, price history, model card with page facts, measured experiments |
 | timing | 1 | 9 minutes planned, one timer |
 | week 11 bonus | 1 | only if we defend in week 11 |
 

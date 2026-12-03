@@ -29,7 +29,6 @@
       <div class="w-8 h-8 rounded-md bg-primary text-primary-foreground grid place-items-center text-sm font-bold">T</div>
       <h1 class="text-lg font-semibold tracking-tight">TokenTally AI</h1>
     </div>
-    <div id="stats" class="flex gap-1.5 text-xs text-muted-foreground"></div>
   </header>
 
   <div class="mt-8 mb-6">
@@ -80,17 +79,21 @@
   <section id="search" class="tab hidden">
     <form id="searchForm" class="flex gap-2">
       <div class="relative flex-1">
-        <input id="q" autocomplete="off" placeholder="try gemnii, batch api or claude-opus" class="inp !h-11 !text-base" />
+        <input id="q" autocomplete="off" placeholder="a model, a provider or a feature, like claude-opus or batch api" class="inp !h-11 !text-base" />
         <ul id="hints" class="menu hidden"></ul>
       </div>
       <button class="btn !h-11 !px-6">Search</button>
     </form>
+    <div id="popular" class="flex flex-wrap items-center gap-1.5 mt-3 text-sm"></div>
     <div id="searchOut" class="mt-4"></div>
   </section>
 
   <!-- models -->
   <section id="models" class="tab hidden">
     <div class="flex gap-2 items-center flex-wrap mb-3">
+      <select id="mView" class="inp !w-auto">
+        <option value="">all prices</option><option value="free">free models</option><option value="warnings">price warnings</option>
+      </select>
       <select id="mProvider" class="inp !w-auto"><option value="">all providers</option></select>
       <select id="mTier" class="inp !w-auto"></select>
       <select id="mSort" class="inp !w-auto">
@@ -99,6 +102,7 @@
       </select>
       <span id="mCount" class="text-sm text-muted-foreground"></span>
     </div>
+    <p id="mViewNote" class="text-sm text-muted-foreground mb-3 hidden"></p>
     <div id="card"></div>
     <div id="mTable"></div>
   </section>
@@ -162,34 +166,21 @@
     <div id="expOut"><div class="empty">press the button, it takes a few seconds</div></div>
   </section>
 
-  <!-- insights -->
+  <!-- about the data -->
   <section id="insights" class="tab hidden">
-    <div class="grid md:grid-cols-2 gap-4">
-      <div class="box"><h3 class="h">Top searches</h3><div id="top"></div></div>
-      <div class="box">
-        <h3 class="h">Data check</h3><div id="quality" class="text-xs mb-3 overflow-x-auto"></div><div id="problems" class="text-sm mb-3"></div>
-        <div class="flex gap-2">
-          <button id="crawlBtn" class="btn btn-outline flex-1">Crawl the live pages again</button>
-          <button id="stopBtn" class="btn btn-secondary hidden">Stop the crawl</button>
-        </div>
-        <pre id="crawlLog" class="text-xs whitespace-pre-wrap max-h-56 overflow-auto mt-3"></pre>
+    <p class="text-sm text-muted-foreground mb-4 max-w-2xl">Every price comes from the providers' official pricing pages. Our crawler reads them, checks each price and saves it with the date. This is how complete the data is per provider.</p>
+    <div class="box">
+      <h3 class="h">Data check</h3><div id="quality" class="text-xs mb-3 overflow-x-auto"></div><div id="problems" class="text-sm mb-3"></div>
+      <h3 class="h mt-5">Pages we read</h3><ul id="pageList" class="text-sm leading-7 mb-4"></ul>
+      <div class="flex gap-2">
+        <button id="crawlBtn" class="btn btn-outline">Read the pricing pages again</button>
+        <button id="stopBtn" class="btn btn-secondary hidden">Stop</button>
       </div>
+      <p class="text-xs text-muted-foreground mt-2">Takes about a minute. The prices you see now stay until the new ones are complete.</p>
+      <pre id="crawlLog" class="text-xs whitespace-pre-wrap max-h-56 overflow-auto mt-3"></pre>
     </div>
-    <h3 class="h mt-7">Free models</h3><div id="free"></div>
-    <h3 class="h mt-7">Price warnings</h3><div id="warnings"></div>
-    <h3 class="h mt-7">Patterns found with regex</h3>
-    <select id="patUrl" class="inp !w-auto"></select>
-    <div id="patterns" class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mt-3 text-sm"></div>
   </section>
 
-  <!-- backend log: what the server did for each request, closed by default -->
-  <details id="logBox" class="box mt-12">
-    <summary class="cursor-pointer text-sm font-semibold">Backend log <span class="font-normal text-muted-foreground">what the server computed for each request (ranking, costs, crawl)</span></summary>
-    <div class="flex justify-end mt-2"><button id="logClear" class="btn btn-outline btn-sm">Clear</button></div>
-    <pre id="logLines" class="text-xs whitespace-pre-wrap max-h-80 overflow-auto mt-2 font-mono"></pre>
-  </details>
-
-  <footer class="mt-14 text-xs text-center text-muted-foreground">COMP 8547 Group 10 · prices come from the official pricing pages</footer>
 </div>
 
 <!-- shadcn style components, built from the theme colours -->
