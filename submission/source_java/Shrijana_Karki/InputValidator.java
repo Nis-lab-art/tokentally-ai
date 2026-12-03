@@ -1,14 +1,15 @@
 package tokentally.validation;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import tokentally.model.ModelPrice;
-
 /**
- * Checks user input and parsed prices with regular expressions.
+ * Data validation of what users type, with regular expressions: token amounts in the calculator
+ * (2M, 500K, 1,000,000), money, percent, dates, model ids, search words and menu choices. Each
+ * method either returns the value or says the text is wrong; it never throws on bad text.
+ * {@code WorkloadParser} turns a wrong answer into a message for the form field.
+ * {@link PriceChecks} checks what we crawled.
  *
  * @author Shrijana Karki
  */
@@ -26,7 +27,7 @@ public class InputValidator {
 
     private static final double MAX_TOKENS = 1e15;
 
-    // tokens, -1 if wrong
+    /** A token amount like 2M, 500K, 1,000,000 or 2.5k tokens, or -1 when the text is not one. */
     public static long tokens(String text) {
         if (text == null) {
             return -1;
@@ -50,6 +51,7 @@ public class InputValidator {
         return Math.round(n);
     }
 
+    /** An amount of money like 50, $49.99 or 1,000, or -1 when the text is not one. */
     public static double money(String text) {
         if (text == null || !MONEY.matcher(text).matches()) {
             return -1;
@@ -57,7 +59,7 @@ public class InputValidator {
         return Double.parseDouble(text.replace("$", "").replace(",", "").trim());
     }
 
-    // real date only
+    /** Whether the text is a real date like 2026-12-02 (the regex checks the form, LocalDate the day). */
     public static boolean date(String text) {
         if (text == null || !DATE.matcher(text.trim()).matches()) {
             return false;
@@ -70,15 +72,17 @@ public class InputValidator {
         }
     }
 
+    /** Whether the text looks like a model id: lowercase letters and digits joined by - or . */
     public static boolean modelName(String text) {
         return text != null && MODEL.matcher(text.trim().toLowerCase()).matches();
     }
 
+    /** Whether the text is a safe search: letters, digits, spaces, dots, dashes and underscores, at most 61 characters. */
     public static boolean searchWord(String text) {
         return text != null && WORD.matcher(text.trim()).matches();
     }
 
-    // percent as 0 to 1
+    /** A percent from 0 to 100 as a share from 0 to 1, or -1 when the text is not one. */
     public static double percent(String text) {
         if (text == null || !PERCENT.matcher(text).matches()) {
             return -1;
@@ -86,33 +90,12 @@ public class InputValidator {
         return Double.parseDouble(text.replace("%", "").trim()) / 100.0;
     }
 
-    // menu choice
+    /** A menu number from 1 to max, or -1 when the text is not one. */
     public static int choice(String text, int max) {
         if (text == null || !text.trim().matches("\\d{1,2}")) {
             return -1;
         }
         int n = Integer.parseInt(text.trim());
         return n >= 1 && n <= max ? n : -1;
-    }
-
-    // price sanity checks
-    public static ArrayList<String> problems(ModelPrice p) {
-        ArrayList<String> out = new ArrayList<>();
-        if (!modelName(p.model)) {
-            out.add("odd model name " + p.model);
-        }
-        if (p.input < 0 && p.output < 0) {
-            out.add("no input or output price");
-        }
-        if (p.cachedInput > 0 && p.input >= 0 && p.cachedInput > p.input) {
-            out.add("cached input is more than input");
-        }
-        if (p.longInput >= 0 && p.input >= 0 && p.longInput < p.input) {
-            out.add("long context input is cheaper than short");
-        }
-        if (p.input > 1000 || p.output > 1000) {
-            out.add("price over $1000 per million tokens");
-        }
-        return out;
     }
 }

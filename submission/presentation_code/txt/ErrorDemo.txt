@@ -25,6 +25,7 @@ import tokentally.searchfrequency.SearchFrequency;
 import tokentally.storage.DataStore;
 import tokentally.storage.PriceHistory;
 import tokentally.validation.InputValidator;
+import tokentally.validation.PriceChecks;
 
 /**
  * Bad input and edge cases for every feature, used to show that none of them crashes.
@@ -224,7 +225,7 @@ public class ErrorDemo {
                 p.input = 1;
                 p.cachedInput = 5;
                 p.output = 5000;
-                return "flagged: " + InputValidator.problems(p);
+                return "flagged: " + PriceChecks.problemsOf(p);
             });
     }
 

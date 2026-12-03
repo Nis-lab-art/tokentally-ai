@@ -34,13 +34,4 @@ public final class Providers {
 
     private Providers() {
     }
-
-    public static Provider byId(String id) {
-        for (Provider provider : ALL) {
-            if (provider.id().equals(id)) {
-                return provider;
-            }
-        }
-        throw new IllegalArgumentException("no parser for " + id);
-    }
 }

@@ -23,7 +23,7 @@ function changeTable(rows) {
 export function loadHistory() {
   Promise.all([get('/history/changes'), get('/history/new')]).then(([changes, added]) => {
     let html = changes.length ? '<h3 class="h">Prices that moved</h3>' + changeTable(changes)
-      : '<div class="empty !p-10">no price has changed since tracking started<br><span class="text-xs">"Crawl the live pages again" on the Insights tab checks for new prices</span></div>'
+      : '<div class="empty !p-10">no price has changed since tracking started<br><span class="text-xs">"Read the pricing pages again" on the About the data tab checks for new prices</span></div>'
     if (added.length) html += '<h3 class="h mt-6">New since tracking started</h3>' + historyTable(['date', 'model', 'provider', 'tier', 'input', 'output'], added.map((e) => `<tr><td class="td">${esc(e.date)}</td><td class="td">${esc(e.model)}</td><td class="td">${tag(e.provider)}</td><td class="td">${esc(e.tier)}</td><td class="td">${money(e.input)}</td><td class="td">${money(e.output)}</td></tr>`))
     html += '<button id="histExample" class="btn btn-secondary mt-5">Show me an example of a price change</button><div id="histDemo" class="mt-4"></div>'
     $('histOut').innerHTML = html

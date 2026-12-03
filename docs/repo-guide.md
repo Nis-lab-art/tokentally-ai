@@ -16,7 +16,7 @@ GitHub: https://github.com/Nis-lab-art/tokentally-ai (branch `main`). Everything
 | `api/` | the Spring Boot web api and the web page, by Abhinav and Nishan, uses the same `core` |
 | `api/src/main/resources/static/` | the web page: `index.html`, one JavaScript file per tab in `js/`, colours in `css/theme.css`, `tailwind.js` |
 | `data/` | the saved crawl: `raw/` pricing pages, `pages/` clean text, `prices/<provider>.csv`, the combined `prices.csv`, `price_history.csv` |
-| `docs/` | report (`report/`), slides (`slides/`), defense preparation (`defense-prep.pdf`), this guide, demo videos (`demo/`), the proposal |
+| `docs/` | report (`report/`), slides (`slides/`), the algorithm map (`algorithm-map.pdf`: every feature, its code, cost and place on the web page; read it first), defense preparation (`defense-prep.pdf`), this guide, demo videos (`demo/`), the proposal |
 | `submission/` | the upload: source as .java and .txt by member, `presentation_code/` (every file side by side), the zip, report, slides and PDFs. Made by `submission/build.sh` |
 | `pom.xml`, `mvnw`, `mvnw.cmd`, `.mvn/` | the Maven build with the three modules core, cli and api, the wrapper means Maven does not need to be installed |
 | `run.sh`, `run.bat` | start the program on Mac/Linux and Windows |
@@ -225,6 +225,7 @@ shared crawler and parser tools, menu options that use everybody's work
 | `TokenTally_source.zip` | the whole runnable project |
 | `TokenTally_AI_Report.docx` and `.pdf` | the report |
 | `TokenTally_AI_Presentation.pptx` | slides made from the repo (the team deck is on Google Slides) |
+| `TokenTally_Algorithm_Map.pdf` | every feature: the algorithm, the method, the cost, where a user sees it and how a request gets there |
 | `TokenTally_Defense_Prep.pdf` | the 10 minute plan and the answers to expected questions |
 | `TokenTally_Repository_Guide.pdf` | this guide |
 | `FILES.md` | the same file list by member |

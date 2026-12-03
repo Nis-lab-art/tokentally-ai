@@ -24,6 +24,7 @@ import tokentally.search.SearchService;
 import tokentally.spellcheck.SpellChecker;
 import tokentally.storage.DataStore;
 import tokentally.validation.InputValidator;
+import tokentally.validation.PriceChecks;
 
 /**
  * The build check: loads the saved data and calls every feature once. It prints
@@ -115,7 +116,7 @@ public final class BuildCheck {
         step("data validation", () -> {
             require(InputValidator.tokens("2M") == 2_000_000 && InputValidator.tokens("abc") == -1, "token amounts");
             for (ModelPrice price : engine.snapshot().prices()) {
-                require(InputValidator.problems(price).isEmpty(), price.model + " fails the price checks");
+                require(PriceChecks.problemsOf(price).isEmpty(), price.model + " fails the price checks");
             }
             engine.dataProblems();
         });
@@ -174,8 +175,6 @@ public final class BuildCheck {
             }
             require(refused, "a csv with other columns was not refused");
             require(engine.quality().size() == 5, "no quality line for every provider");
-            engine.search("gemnii");
-            require(!engine.notesAfter(0).isEmpty(), "the backend log is empty");
         });
         step("price history", () -> {
             require(!engine.history().load().isEmpty(), "price history is empty");

@@ -5,8 +5,18 @@ import java.util.LinkedHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import tokentally.parser.Prices;
+
 /**
- * Finds prices, context sizes, dates and model ids in page text with regular expressions.
+ * Finding patterns: regular expressions that find prices, context sizes, dated prices, long
+ * prompt limits, model ids and free offers in the text of the crawled pages.
+ *
+ * <p>Used in two places:
+ * <ul>
+ *   <li>the model card's "Price notes" ({@link #summary} on the model's pricing page);</li>
+ *   <li>{@code SnapshotBuilder} fills a model's missing context window and max output from its
+ *       own model page ({@link #firstSize}), which the cost calculator's context filter needs.</li>
+ * </ul>
  *
  * @author Aakriti Mainali
  */
@@ -30,6 +40,7 @@ public class PatternExtractor {
     public static final Pattern CONTEXT_WINDOW_FIRST = Pattern.compile("(?i)" + SIZE_VALUE + "[\\s-]*(?:tokens?)?[\\s-]*context (?:window|length)");
     public static final Pattern MAX_OUTPUT_FIRST = Pattern.compile("(?i)" + SIZE_VALUE + "[\\s-]*max(?:imum)? output");
 
+    /** Every match of the pattern in the text, in order. */
     public static ArrayList<String> findAll(Pattern p, String text) {
         ArrayList<String> out = new ArrayList<>();
         Matcher m = p.matcher(text);
@@ -39,7 +50,10 @@ public class PatternExtractor {
         return out;
     }
 
-    // count all patterns
+    /**
+     * Every kind of pattern found in the text, each match with how often it occurs. O(n) per
+     * pattern for n characters, since none of the patterns backtracks far.
+     */
     public static LinkedHashMap<String, LinkedHashMap<String, Integer>> summary(String text) {
         if (text == null) {
             text = "";
@@ -63,22 +77,12 @@ public class PatternExtractor {
         out.put(name, counts);
     }
 
-    // first size, -1 if none
+    /**
+     * The token size of the first match of a labelled pattern (like "context window: 1,048,576"
+     * or "200K context window"), or -1 when there is none.
+     */
     public static long firstSize(Pattern labelled, String text) {
         Matcher m = labelled.matcher(text);
-        return m.find() ? toTokens(m.group(1)) : -1;
-    }
-
-    static long toTokens(String s) {
-        String t = s.replace(",", "").replace(" ", "").toUpperCase();
-        double mult = 1;
-        if (t.endsWith("K")) {
-            mult = 1_000;
-            t = t.substring(0, t.length() - 1);
-        } else if (t.endsWith("M")) {
-            mult = 1_000_000;
-            t = t.substring(0, t.length() - 1);
-        }
-        return Math.round(Double.parseDouble(t) * mult);
+        return m.find() ? Prices.tokens(m.group(1)) : -1;
     }
 }

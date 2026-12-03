@@ -3,6 +3,7 @@ package tokentally.cli.commands;
 import java.util.ArrayList;
 
 import tokentally.cli.Menu;
+import tokentally.searchfrequency.SearchFrequency;
 
 /**
  * Menu option "top searches": the most searched words, counted and saved to a file.
@@ -18,12 +19,12 @@ public class SearchFrequencyCommand {
     }
 
     public void top() {
-        ArrayList<Object[]> top = menu.engine().searches().top(10);
+        ArrayList<SearchFrequency.SearchCount> top = menu.engine().searches().top(10);
         if (top.isEmpty()) {
             System.out.println("nothing searched yet");
         }
-        for (Object[] t : top) {
-            System.out.printf("%4d  %s%n", (int) t[1], t[0]);
+        for (SearchFrequency.SearchCount search : top) {
+            System.out.printf("%4d  %s%n", search.count(), search.query());
         }
     }
 }

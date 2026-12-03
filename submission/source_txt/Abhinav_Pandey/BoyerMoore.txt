@@ -1,18 +1,29 @@
 package tokentally.frequency;
 
 /**
- * Boyer-Moore search with the bad character and good suffix rules. Counts whole-word matches and
- * the character comparisons it makes.
+ * Boyer-Moore search with the bad character and good suffix rules, the other matcher of the
+ * frequency count (see {@link KMPMatcher}). Counts whole-word matches and the character
+ * comparisons it makes.
  *
  * @author Abhinav Pandey
  */
 public class BoyerMoore {
 
     private final String word;
+    // last position of each character in the word, -1 when it is not in it; one slot per
+    // possible Java char, so a lookup is O(1)
     private final int[] lastSeen = new int[65536];
+    // how far the word may move when the letters after position j matched
     private final int[] suffixJump;
-    public long comparisons; // chars compared
+    /** Characters compared by the last {@link #count}. */
+    public long comparisons;
 
+    /**
+     * Builds the two tables. Bad character: the last position of each letter in the word, O(m).
+     * Good suffix: for each position, the smallest shift that lines the matched end of the word up
+     * with an equal part of the word again. It is found by trying every shift, O(m³), which is
+     * fine for words of a few dozen letters.
+     */
     public BoyerMoore(String word) {
         if (word == null || word.isEmpty()) {
             throw new IllegalArgumentException("the word to search is empty");
@@ -49,7 +60,11 @@ public class BoyerMoore {
         }
     }
 
-    // lowercase text
+    /**
+     * Counts the whole-word matches in a lowercase text. The word is compared from its last letter
+     * backwards; on a mismatch it moves right by the bigger of the two rules, so many characters
+     * of the text are never read. O(n / m) in the best case, O(n · m) in the worst.
+     */
     public int count(String text) {
         int m = word.length();
         int n = text.length();

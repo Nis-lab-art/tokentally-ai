@@ -57,7 +57,6 @@ Made by `submission/build.sh` from the `@author` lines of every file.
 - `api/src/main/resources/static/js/experiments.js`
 - `api/src/main/resources/static/js/history.js`
 - `api/src/main/resources/static/js/insights.js`
-- `api/src/main/resources/static/js/log.js`
 - `api/src/main/resources/static/js/main.js`
 - `api/src/main/resources/static/js/models.js`
 - `api/src/main/resources/static/js/search.js`

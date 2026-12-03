@@ -44,6 +44,7 @@ rm -f submission/TokenTally_source.zip
 git archive --format=zip -o submission/TokenTally_source.zip HEAD core cli api data pom.xml mvnw mvnw.cmd .mvn run.sh run.bat README.md
 cp docs/report/TokenTally_AI_Report.docx submission/
 [ -f docs/slides/TokenTally_AI_Presentation.pptx ] && cp docs/slides/TokenTally_AI_Presentation.pptx submission/
+[ -f docs/algorithm-map.pdf ] && cp docs/algorithm-map.pdf submission/TokenTally_Algorithm_Map.pdf
 [ -f docs/defense-prep.pdf ] && cp docs/defense-prep.pdf submission/TokenTally_Defense_Prep.pdf
 [ -f docs/repo-guide.pdf ] && cp docs/repo-guide.pdf submission/TokenTally_Repository_Guide.pdf
 [ -f docs/report/TokenTally_AI_Report.pdf ] && cp docs/report/TokenTally_AI_Report.pdf submission/

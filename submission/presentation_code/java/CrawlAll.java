@@ -2,6 +2,7 @@ package tokentally.crawler;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 import tokentally.model.ModelPrice;
@@ -22,11 +23,6 @@ import tokentally.storage.PriceHistory;
  */
 public class CrawlAll {
 
-    /** Crawls and parses all providers without reporting while it runs. */
-    public static ArrayList<String> run(DataStore store, int maxPages) throws Exception {
-        return run(store, maxPages, line -> { });
-    }
-
     /**
      * Crawls then parses all providers. Every page and every provider summary is also passed to
      * {@code progress} as soon as it happens, so the crawl can be followed live in a terminal.
@@ -42,7 +38,7 @@ public class CrawlAll {
      * way keeps its old saved data, providers that finished keep their new data.
      */
     public static ArrayList<String> run(DataStore store, int maxPages, Consumer<String> progress,
-                                        java.util.function.BooleanSupplier stop) throws Exception {
+                                        BooleanSupplier stop) throws Exception {
         ArrayList<String> log = new ArrayList<>();
         for (Provider provider : Providers.ALL) {
             String id = provider.id();
@@ -112,7 +108,7 @@ public class CrawlAll {
         return store.combine();
     }
 
-    // parse saved pages
+    /** Runs every provider's parser on its saved pricing page; a broken parser skips only its provider. */
     public static ArrayList<ModelPrice> parseSaved(DataStore store) throws Exception {
         ArrayList<ModelPrice> all = new ArrayList<>();
         ArrayList<Page> pages = store.loadPages();
@@ -138,6 +134,7 @@ public class CrawlAll {
         return all;
     }
 
+    /** {@code ./run.sh crawl}: crawls the five providers; {@code --reparse} only parses the saved pages again. */
     public static void main(String[] args) throws Exception {
         DataStore store = new DataStore(args.length > 0 ? args[0] : "../data");
         if (args.length > 1 && args[1].equals("--reparse")) {

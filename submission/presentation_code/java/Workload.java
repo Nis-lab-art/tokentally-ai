@@ -1,7 +1,8 @@
 package tokentally.cost;
 
 /**
- * A workload: tokens per day and the limits the user sets.
+ * A workload: tokens per day and the limits the user sets in the cost calculator form.
+ * {@link WorkloadParser} is the only place that makes one from form text.
  *
  * @author Nishan Giri
  */
