@@ -10,11 +10,7 @@ import tokentally.storage.PriceHistory;
 /**
  * Menu option "price history and changes": new models and price changes found by the crawls.
  *
- * @author Aakriti Mainali
- * @author Abhinav Pandey
  * @author Khem Raj Adhikari
- * @author Nishan Giri
- * @author Shrijana Karki
  */
 public class HistoryCommand {
 

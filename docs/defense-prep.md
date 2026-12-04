@@ -306,18 +306,21 @@ For your own files: say what the class is for, then go through it top to bottom,
 
 ## 6.1 Abhinav Pandey: OpenAI, inverted index, frequency count
 
-Files: OpenAICrawler, OpenAIParser, InvertedIndex, Tokenizer, FrequencyCounter, BoyerMoore, KMPMatcher, WholeWord, and Engine, Snapshot, SnapshotBuilder, SearchService, Catalog, DataStore, and the web api with Nishan.
+Files: OpenAICrawler, OpenAIParser, InvertedIndex, Tokenizer, FrequencyCounter, BoyerMoore, KMPMatcher, WholeWord, and Engine, Snapshot, SnapshotBuilder, SearchService, DataStore, and the web api with Nishan.
+Extra feature, the **Models tab**: Catalog, CatalogController, models.js, CatalogCommand.
 
 - **OpenAICrawler** starts at the OpenAI pricing page and follows only the model pages.
 - **OpenAIParser**: every tier sits in its own tab, so the tab name is the tier. Tables without Model, Input and Output, or image, audio and fine tuning tables, are skipped. A row without prices, or whose model id fails a regex, is skipped. A second table for the same tier is a scheduled later price, so the first is kept and the change goes into notes. The cache write price goes into notes.
 - **InvertedIndex**: hash map word → page → positions. Adding a page is O(words), a lookup O(1) on average, positions give phrase search.
 - **BoyerMoore and KMP**: both count a word on a page and count the characters they compare. KMP: lps table, never goes back in the text, O(n + m). Boyer-Moore: bad character and good suffix rules, compares from the right and jumps. Worst case O(n·m), on real text it checks about 4.6 times fewer characters.
+- **Models tab (Catalog)**: lists prices by provider and tier, the model card shows every tier of one model, free models and price warnings (notes that say price change, limited-time or deprecated). The card also counts how often the model's name occurs on its pages with his frequency count (`/frequency`), so Boyer-Moore and KMP do real work there.
 - **DataStore**: saves the pages, one csv per provider and the combined csv, `combine()` checks the schema.
 - Data quality: 15 of 26 rows have no context window, the batch and flex tiers share a model page and some model pages are past the 20 page limit.
 
 ## 6.2 Nishan Giri: Anthropic, spell checking, cost calculator
 
-Files: AnthropicCrawler, AnthropicParser, SpellChecker, EditDistance, Workload, WorkloadParser, CostCalculator, Recommender, Heap, ModelPrice, PriceHistory, and the web api with Abhinav.
+Files: AnthropicCrawler, AnthropicParser, SpellChecker, EditDistance, Workload, WorkloadParser, CostCalculator, Recommender, Heap, ModelPrice, and the web api with Abhinav.
+Extra feature, the **Cost calculator tab**: CostController, calculator.js, CostCommand, with the cost classes above.
 
 - **AnthropicParser**: the tier comes from the heading above the table (Model pricing, Batch processing, Fast mode). The table has two header rows. A row without a model name is the long prompt row of the model above. Rows with the retired icon are skipped. Cache write prices go into notes.
 - **EditDistance**: dp table, d[i][j] = fewest inserts, deletes and replaces, O(a × b).
@@ -329,26 +332,32 @@ Files: AnthropicCrawler, AnthropicParser, SpellChecker, EditDistance, Workload, 
 ## 6.3 Shrijana Karki: Gemini, page ranking, data validation
 
 Files: GeminiCrawler, GeminiParser, PageRanker, InputValidator, PriceChecks, Page, ErrorDemo, BuildCheck.
+Extra feature, the **About the data tab**: InsightsController, insights.js, with PriceChecks.
 
 - **GeminiParser**: the page is markdoc text, not html tables. `## Model name` starts a model, `{% tab title="Batch" %}` starts a tier, `---` separates rows, each cell starts with `* `. We keep the paid tier column. "$2.25 up to 200k, $4.50 above" becomes a short and a long price.
 - **PageRanker**: score = keyword hits on the page from the index, a repeated keyword counts once, ties go to more distinct keywords, `Heap.top` keeps the best ten, O(n log k). It is not link based.
 - **InputValidator**: regex for tokens, money, percent, dates (2026-02-30 fails), model ids, search text, menu choices. **PriceChecks**: sanity checks and the data quality table.
+- **About the data tab**: the data quality table per provider and the list of flagged prices both come from PriceChecks, so this tab shows her validation on the real crawl. It also lists the pages we read and has the button for a new crawl.
 - Data quality: 74 of 92 rows have no context window because Gemini has 35 models and we stop at 20 pages, 36 rows have no cached price because some tiers do not list one.
 
 ## 6.4 Aakriti Mainali: Z.ai, word completion, finding patterns
 
 Files: ZaiCrawler, ZaiParser, Trie, WordCompleter, PatternExtractor, Menu, Experiments.
+Extra feature, the **Compare tab**: Comparison, CompareController, compare.js, CompareCommand.
 
 - **ZaiParser**: plain tables with Model, Input, Cached Input, Cached Input Storage, Output. "Free" is 0, "-" is not listed. A model in two tables is kept once (hash set).
 - **Trie and WordCompleter**: words go in letter by letter with a count where they end, completion walks the prefix O(length) and `Heap.top` keeps the most used words.
 - **PatternExtractor**: regex for prices, context sizes, dated prices, long context limits, model ids, free offers, and the context window on a model page in both word orders.
+- **Compare tab (Comparison)**: the standard prices of up to 10 models side by side, the cheapest one named. A name that is not found gets "Did you mean …?" from her trie (`/complete`), so word completion fixes typos here.
 - **Menu**: the command line, one command class per option, `./run.sh cli aakriti`.
 - Data quality: only 5 pages, the pricing page links to few model pages, so 19 of 22 rows have no context window.
 
-## 6.5 Khem Raj Adhikari: xAI, search frequency, html cleaning
+## 6.5 Khem Raj Adhikari: xAI, search frequency, html cleaning, price history
 
 Files: XaiCrawler, XaiParser, SearchFrequency, HtmlCleaner, and the menu commands for them.
+Extra feature, the **Price history tab**: PriceHistory, HistoryController, history.js, HistoryCommand.
 
+- **PriceHistory**: after every crawl, a hash map holds the last price of each provider, model and tier; a price that is new or different is appended to `data/price_history.csv` (the file is created when missing, never rewritten). The Price history tab shows the changes and the new models.
 - **XaiParser**: a text table with a context column, a short and a long context price (200k and above), a separate table for the batch discount, and a small table for grok 4.7 fast.
 - **HtmlCleaner**: removes script, style, svg, nav, header, footer and head, turns tags into text in one pass O(n). AI Studio keeps its text inside noscript, so if almost nothing is left it tries again keeping that. `tables()` reads every table with its heading and tab.
 - **SearchFrequency**: hash map search → count, saved to a file after every search, a tree map for the top list, broken lines are skipped, `synchronized`.

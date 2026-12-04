@@ -1,8 +1,7 @@
 /**
  * About the data tab: the data check per provider, the pricing pages we read and a new crawl.
  *
- * @author Abhinav Pandey
- * @author Nishan Giri
+ * @author Shrijana Karki
  */
 import { $, call, esc, get } from './api.js'
 import { fail } from './ui.js'

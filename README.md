@@ -6,13 +6,13 @@ TokenTally AI crawls the official pricing pages of five AI providers (OpenAI, Go
 
 ## Team
 
-| Member | Provider | Features |
-|---|---|---|
-| Nishan Giri | Anthropic Claude | spell checking, workload cost calculator, web api and page |
-| Abhinav Pandey | OpenAI | inverted indexing, frequency count, web api and page |
-| Shrijana Karki | Google Gemini | page ranking, data validation |
-| Aakriti Mainali | Z.ai | word completion, finding patterns |
-| Khem Raj Adhikari | xAI Grok | search frequency, html cleaning |
+| Member | Provider | Features | Extra feature (web tab) |
+|---|---|---|---|
+| Nishan Giri | Anthropic Claude | spell checking, workload cost calculator, web api and page | Cost calculator |
+| Abhinav Pandey | OpenAI | inverted indexing, frequency count, web api and page | Models (model card, free models, warnings) |
+| Shrijana Karki | Google Gemini | page ranking, data validation | About the data |
+| Aakriti Mainali | Z.ai | word completion, finding patterns | Compare |
+| Khem Raj Adhikari | xAI Grok | search frequency, html cleaning | Price history |
 
 The slides are `docs/slides/TokenTally_AI_Presentation.pptx` (made by `docs/slides/make_slides.js`). Every java class has a Javadoc header with an `@author` tag for each owner, and every javascript file and `index.html` has an `@author` comment. The list by member is in `submission/FILES.md`. Run `submission/build.sh` to make the upload files (source as `.java` and `.txt`, a zip, the report and the slides).
 
@@ -22,8 +22,9 @@ The slides are `docs/slides/TokenTally_AI_Presentation.pptx` (made by `docs/slid
 - `api` is a separate Spring Boot module by Abhinav and Nishan that serves the web page and calls the same `core`. It is not a required feature.
 - Each provider's parser writes its own `data/prices/<provider>.csv` with the same 14 columns. `DataStore.combine()` joins them into `data/prices.csv` and refuses a file with other columns.
 - The web page works like a product: every algorithm sits inside a feature a user needs, nothing is shown only to prove an algorithm (see "Where each feature is on the web page" below). A live crawl can be stopped with **Stop**.
-- `submission/build.sh` makes the upload: `source_java` and `source_txt` by member (from the `@author` lines), `presentation_code` with every file side by side, a zip, the report, the slides and `docs/defense-prep.pdf`.
-- `docs/algorithm-map.md`: every feature, its algorithm, the method, the cost, where a user sees it and how a request gets there. Start here.
+- `submission/build.sh` makes the upload: `source_java` and `source_txt` by member (from the `@author` lines) and `presentation_code` with every file side by side. The report, the slides and the algorithm map are Google files (links below).
+- [Algorithm map](https://docs.google.com/document/d/1d6q5d5kYU4q2b7EF9QFdKRDLxsTsFBLodDeECwIB8Ik/edit) (Google Docs): every feature, its algorithm, the method, the cost, where a user sees it, how a request gets there, and answers to defence questions. Start here.
+- [Report](https://docs.google.com/document/d/1FDkJXcxhNWvk8NMM_g7rYsl5jxweAYa0YJYrL1FvOlE/edit) (Google Docs) and [slides](https://docs.google.com/presentation/d/1lNQZib9RCbf-vEeV2vP0XiwL14EpFCA90EWxNp3m5vE/edit) (Google Slides).
 - `docs/repo-guide.pdf`: where everything is in the repository and where each member's code is.
 - `docs/defense-prep.pdf`: the 10 minute plan where everyone speaks, and the answers to the questions we expect.
 
@@ -393,9 +394,10 @@ Every feature has its own package in `core/src/main/java/tokentally`:
 | saved data | `storage/DataStore` |
 | error handling demo and experiments | `demo/ErrorDemo`, `demo/Experiments` |
 | search (spell check + ranking + search count together) | `search/SearchService` |
-| comparison, model card, free models, warnings | `catalog/Catalog` |
+| model list, model card, free models, warnings | `catalog/Catalog` |
+| compare | `catalog/Comparison` |
 | price checks on crawled data | `validation/PriceChecks` |
 | loaded data | `app/Snapshot` (everything built from one load or crawl), `app/SnapshotBuilder` |
 | menu (`cli/src/main/java/tokentally/cli`) | `Menu` (options and loop), `commands/` (one class per feature, for example `CostCommand`, `SpellCheckCommand`); `app/Engine` in core is the entry point that hands each request to its feature |
-| web api (`api/src/main/java/tokentally/api`) | one controller per tab: `CostController`, `SearchController`, `CatalogController`, `HistoryController`, `InsightsController`, `DemoController`; `ApiErrors` turns every error into a short message; `dto/` has the request and response records |
+| web api (`api/src/main/java/tokentally/api`) | one controller per tab: `CostController`, `SearchController`, `CatalogController`, `CompareController`, `HistoryController`, `InsightsController`, `DemoController`; `ApiErrors` turns every error into a short message; `dto/` has the request and response records |
 | build check (`core/src/test/java/tokentally`) | `BuildCheck` loads the saved data and calls every feature once |

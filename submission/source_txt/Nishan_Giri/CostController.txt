@@ -16,7 +16,6 @@ import tokentally.cost.WorkloadParser;
 /**
  * Workload cost calculator.
  *
- * @author Abhinav Pandey
  * @author Nishan Giri
  */
 @RestController

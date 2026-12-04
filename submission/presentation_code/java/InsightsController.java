@@ -19,8 +19,7 @@ import tokentally.validation.PriceChecks;
 /**
  * The About the data tab: crawled pages, data check and a new crawl; patterns for the model card and the price count for "not found" messages.
  *
- * @author Abhinav Pandey
- * @author Nishan Giri
+ * @author Shrijana Karki
  */
 @RestController
 @RequestMapping("/api")

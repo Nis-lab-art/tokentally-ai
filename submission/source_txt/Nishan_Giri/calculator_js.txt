@@ -3,7 +3,6 @@
  * per month. It runs when the tab opens and when a value changes. A wrong value is marked under its
  * field.
  *
- * @author Abhinav Pandey
  * @author Nishan Giri
  */
 import { $, call, esc } from './api.js'

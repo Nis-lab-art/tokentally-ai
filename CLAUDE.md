@@ -25,17 +25,25 @@ These are the source of truth for ownership. The **algorithm column is a contrac
 | Data Validation (regex) | Shrijana Karki | `java.util.regex` patterns | `validation/InputValidator` |
 | Finding Patterns (regex) | Aakriti Mainali | `java.util.regex` patterns | `patterns/PatternExtractor` |
 | **Workload Cost Calculator** (main feature) | Nishan Giri | monthly cost formula + min heap for the cheapest models | `cost/Workload`, `cost/CostCalculator`, `cost/Recommender` |
-| Additional features: comparison, model card, warnings, free models | shared | plain filtering | `catalog/Catalog` |
+| Extra feature: Models tab (model list, model card, free models, warnings) | Abhinav Pandey | plain filtering; the model card uses his frequency count | `catalog/Catalog` |
+| Extra feature: Compare tab | Aakriti Mainali | plain filtering; "did you mean" uses her trie | `catalog/Comparison` |
+| Extra feature: About the data tab | Shrijana Karki | her price checks (data validation) | `validation/PriceChecks` |
+| Extra feature: Price history | Khem Raj Adhikari | hash map of last prices, append-only file | `storage/PriceHistory` |
 
-Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell checking, word completion, page ranking and the cost calculator, all through `Heap.top(items, k, bestFirst)` (keeps at most k items, O(n log k); decided 2026-12-03). Each feature only writes its own comparator. `docs/algorithm-map.md` maps every feature to its classes, methods, cost, UI place and call path: keep it in step when a feature changes.
+Shared building block: `util/Heap` (binary heap, Nishan Giri) is used by spell checking, word completion, page ranking and the cost calculator, all through `Heap.top(items, k, bestFirst)` (keeps at most k items, O(n log k); decided 2026-12-03). Each feature only writes its own comparator. The algorithm map (a Google Doc, linked from the README) maps every feature to its classes, methods, cost, UI place and call path: keep it in step when a feature changes.
 
 ### Owners of code the proposal does not name
 
 - Shared crawler and parser tools (`WebCrawler`, `Fetcher`, `RobotsTxtChecker`, `Crawler`, `CrawlAll`, `HtmlTable`, `PriceParser`, `Prices`, `Provider`, `Providers`): all five members, because the proposal gives Web Crawler and HTML Parser to "all members".
-- Additional features (catalog): shared. List the members who wrote each class.
-- Everything else (`Engine`, `DataStore`, `PriceHistory`, `ModelPrice`, `Page`, `Heap`, `ErrorDemo`, `Experiments`, CLI, api, `index.html`): keep the owner named in the file's current `// owner:` line.
+- Extra features, one per member, each linked to that member's proposal feature (decided 2026-12-03). The owner owns every file of the feature alone:
+  - Cost calculator, Nishan Giri: `cost/*`, `CostController`, `calculator.js`, `CostCommand`.
+  - Models tab, Abhinav Pandey: `Catalog`, `CatalogController`, `models.js`, `CatalogCommand`.
+  - Compare tab, Aakriti Mainali: `Comparison`, `CompareController`, `compare.js`, `CompareCommand`.
+  - About the data tab, Shrijana Karki: `PriceChecks`, `InsightsController`, `insights.js`.
+  - Price history, Khem Raj Adhikari: `PriceHistory`, `HistoryController`, `history.js`, `HistoryCommand`.
+- Everything else (`Engine`, `DataStore`, `ModelPrice`, `Page`, `Heap`, `ErrorDemo`, `Experiments`, CLI, api, `index.html`): keep the owner named in the file's current `// owner:` line.
 - Classes split out of another class carry that class's owner: `Snapshot`, `SnapshotBuilder`, `SearchService`, `Catalog` came from `Engine` (Abhinav Pandey); the api controllers, `ApiErrors` and the `dto/` records came from the old `TokenTallyController` (Abhinav Pandey, Nishan Giri). Exceptions, because they belong to a proposal feature: `PriceChecks` (Data Validation, Shrijana Karki) and `WorkloadParser` (Workload Cost Calculator, Nishan Giri).
-- CLI: `Menu` is Aakriti Mainali's (she owned `TokenTallyApp`). Each command class takes the owner the team gave its menu option: `CostCommand`, `SpellCheckCommand` Nishan Giri; `FrequencyCommand`, `IndexCommand` Abhinav Pandey; `ValidationCommand` Shrijana Karki; `CompletionCommand`, `PatternsCommand` Aakriti Mainali; `SearchFrequencyCommand`, `HtmlCleanerCommand` Khem Raj Adhikari. Options marked "all" (`SearchCommand`, `CatalogCommand`, `CrawlCommand`, `HistoryCommand`, `DemoCommand`) list all five members.
+- CLI: `Menu` is Aakriti Mainali's (she owned `TokenTallyApp`). Each command class takes the owner the team gave its menu option: `CostCommand`, `SpellCheckCommand` Nishan Giri; `FrequencyCommand`, `IndexCommand`, `CatalogCommand` Abhinav Pandey; `ValidationCommand` Shrijana Karki; `CompletionCommand`, `PatternsCommand`, `CompareCommand` Aakriti Mainali; `SearchFrequencyCommand`, `HtmlCleanerCommand`, `HistoryCommand` Khem Raj Adhikari. Options marked "all" (`SearchCommand`, `CrawlCommand`, `DemoCommand`) list all five members.
 - `HtmlCleaner` is Khem Raj Adhikari's: the proposal gives him HTML cleaning (as in the proposal and the slides, set 2026-12-02).
 - Never guess an owner. If a new class has no clear owner, ask.
 
@@ -68,7 +76,7 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
 - No generic names: `Manager`, `Helper`, `Utils`, `Impl`, `Processor`, `Handler` (except Spring's required names), `Data`, `Info`, `Thing`, `Foo`, `temp`, `obj`, `stuff`, `result2`.
 - Variables in new or changed code get domain names (`price`, `page`, `workload`, `suggestion`, `prefix`). Short names are fine only for loop indexes and math (`i`, `j` in the DP table, `m`/`n` lengths).
 - No names, packages or concepts from outside this project (no `com.example`, no other apps' terms, no framework names we do not use). The base package is `tokentally`.
-- New classes introduced by the refactor are limited to: `Provider`, `Providers`, `Snapshot`, `SnapshotBuilder`, `SearchService`, `Catalog`, `PriceChecks`, `WorkloadParser`, `ApiErrors`, the per-feature controllers and CLI commands, and the request/response records. Anything else: ask first.
+- New classes introduced by the refactor are limited to: `Provider`, `Providers`, `Snapshot`, `SnapshotBuilder`, `SearchService`, `Catalog`, `Comparison`, `PriceChecks`, `WorkloadParser`, `ApiErrors`, the per-feature controllers and CLI commands, and the request/response records. Anything else: ask first.
 
 ### 3. Dependencies
 - `core` uses the JDK only. No third-party libraries, ever.
@@ -143,15 +151,16 @@ data/                            saved crawl (prices.csv, pages/, raw/, price_hi
 core/   plain Java, all features, no dependencies. src/main/java/tokentally/
           model crawler parser provider(+openai gemini anthropic zai xai) index frequency spellcheck
           completion searchfrequency ranking validation(+PriceChecks) patterns cost storage util demo
-          search(SearchService) catalog(Catalog) app(Engine, Snapshot, SnapshotBuilder)
+          search(SearchService) catalog(Catalog, Comparison) app(Engine, Snapshot, SnapshotBuilder)
         src/test/java/tokentally/BuildCheck.java (runs in `verify` through exec-maven-plugin; surefire is skipped)
 cli/    tokentally/cli/Menu.java (options with owner labels, loop, ask/pageUrl/printPrices helpers)
         tokentally/cli/commands/ one class per feature: Search, Completion, Frequency, SearchFrequency,
-          Catalog, Cost, Patterns, Validation, Crawl, History, SpellCheck, Index, HtmlCleaner, Demo (+Command)
+          Catalog, Compare, Cost, Patterns, Validation, Crawl, History, SpellCheck, Index, HtmlCleaner, Demo (+Command)
 api/    Spring Boot, depends on the core jar. tokentally/api/
           ApiApplication, ApiErrors (@RestControllerAdvice for tokentally.api only)
           CostController (/recommend), SearchController (/search /complete /frequency /top-searches),
-          CatalogController (/models /models/{id} /compare /free /warnings), HistoryController (/history/*),
+          CatalogController (/models /models/{id} /free /warnings), CompareController (/compare),
+          HistoryController (/history/*),
           InsightsController (/stats /pages /patterns /problems /quality /crawl), DemoController (/error-demo /experiments)
           dto/ RecommendRequest, Stats, PageLink, TopSearch, ErrorMessage
         static/ index.html (markup + the component classes in <style type="text/tailwindcss">), tailwind.js,
@@ -189,7 +198,7 @@ core/  tokentally/
        validation/       InputValidator, PriceChecks
        patterns/         PatternExtractor
        cost/             Workload, WorkloadParser, CostCalculator, Recommender
-       catalog/          Catalog (compare, model card, free models, warnings)
+       catalog/          Catalog (model list, model card, free models, warnings), Comparison (compare)
        search/           SearchService (combines index, spell check, ranking, search frequency)
        storage/          DataStore, PriceHistory
        util/             Heap

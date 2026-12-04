@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 import tokentally.app.Engine;
 import tokentally.cli.commands.CatalogCommand;
+import tokentally.cli.commands.CompareCommand;
 import tokentally.cli.commands.CompletionCommand;
 import tokentally.cli.commands.CostCommand;
 import tokentally.cli.commands.CrawlCommand;
@@ -60,15 +61,15 @@ public class Menu {
             new Option("word completion", "Aakriti", new CompletionCommand(this)::complete),
             new Option("frequency count of a word", "Abhinav", new FrequencyCommand(this)::count),
             new Option("top searches", "Khem Raj", new SearchFrequencyCommand(this)::top),
-            new Option("list models", "all", catalog::listModels),
-            new Option("compare models side by side", "all", catalog::compare),
-            new Option("model card", "all", catalog::card),
+            new Option("list models", "Abhinav", catalog::listModels),
+            new Option("compare models side by side", "Aakriti", new CompareCommand(this)::compare),
+            new Option("model card", "Abhinav", catalog::card),
             new Option("workload cost calculator", "Nishan", new CostCommand(this)::calculate),
-            new Option("free models and price warnings", "all", catalog::freeAndWarnings),
+            new Option("free models and price warnings", "Abhinav", catalog::freeAndWarnings),
             new Option("find patterns in the pages", "Aakriti", new PatternsCommand(this)::find),
             new Option("check the crawled data", "Shrijana", validation::checkData),
             new Option("crawl the live pages again", "all", new CrawlCommand(this)::crawl),
-            new Option("price history and changes", "all", new HistoryCommand(this)::show),
+            new Option("price history and changes", "Khem Raj", new HistoryCommand(this)::show),
             new Option("spell check a word", "Nishan", new SpellCheckCommand(this)::check),
             new Option("inverted index lookup of a word", "Abhinav", new IndexCommand(this)::lookup),
             new Option("check an input with the regex validator", "Shrijana", validation::checkInput),

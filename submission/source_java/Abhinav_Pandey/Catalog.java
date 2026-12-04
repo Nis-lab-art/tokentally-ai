@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import tokentally.model.ModelPrice;
 
 /**
- * Additional features: model list, model card, compare, free models and price warnings.
+ * The Models tab: model list, model card, free models and price warnings. The model card also
+ * shows how often the model's name occurs on the pages, with the frequency count.
  *
  * @author Abhinav Pandey
  */
@@ -35,25 +36,6 @@ public class Catalog {
         for (ModelPrice p : prices) {
             if (p.model.equalsIgnoreCase(model.trim())) {
                 out.add(p);
-            }
-        }
-        return out;
-    }
-
-    /** The standard prices of up to 10 models, for the Compare tab. */
-    public static ArrayList<ModelPrice> compare(ArrayList<ModelPrice> prices, String[] models) {
-        ArrayList<ModelPrice> out = new ArrayList<>();
-        if (models == null || models.length == 0) {
-            throw new IllegalArgumentException("type at least one model name");
-        }
-        if (models.length > 10) {
-            throw new IllegalArgumentException("compare up to 10 models at a time");
-        }
-        for (String m : models) {
-            for (ModelPrice p : card(prices, m)) {
-                if (p.tier.equals("standard")) {
-                    out.add(p);
-                }
             }
         }
         return out;

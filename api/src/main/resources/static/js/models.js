@@ -3,7 +3,6 @@
  * with what its official pricing page says about it.
  *
  * @author Abhinav Pandey
- * @author Nishan Giri
  */
 import { $, esc, get, state } from './api.js'
 import { PROVIDERS, TIERS, fail, priceTable, reaction, size, suggest, tag } from './ui.js'

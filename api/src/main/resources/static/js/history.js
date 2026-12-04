@@ -2,8 +2,7 @@
  * Price history tab: prices that moved and models that are new since tracking started, plus a
  * clearly marked made-up example of a price change.
  *
- * @author Abhinav Pandey
- * @author Nishan Giri
+ * @author Khem Raj Adhikari
  */
 import { $, esc, get } from './api.js'
 import { fail, money, tag } from './ui.js'

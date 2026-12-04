@@ -7,6 +7,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
 import tokentally.catalog.Catalog;
+import tokentally.catalog.Comparison;
 import tokentally.cost.Recommender;
 import tokentally.cost.Workload;
 import tokentally.cost.WorkloadParser;
@@ -25,7 +26,7 @@ import tokentally.validation.PriceChecks;
 /**
  * Entry point for the menu and the web app: loads the saved data and hands each request to its
  * feature. Every public method below is one thing a user can do, and its comment names the
- * feature (and the algorithm) that answers it. {@code docs/algorithm-map.md} has the whole map.
+ * feature (and the algorithm) that answers it. The algorithm map linked from the README has the whole map.
  *
  * @author Abhinav Pandey
  */
@@ -173,7 +174,7 @@ public class Engine {
 
     /** Compare tab: the standard prices of up to 10 models. */
     public ArrayList<ModelPrice> compare(String[] models) {
-        return Catalog.compare(snapshot().prices(), models);
+        return Comparison.compare(snapshot().prices(), models);
     }
 
     /** Models tab, "free models". */
