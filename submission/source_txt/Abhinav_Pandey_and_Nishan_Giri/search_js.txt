@@ -1,12 +1,18 @@
 /**
- * Search tab: word completion while typing, spell suggestions, pages ranked by keyword count and
- * a frequency count of the word on one page.
+ * Search tab: word completion while typing, popular searches, "did you mean" from the spell
+ * checker, the matching models and the official pricing pages that cover the search, best first.
+ * A page that has the search words side by side (phrase search in the inverted index) gets an
+ * "exact phrase" badge.
  *
  * @author Abhinav Pandey
  * @author Nishan Giri
  */
 import { $, esc, get } from './api.js'
-import { clearFail, fail, priceTable, reaction } from './ui.js'
+import { clearFail, priceTable, reaction } from './ui.js'
+
+// page titles by url, so the pricing pages show a name and not only a link
+const titles = {}
+get('/pages').then((pages) => pages.forEach((p) => { titles[p.url] = p.title })).catch(() => {})
 
 let hintTimer
 $('q').oninput = () => {
@@ -26,40 +32,45 @@ $('hints').onmousedown = (e) => {
 $('q').onblur = () => $('hints').classList.add('hidden')
 $('searchForm').onsubmit = (e) => { e.preventDefault(); runSearch() }
 
+/** Shows what people search for most, as buttons that run the search. */
+function loadPopular() {
+  get('/top-searches?known=true').then((top) => {
+    $('popular').innerHTML = !top.length ? '' : '<span class="text-muted-foreground mr-1">Popular:</span>'
+      + top.slice(0, 6).map((t) => `<button type="button" class="badge bg-card hover:bg-accent" data-fix="${esc(t.word)}">${esc(t.word)}</button>`).join('')
+  }).catch(() => {})
+}
+loadPopular()
+$('popular').onclick = (e) => { if (e.target.dataset.fix) { $('q').value = e.target.dataset.fix; runSearch() } }
+
 /** Searches for what is in the search box. */
 function runSearch() {
   const q = $('q').value.trim()
   if (!q) return $('searchOut').innerHTML = reaction('rejected', 'Nothing to search for', 'The search box is empty. Type a word or a model name and press Search.')
   clearFail(); $('hints').classList.add('hidden')
   get('/search?q=' + encodeURIComponent(q)).then((r) => {
-    let html = `<p class="text-sm text-muted-foreground">searched ${r.timesSearched} time(s)</p>`
+    let html = ''
     r.unknownWords.forEach((w) => {
       const sug = r.suggestions[w] || []
-      html += `<div class="note">"${esc(w)}" is not in the pages. ${sug.length ? 'did you mean ' + sug.map((s) => `<a class="link mx-1" data-fix="${esc(s.word)}">${esc(s.word)}</a>`).join('') : 'nothing close was found.'}</div>`
+      html += `<div class="note">"${esc(w)}" is not on the pricing pages. ${sug.length ? 'Did you mean ' + sug.map((s) => `<a class="link mx-1" data-fix="${esc(s.word)}">${esc(s.word)}</a>`).join('') + '?' : 'Nothing close was found.'}</div>`
     })
-    if (r.searchedInstead) html += `<p class="my-2">showing results for <b>${esc(r.searchedInstead)}</b></p>`
+    if (r.searchedInstead) html += `<p class="my-2">Showing results for <b>${esc(r.searchedInstead)}</b></p>`
     if (r.models.length) html += `<h3 class="h mt-6">Models</h3>` + priceTable(r.models)
-    html += `<h3 class="h mt-6">Pages ranked by keyword count</h3>`
-    html += !r.pages.length ? '<p class="text-muted-foreground">no page has these words</p>' : `<div class="table-wrap"><table class="w-full text-[13px]">
-      <thead><tr><th class="th">#</th><th class="th">score</th><th class="th">keywords</th><th class="th">page</th><th class="th"></th></tr></thead><tbody>
-      ${r.pages.map((p, i) => `<tr class="transition-colors hover:bg-muted/50"><td class="td">${i + 1}</td><td class="td">${p.score}</td><td class="td">${p.keywordsFound}</td>
-        <td class="td"><a class="link" href="${esc(p.url)}" target="_blank" rel="noreferrer">${esc(p.url.replace('https://', ''))}</a></td>
-        <td class="td"><button class="btn btn-secondary btn-sm" data-count="${esc(p.url)}">count</button></td></tr>`).join('')}
-      </tbody></table></div>`
-    html += '<div id="freq"></div>'
+    const pages = r.pages.slice(0, 5)
+    if (pages.length) {
+      // phraseHits: how often the words stand side by side, in order, on each page
+      const phrase = r.phraseHits || {}
+      html += `<h3 class="h mt-6">Official pricing pages</h3><p class="text-sm text-muted-foreground mb-2">The pages that say the most about your search come first.${Object.keys(phrase).length ? ' "Exact phrase" means the words stand side by side on that page.' : ''}</p>
+        <ul class="box !p-0 divide-y">${pages.map((p) => `<li class="px-4 py-3">
+          <a class="link font-medium" href="${esc(p.url)}" target="_blank" rel="noreferrer">${esc(titles[p.url] || p.url.replace('https://', ''))}</a>
+          ${phrase[p.url] ? `<span class="badge bg-secondary text-secondary-foreground ml-2" title="${esc(r.query)} appears ${Number(phrase[p.url])} time(s) on this page">exact phrase</span>` : ''}
+          <div class="text-xs text-muted-foreground truncate">${esc(p.url.replace('https://', ''))}</div></li>`).join('')}</ul>`
+    }
+    if (!r.models.length && !pages.length) html += `<div class="empty">Nothing on the pricing pages matches "${esc(r.searchedInstead || r.query)}".</div>`
     $('searchOut').innerHTML = html
-    $('searchOut').dataset.word = (r.searchedInstead || r.query).split(' ')[0]
+    loadPopular()
   }).catch((err) => { $('searchOut').innerHTML = reaction('rejected', 'The search was refused', esc(err.message)) })
 }
 
 $('searchOut').onclick = (e) => {
   if (e.target.dataset.fix) { $('q').value = e.target.dataset.fix; runSearch() }
-  const url = e.target.dataset.count
-  if (url) {
-    const word = $('searchOut').dataset.word
-    get('/frequency?word=' + encodeURIComponent(word) + '&url=' + encodeURIComponent(url)).then((r) => {
-      const x = r[0] || { boyerMoore: 0, kmp: 0 }
-      $('freq').innerHTML = `<div class="note">"${esc(word)}" shows up <b>${x.boyerMoore}</b> time(s) on ${esc(url.replace('https://', ''))}. Boyer-Moore checked ${x.bmComparisons ?? 0} chars, KMP checked ${x.kmpComparisons ?? 0}.</div>`
-    }).catch(fail)
-  }
 }

@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * Reads robots.txt and tells whether a path may be crawled.
+ * Reads robots.txt and tells whether a path may be crawled. Each site's rules are fetched once and
+ * kept in a hash map.
  *
  * @author Aakriti Mainali
  * @author Abhinav Pandey
@@ -18,10 +19,12 @@ public class RobotsTxtChecker {
     private final Fetcher fetcher;
     private final HashMap<String, ArrayList<String[]>> rulesBySite = new HashMap<>();
 
+    /** A checker that downloads robots.txt with this fetcher. */
     public RobotsTxtChecker(Fetcher fetcher) {
         this.fetcher = fetcher;
     }
 
+    /** Whether robots.txt lets us crawl this url. */
     public boolean allowed(String url) {
         URI u = URI.create(url);
         String site = u.getScheme() + "://" + u.getHost();
@@ -34,7 +37,7 @@ public class RobotsTxtChecker {
         return allowedByRules(rules, path);
     }
 
-    // rules for user agent *
+    /** The allow and disallow rules that apply to every crawler (user agent *). */
     public static ArrayList<String[]> parse(String robots) {
         ArrayList<String[]> rules = new ArrayList<>();
         if (robots == null) {
@@ -65,7 +68,7 @@ public class RobotsTxtChecker {
         return rules;
     }
 
-    // longest rule wins
+    /** The longest rule that matches the path decides; on a tie, allow wins. No rule means allowed. */
     public static boolean allowedByRules(ArrayList<String[]> rules, String path) {
         int bestLength = -1;
         boolean result = true;

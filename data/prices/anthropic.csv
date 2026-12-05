@@ -15,13 +15,11 @@ anthropic,claude-opus-4-6,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,ht
 anthropic,claude-opus-4-5,standard,5,0.5,25,,,,,,,cache write 5m $6.25 1h $10,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-sonnet-5,standard,2,0.2,10,,,,,,,cache write 5m $2.5 1h $4,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-sonnet-4-6,standard,3,0.3,15,,,,,,,cache write 5m $3.75 1h $6,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-sonnet-4-5,standard,3,0.3,15,,,,,,,cache write 5m $3.75 1h $6,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-haiku-4-5,standard,1,0.1,5,,,,,,,cache write 5m $1.25 1h $2,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-fable-5-2,fast,16,,80,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-mythos-5-2,fast,16,,80,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-opus-5-5,fast,8,,40,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-opus-5,fast,10,,50,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-opus-4-8,fast,10,,50,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-fable-5-2,batch,4,0.1,20,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-opus-5-5,batch,2,0.1,10,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-sonnet-5-5,batch,1,0.05,5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
@@ -38,5 +36,4 @@ anthropic,claude-opus-4-6,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com
 anthropic,claude-opus-4-5,batch,2.5,0.25,12.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-sonnet-5,batch,1,0.1,5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-sonnet-4-6,batch,1.5,0.15,7.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
-anthropic,claude-sonnet-4-5,batch,1.5,0.15,7.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing
 anthropic,claude-haiku-4-5,batch,0.5,0.05,2.5,,,,,,,,https://platform.claude.com/docs/en/about-claude/pricing

@@ -4,6 +4,7 @@ import java.net.URI;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -12,7 +13,10 @@ import tokentally.model.Page;
 import tokentally.parser.HtmlCleaner;
 
 /**
- * Breadth-first crawl with a queue and a hash set of seen urls.
+ * Web crawler: breadth-first crawl with a queue and a hash set of seen urls. Every provider's
+ * crawler (in {@code provider/}) says where to start and which links to follow; this class does
+ * the crawl for all five, politely: robots.txt first, at most 20 pages and depth 2, 400 ms
+ * between pages.
  *
  * @author Aakriti Mainali
  * @author Abhinav Pandey
@@ -32,15 +36,11 @@ public class WebCrawler {
     private final int maxDepth;
     private final long delayMs;
     private final Consumer<String> progress;
-    private java.util.function.BooleanSupplier stop = () -> false;
+    private BooleanSupplier stop = () -> false;
 
     // first page html
     public String startHtml;
     public ArrayList<String> errors = new ArrayList<>();
-
-    public WebCrawler(int maxPages, int maxDepth, long delayMs) {
-        this(maxPages, maxDepth, delayMs, line -> { });
-    }
 
     /**
      * A crawler that reports every page it fetches, so a crawl can be followed live.
@@ -55,10 +55,17 @@ public class WebCrawler {
     }
 
     /** The crawl checks this before every page and ends early when it is true. */
-    public void stopWhen(java.util.function.BooleanSupplier stop) {
+    public void stopWhen(BooleanSupplier stop) {
         this.stop = stop;
     }
 
+    /**
+     * Crawls one provider breadth first. The start page goes in the queue; each step takes the
+     * oldest url out, checks robots.txt, fetches it and saves its title and text, then adds the
+     * links on it that the provider wants and that are not in the seen set yet. A parallel queue
+     * holds each url's depth, so links are only followed up to the depth limit. The seen set makes
+     * every url visited once, so a page is never fetched twice. O(pages + links).
+     */
     public ArrayList<Page> crawl(Crawler site) {
         ArrayList<Page> pages = new ArrayList<>();
         ArrayDeque<String> queue = new ArrayDeque<>();
@@ -116,7 +123,7 @@ public class WebCrawler {
         return pages;
     }
 
-    // href and markdown links
+    /** Every link on a page (html href and markdown links), made absolute, without files like .png. */
     public static ArrayList<String> links(String html, String base) {
         ArrayList<String> out = new ArrayList<>();
         URI baseUri = URI.create(base);
@@ -136,7 +143,10 @@ public class WebCrawler {
         return out;
     }
 
-    // clean url
+    /**
+     * One spelling for one page: no #part, no ?query, no slash at the end and a lowercase host, so
+     * the seen set does not hold the same page twice.
+     */
     public static String normalize(String url) {
         int cut = url.indexOf('#');
         if (cut >= 0) {

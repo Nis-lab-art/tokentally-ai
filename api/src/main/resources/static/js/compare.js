@@ -2,8 +2,7 @@
  * Compare tab: models picked as chips from a list that filters while you type, shown side by side
  * with the cheapest one named.
  *
- * @author Abhinav Pandey
- * @author Nishan Giri
+ * @author Aakriti Mainali
  */
 import { $, esc, get } from './api.js'
 import { clearFail, fail, money, priceTable, reaction, suggest, tag } from './ui.js'

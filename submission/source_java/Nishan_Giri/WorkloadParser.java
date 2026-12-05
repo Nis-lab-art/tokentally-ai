@@ -20,6 +20,7 @@ public final class WorkloadParser {
         /** Name of the form field, for example {@code inputPerDay}. */
         public final String field;
 
+        /** A problem with the named field and a message that says what to type instead. */
         public FieldProblem(String field, String message) {
             super(message);
             this.field = field;

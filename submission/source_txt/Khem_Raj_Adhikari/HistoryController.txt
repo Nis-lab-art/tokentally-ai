@@ -13,8 +13,7 @@ import tokentally.storage.PriceHistory;
 /**
  * Price history tab.
  *
- * @author Abhinav Pandey
- * @author Nishan Giri
+ * @author Khem Raj Adhikari
  */
 @RestController
 @RequestMapping("/api/history")

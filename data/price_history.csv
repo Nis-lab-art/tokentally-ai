@@ -195,3 +195,15 @@ date,provider,model,tier,input,cached_input,output
 2026-11-24,xai,grok-4.7-fast,fast,4,1,12
 2026-11-26,openai,gpt-6.2-astra-healthcare,standard,8,0.4,40
 2026-11-26,openai,gpt-6.2-astra-healthcare,fast,16,0.8,80
+2026-12-02,gemini,gemini-4-carbon,standard,4,0.2,20
+2026-12-02,gemini,gemini-4-carbon,batch,2,0.1,10
+2026-12-02,gemini,gemini-4-carbon,flex,2,0.1,10
+2026-12-02,gemini,gemini-4-carbon,priority,7.2,0.36,36
+2026-12-02,gemini,gemini-4-live,standard,0.75,,4.5
+2026-12-02,gemini,gemini-4-live-translate,standard,3.5,,21
+2026-12-02,gemini,gemini-4-argon,standard,4,0.2,20
+2026-12-02,gemini,gemini-4-argon,batch,2,0.1,10
+2026-12-02,gemini,gemini-4-argon,flex,2,0.1,10
+2026-12-02,gemini,gemini-4-argon,priority,7.2,0.36,36
+2026-12-02,gemini,gemini-4-argon,contributor,2,0.1,10
+2026-12-02,zai,glm-5.4,standard,1.4,0.26,4.4

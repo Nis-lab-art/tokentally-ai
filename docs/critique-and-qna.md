@@ -6,7 +6,7 @@ Read this before the presentation. Every member should be able to answer the que
 
 | # | fault | why it matters | what we say or do |
 |---|---|---|---|
-| 1 | we scrape html, not an api | the parsers depend on the page layout, a redesign breaks them | we keep saved pages for the demo, a sanity check flags odd prices (insights tab), robots.txt is respected. next step would be a diff of old and new prices |
+| 1 | we scrape html, not an api | the parsers depend on the page layout, a redesign breaks them | we keep saved pages for the demo, a sanity check flags odd prices (about the data tab), robots.txt is respected. next step would be a diff of old and new prices |
 | 2 | "cheapest" is only about price | ignores quality, speed, rate limits, tool fees, reasoning tokens, image and audio prices | say it is a cost estimate for text tokens, not a quality ranking |
 | 3 | free models always win the list | glm flash models show $0.00 at the top | fixed: the calculator has a "hide free models" box |
 | 4 | missing context windows | some Z.ai, old Gemini and Claude models show a dash because the pages were not crawled or do not list it. the recommender drops them when a minimum context is set | we show a dash instead of guessing a number |
@@ -40,18 +40,18 @@ Read this before the presentation. Every member should be able to answer the que
 - Why not just use String.indexOf or regex? The course wants the algorithms, and the comparison counts show the difference.
 
 ### Shrijana (Gemini crawler, page ranking, data validation)
-- How are pages ranked? score = keyword count, tie = more distinct keywords, max heap, O(n log n). Not link based (fault 5).
+- How are pages ranked? score = keyword count, tie = more distinct keywords, top k with our heap, O(n log k). Not link based (fault 5).
 - What does validation check? regex on the search input and on every crawled price, plus sanity checks, bad ones show in the data check box.
 - Why is the Gemini parser odd? The page is markdoc text inside the html, so we parse headings, tabs and star lines.
 
 ### Aakriti (Z.ai crawler, word completion, pattern finding)
 - Why a trie? Prefix lookup costs the prefix length, not the number of words. Counts on each word, heap for the top suggestions.
-- What patterns are found with regex? prices, urls, model names and similar, shown on the insights tab.
+- What patterns are found with regex? prices, context sizes, dates, long prompt limits and free offers. The model card shows the useful ones as "Price notes".
 - Why are some Z.ai contexts missing? Fault 4.
 
 ### Khem Raj (xAI crawler, search frequency, html cleaning)
 - What does html cleaning remove? scripts, styles, tags and extra spaces, one pass O(n). Everything else depends on clean text.
-- What is search frequency used for? hash map saved to a file, tree map for the top list, shown as top searches. It also decides nothing else, it is only statistics.
+- What is search frequency used for? hash map saved to a file, tree map for the top list, shown as the "Popular" buttons under the search box (searches with a typo are left out).
 - How do you handle bad pages? the crawler skips and logs them, the crawl keeps going.
 
 ### everyone

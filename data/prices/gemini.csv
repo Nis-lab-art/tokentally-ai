@@ -1,13 +1,8 @@
 provider,model,tier,input,cached_input,output,long_input,long_cached_input,long_output,long_threshold,context_window,max_output,notes,url
-gemini,gemini-4-carbon,standard,2,0.1,10,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-4-carbon,batch,1,0.05,5,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-4-carbon,flex,1,0.05,5,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-4-carbon,priority,3.6,0.18,18,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-4-argon,standard,2,0.1,10,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-4-argon,batch,1,0.05,5,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-4-argon,flex,1,0.05,5,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-4-argon,priority,3.6,0.18,18,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-4-argon,contributor,1,0.05,5,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-carbon,standard,4,0.2,20,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-carbon,batch,2,0.1,10,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-carbon,flex,2,0.1,10,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-carbon,priority,7.2,0.36,36,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-4-neon,standard,3,0.15,15,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-4-neon,batch,1.5,0.075,7.5,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-4-neon,flex,1.5,0.075,7.5,,,,,,,,https://aistudio.google.com/docs/pricing
@@ -17,6 +12,13 @@ gemini,gemini-4-hydrogen,batch,0.75,0.0375,3.75,,,,,,,,https://aistudio.google.c
 gemini,gemini-4-hydrogen,flex,0.75,0.0375,3.75,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-4-hydrogen,priority,2.7,0.135,13.5,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-4-hydrogen,contributor,0.75,0.0375,3.75,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-live,standard,0.75,,4.5,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-live-translate,standard,3.5,,21,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-argon,standard,4,0.2,20,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-argon,batch,2,0.1,10,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-argon,flex,2,0.1,10,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-argon,priority,7.2,0.36,36,,,,,,,,https://aistudio.google.com/docs/pricing
+gemini,gemini-4-argon,contributor,2,0.1,10,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-3.8-flash,standard,0.75,0.075,3.75,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-3.8-flash,batch,0.375,0.0375,1.875,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-3.8-flash,flex,0.375,0.0375,1.875,,,,,,,,https://aistudio.google.com/docs/pricing
@@ -64,14 +66,6 @@ gemini,gemini-3-flash-preview,batch,0.25,0.05,1.5,,,,,,,,https://aistudio.google
 gemini,gemini-3-flash-preview,flex,0.25,0.05,1.5,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-3-flash-preview,priority,0.9,0.09,5.4,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-3-pro-image,standard,2,,12,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-2.5-pro,standard,1.25,0.125,10,2.5,0.25,15,200000,,,long price for prompts over 200k tokens,https://aistudio.google.com/docs/pricing
-gemini,gemini-2.5-pro,batch,0.625,0.125,5,1.25,0.25,7.5,200000,,,long price for prompts over 200k tokens,https://aistudio.google.com/docs/pricing
-gemini,gemini-2.5-pro,flex,0.625,0.125,5,1.25,0.25,7.5,200000,,,long price for prompts over 200k tokens,https://aistudio.google.com/docs/pricing
-gemini,gemini-2.5-pro,priority,2.25,0.225,18,4.5,0.45,27,200000,,,long price for prompts over 200k tokens,https://aistudio.google.com/docs/pricing
-gemini,gemini-2.5-flash,standard,0.3,0.03,2.5,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-2.5-flash,batch,0.15,0.03,1.25,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-2.5-flash,flex,0.15,0.03,1.25,,,,,,,,https://aistudio.google.com/docs/pricing
-gemini,gemini-2.5-flash,priority,0.54,0.054,4.5,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-2.5-flash-lite,standard,0.1,0.01,0.4,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-2.5-flash-lite,batch,0.05,0.01,0.2,,,,,,,,https://aistudio.google.com/docs/pricing
 gemini,gemini-2.5-flash-lite,flex,0.05,0.01,0.2,,,,,,,,https://aistudio.google.com/docs/pricing

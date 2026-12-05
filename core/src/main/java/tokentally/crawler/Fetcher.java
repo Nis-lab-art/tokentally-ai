@@ -1,9 +1,11 @@
 package tokentally.crawler;
 
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
 import java.time.Duration;
 
 /**
@@ -24,8 +26,12 @@ public class Fetcher {
             .connectTimeout(Duration.ofSeconds(15))
             .build();
 
-    // html and final url
-    // retry once on timeout, 429, 5xx
+    /**
+     * Downloads a page with the TokenTallyBot user agent. A timeout, a 429 or a 5xx is tried once
+     * more after 1.5 seconds.
+     *
+     * @return the html and the final url after redirects
+     */
     public String[] get(String url) throws Exception {
         try {
             return once(url);
@@ -60,9 +66,9 @@ public class Fetcher {
         HttpResponse<String> response;
         try {
             response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        } catch (java.net.http.HttpTimeoutException e) {
+        } catch (HttpTimeoutException e) {
             throw new RetryableException("timeout for " + url);
-        } catch (java.io.IOException e) {
+        } catch (IOException e) {
             throw new RetryableException("no connection for " + url);
         }
         int code = response.statusCode();
@@ -79,7 +85,7 @@ public class Fetcher {
         return new String[] {response.body(), response.uri().toString()};
     }
 
-    // null on failure
+    /** The html of a page, or null when it can not be fetched (used for robots.txt). */
     public String getQuietly(String url) {
         try {
             return get(url)[0];

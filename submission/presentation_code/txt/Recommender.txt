@@ -1,24 +1,46 @@
 package tokentally.cost;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 
 import tokentally.model.ModelPrice;
 import tokentally.util.Heap;
 
 /**
- * Finds the cheapest models for a workload with a min heap.
+ * The Workload Cost Calculator's answer: the cheapest models for a workload, cheapest first. It
+ * prices every model with {@link CostCalculator} and keeps the cheapest with a heap.
  *
  * @author Nishan Giri
  */
 public class Recommender {
 
+    /** One recommended model: its price, its monthly cost and a short reason. */
     public static class Pick {
         public ModelPrice price;
         public CostCalculator.Breakdown cost;
         public String why;
     }
 
+    // cheapest first, then the model name a to z
+    private static final Comparator<Pick> CHEAPEST_FIRST = (a, b) -> {
+        int c = Double.compare(a.cost.total, b.cost.total);
+        return c != 0 ? c : a.price.model.compareTo(b.price.model);
+    };
+
+    /**
+     * The cheapest models for a workload.
+     *
+     * <ol>
+     *   <li>skip prices the workload rules out: tier (batch and flex only when allowed), free
+     *       models when hidden, other providers, a context window that is too small, over budget;</li>
+     *   <li>work out the monthly cost of the rest with {@link CostCalculator#monthly};</li>
+     *   <li>keep the cheapest tier of each model in a hash map, so a model shows up once;</li>
+     *   <li>{@link Heap#top} keeps the {@code howMany} cheapest models.</li>
+     * </ol>
+     *
+     * <p>O(n + m log k) for n prices, m models and k picks.
+     */
     public static ArrayList<Pick> recommend(ArrayList<ModelPrice> prices, Workload w, int howMany) {
         // cheapest tier per model
         HashMap<String, Pick> bestPerModel = new HashMap<>();
@@ -54,18 +76,7 @@ public class Recommender {
             }
         }
 
-        Heap<Pick> minHeap = new Heap<>((a, b) -> {
-            int c = Double.compare(a.cost.total, b.cost.total);
-            return c != 0 ? c : a.price.model.compareTo(b.price.model);
-        });
-        for (Pick p : bestPerModel.values()) {
-            minHeap.push(p);
-        }
-        ArrayList<Pick> out = new ArrayList<>();
-        while (!minHeap.isEmpty() && out.size() < howMany) {
-            out.add(minHeap.pop());
-        }
-        return out;
+        return Heap.top(bestPerModel.values(), howMany, CHEAPEST_FIRST);
     }
 
     // batch and flex if allowed

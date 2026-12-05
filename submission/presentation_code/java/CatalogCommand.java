@@ -5,17 +5,12 @@ import java.util.ArrayList;
 import tokentally.app.Engine;
 import tokentally.cli.Menu;
 import tokentally.model.ModelPrice;
-import tokentally.validation.InputValidator;
 
 /**
- * Menu options for the additional features: list models, compare models, model card, and free
- * models with price warnings.
+ * Menu options for the Models feature: list models, model card, and free models with price
+ * warnings.
  *
- * @author Aakriti Mainali
  * @author Abhinav Pandey
- * @author Khem Raj Adhikari
- * @author Nishan Giri
- * @author Shrijana Karki
  */
 public class CatalogCommand {
 
@@ -32,21 +27,6 @@ public class CatalogCommand {
         list.sort((a, b) -> Double.compare(a.input, b.input));
         Menu.printPrices(list);
         System.out.println(list.size() + " row(s), cheapest input first");
-    }
-
-    public void compare() {
-        String[] names = menu.ask("model ids separated by commas").split(",");
-        for (String n : names) {
-            if (!InputValidator.modelName(n)) {
-                throw new IllegalArgumentException("\"" + n.trim() + "\" is not a model id");
-            }
-        }
-        ArrayList<ModelPrice> list = menu.engine().compare(names);
-        if (list.isEmpty()) {
-            System.out.println("none of these models were found, try option 2 to complete a name");
-            return;
-        }
-        Menu.printPrices(list);
     }
 
     public void card() {

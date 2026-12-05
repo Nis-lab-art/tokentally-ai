@@ -13,10 +13,9 @@ import tokentally.model.ModelPrice;
 import tokentally.validation.InputValidator;
 
 /**
- * Models tab, model card, compare, free models and price warnings.
+ * Models tab: model list, model card, free models and price warnings.
  *
  * @author Abhinav Pandey
- * @author Nishan Giri
  */
 @RestController
 @RequestMapping("/api")
@@ -39,20 +38,6 @@ public class CatalogController {
             throw new IllegalArgumentException("not a model id");
         }
         return engine.card(id);
-    }
-
-    @GetMapping("/compare")
-    public ArrayList<ModelPrice> compare(@RequestParam String ids) {
-        if (ids == null || ids.isBlank()) {
-            throw new IllegalArgumentException("type at least one model name, separated by commas");
-        }
-        String[] list = ids.split(",");
-        for (String id : list) {
-            if (!InputValidator.modelName(id)) {
-                throw new IllegalArgumentException("\"" + id.trim() + "\" is not a model id");
-            }
-        }
-        return engine.compare(list);
     }
 
     @GetMapping("/free")

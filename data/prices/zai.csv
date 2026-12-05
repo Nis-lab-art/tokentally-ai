@@ -1,4 +1,5 @@
 provider,model,tier,input,cached_input,output,long_input,long_cached_input,long_output,long_threshold,context_window,max_output,notes,url
+zai,glm-5.4,standard,1.4,0.26,4.4,,,,,,,text model | cached storage limited-time free,https://docs.z.ai/guides/overview/pricing
 zai,glm-5.3,standard,1.4,0.26,4.4,,,,,,,text model | cached storage limited-time free,https://docs.z.ai/guides/overview/pricing
 zai,glm-5.3-flash,standard,0.15,0.03,0.5,,,,,,,text model | cached storage limited-time free,https://docs.z.ai/guides/overview/pricing
 zai,glm-5.3-flashx,standard,0.37,0.075,1.25,,,,,,,text model | cached storage limited-time free,https://docs.z.ai/guides/overview/pricing

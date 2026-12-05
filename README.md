@@ -6,13 +6,13 @@ TokenTally AI crawls the official pricing pages of five AI providers (OpenAI, Go
 
 ## Team
 
-| Member | Provider | Features |
-|---|---|---|
-| Nishan Giri | Anthropic Claude | spell checking, workload cost calculator, web api and page |
-| Abhinav Pandey | OpenAI | inverted indexing, frequency count, web api and page |
-| Shrijana Karki | Google Gemini | page ranking, data validation |
-| Aakriti Mainali | Z.ai | word completion, finding patterns |
-| Khem Raj Adhikari | xAI Grok | search frequency, html cleaning |
+| Member | Provider | Features | Extra feature (web tab) |
+|---|---|---|---|
+| Nishan Giri | Anthropic Claude | spell checking, workload cost calculator, web api and page | Cost calculator |
+| Abhinav Pandey | OpenAI | inverted indexing, frequency count, web api and page | Models (model card, free models, warnings) |
+| Shrijana Karki | Google Gemini | page ranking, data validation | About the data |
+| Aakriti Mainali | Z.ai | word completion, finding patterns | Compare |
+| Khem Raj Adhikari | xAI Grok | search frequency, html cleaning | Price history |
 
 The slides are `docs/slides/TokenTally_AI_Presentation.pptx` (made by `docs/slides/make_slides.js`). Every java class has a Javadoc header with an `@author` tag for each owner, and every javascript file and `index.html` has an `@author` comment. The list by member is in `submission/FILES.md`. Run `submission/build.sh` to make the upload files (source as `.java` and `.txt`, a zip, the report and the slides).
 
@@ -21,8 +21,10 @@ The slides are `docs/slides/TokenTally_AI_Presentation.pptx` (made by `docs/slid
 - `core` is every member's code in plain Java (only the JDK). It runs without Spring Boot: `./run.sh cli` or `./run.sh cli <member>` (nishan, abhinav, shrijana, aakriti, khem) for one member's options.
 - `api` is a separate Spring Boot module by Abhinav and Nishan that serves the web page and calls the same `core`. It is not a required feature.
 - Each provider's parser writes its own `data/prices/<provider>.csv` with the same 14 columns. `DataStore.combine()` joins them into `data/prices.csv` and refuses a file with other columns.
-- The web page has a **Backend log** at the bottom (closed by default) that shows what the server computed: spell check distances, index lookups, ranking scores and the cost formula. A live crawl can be stopped with **Stop the crawl**.
-- `submission/build.sh` makes the upload: `source_java` and `source_txt` by member (from the `@author` lines), `presentation_code` with every file side by side, a zip, the report, the slides and `docs/defense-prep.pdf`.
+- The web page works like a product: every algorithm sits inside a feature a user needs, nothing is shown only to prove an algorithm (see "Where each feature is on the web page" below). A live crawl can be stopped with **Stop**.
+- `submission/build.sh` makes the upload: `source_java` and `source_txt` by member (from the `@author` lines) and `presentation_code` with every file side by side. The report, the slides and the algorithm map are Google files (links below).
+- [Algorithm map](https://docs.google.com/document/d/1d6q5d5kYU4q2b7EF9QFdKRDLxsTsFBLodDeECwIB8Ik/edit) (Google Docs): every feature, its algorithm, the method, the cost, where a user sees it, how a request gets there, and answers to defence questions. Start here.
+- [Report](https://docs.google.com/document/d/1FDkJXcxhNWvk8NMM_g7rYsl5jxweAYa0YJYrL1FvOlE/edit) (Google Docs) and [slides](https://docs.google.com/presentation/d/1lNQZib9RCbf-vEeV2vP0XiwL14EpFCA90EWxNp3m5vE/edit) (Google Slides).
 - `docs/repo-guide.pdf`: where everything is in the repository and where each member's code is.
 - `docs/defense-prep.pdf`: the 10 minute plan where everyone speaks, and the answers to the questions we expect.
 
@@ -58,10 +60,10 @@ crawler (queue + hash set) -> html cleaner -> parser per provider
 | spell checking | edit distance between the typed word and the known words, best few kept, search is repeated with the best suggestion | dp table O(a x b) and a heap |
 | word completion | letters are stored in a tree with a count on each word, the most used words under a prefix come first | trie and a heap |
 | search frequency | counts every search and saves the counts to a file | hash map, tree map for the top list |
-| page ranking | score is how often the keywords show up, a tie goes to the page with more different keywords | max heap, O(n log n) |
+| page ranking | score is how often the keywords show up, a tie goes to the page with more different keywords | heap keeps the best k, O(n log k) |
 | data validation | regex checks for search words, token amounts (2M, 500K), percents and money, and sanity checks on crawled prices | regex |
 | finding patterns | regex finds prices, context sizes, dated prices, long context limits, model ids and free offers | regex |
-| cost calculator | monthly cost = days x (uncached input x input price + cached input x cached price + output x output price) / 1 million, long prices when one request is big enough, batch or flex tiers only when batch is fine | min heap, O(n log n) |
+| cost calculator | monthly cost = days x (uncached input x input price + cached input x cached price + output x output price) / 1 million, long prices when one request is big enough, batch or flex tiers only when batch is fine | heap keeps the cheapest k, O(n log k) |
 | price history | every crawl writes a dated line to `data/price_history.csv` when a price is new or different | append only log, hash map of last prices |
 
 ### The menu and what it prints
@@ -140,7 +142,7 @@ cheapest models for this workload, per month:
 10. gemini-2.5-flash-image             gemini     $     18.59  (input $14.40, cached $3.60, output $0.59) standard, no cache price
 ```
 
-Live crawl of the five providers (option 12, `./run.sh crawl` or the button on the Insights tab, about one minute). The terminal shows every page while it is fetched, one line each: the provider, the page number out of the limit of 20, the depth, how many links are waiting in the queue and the url. A page that is not crawled shows `skipped` and the reason (robots.txt, a 404). When a provider is done it prints a summary line. The button on the web page prints the same lines in the terminal where `./run.sh web` runs. The summary lines look like this:
+Live crawl of the five providers (option 12, `./run.sh crawl` or the button on the About the data tab, about one minute). The terminal shows every page while it is fetched, one line each: the provider, the page number out of the limit of 20, the depth, how many links are waiting in the queue and the url. A page that is not crawled shows `skipped` and the reason (robots.txt, a 404). When a provider is done it prints a summary line. The button on the web page prints the same lines in the terminal where `./run.sh web` runs. The summary lines look like this:
 
 ```
 openai crawled 19 pages
@@ -283,7 +285,7 @@ Cost calculator, cheapest models per month for a workload:
 
 ![cost calculator](docs/report/figures/web-calculator.png)
 
-Search with a spell suggestion, ranked pages and a frequency count:
+Search with a spell suggestion, ranked pages and a frequency count (older screenshots: the page now looks as described in "Where each feature is on the web page"):
 
 ![search](docs/report/figures/web-search.png)
 
@@ -303,13 +305,31 @@ Price history. The button shows an example, those two changes are made up and ar
 
 ![price history](docs/report/figures/web-history.png)
 
-Insights, free models, price warnings and patterns found with regex:
+Insights, free models, price warnings and patterns found with regex (older screenshots, see the table below):
 
 ![insights](docs/report/figures/web-insights.png)
 
 ![patterns](docs/report/figures/web-patterns.png)
 
 The full report with numbered figures is in `docs/report/TokenTally_AI_Report.docx`.
+
+### Where each feature is on the web page
+
+| Feature | Where a user meets it |
+|---|---|
+| Workload Cost Calculator | Cost calculator tab |
+| Data Validation | every form and the search box refuse bad input with a short message; About the data tab: data check per provider |
+| Word Completion | suggestions while typing in Search and in the Compare box |
+| Spell Checking | Search: "did you mean", and the search runs again with the best suggestion |
+| Inverted Indexing | behind Search (word lookups); the "exact phrase" badge on a pricing page comes from phrase search by positions |
+| Page Ranking | Search: "Official pricing pages", the pages that say the most about the search come first |
+| Search Frequency | Search: the "Popular" buttons under the box (searches with a typo are left out) |
+| Frequency Count | Models: the model card's "Read more" links, the pages that name the model most (Boyer-Moore, KMP) |
+| Finding Patterns | Models: the model card's "Price notes" (long prompt limits, dated prices, limited-time free offers) |
+| Web Crawler, HTML Parser | every price; About the data: the pages we read and "Read the pricing pages again" |
+| comparison, model card, free models, warnings | Compare tab; Models tab (click a model; the first menu shows all prices, free models or price warnings) |
+
+The character comparison counts and timings are on the Experiments tab, and the 54 error cases on the Error handling tab (both hidden from the tab bar; add them back to `TABS` in `js/main.js` for the demo).
 
 ## Run it in Eclipse
 
@@ -374,9 +394,10 @@ Every feature has its own package in `core/src/main/java/tokentally`:
 | saved data | `storage/DataStore` |
 | error handling demo and experiments | `demo/ErrorDemo`, `demo/Experiments` |
 | search (spell check + ranking + search count together) | `search/SearchService` |
-| comparison, model card, free models, warnings | `catalog/Catalog` |
+| model list, model card, free models, warnings | `catalog/Catalog` |
+| compare | `catalog/Comparison` |
 | price checks on crawled data | `validation/PriceChecks` |
 | loaded data | `app/Snapshot` (everything built from one load or crawl), `app/SnapshotBuilder` |
 | menu (`cli/src/main/java/tokentally/cli`) | `Menu` (options and loop), `commands/` (one class per feature, for example `CostCommand`, `SpellCheckCommand`); `app/Engine` in core is the entry point that hands each request to its feature |
-| web api (`api/src/main/java/tokentally/api`) | one controller per tab: `CostController`, `SearchController`, `CatalogController`, `HistoryController`, `InsightsController`, `DemoController`; `ApiErrors` turns every error into a short message; `dto/` has the request and response records |
+| web api (`api/src/main/java/tokentally/api`) | one controller per tab: `CostController`, `SearchController`, `CatalogController`, `CompareController`, `HistoryController`, `InsightsController`, `DemoController`; `ApiErrors` turns every error into a short message; `dto/` has the request and response records |
 | build check (`core/src/test/java/tokentally`) | `BuildCheck` loads the saved data and calls every feature once |

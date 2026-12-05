@@ -10,7 +10,10 @@ import org.springframework.web.bind.annotation.RestController;
 import tokentally.api.dto.TopSearch;
 import tokentally.app.Engine;
 import tokentally.frequency.FrequencyCounter;
+import tokentally.index.Tokenizer;
 import tokentally.search.SearchService;
+import tokentally.searchfrequency.SearchFrequency;
+import tokentally.spellcheck.SpellChecker;
 
 /**
  * Search tab: search, word completion, frequency count and top searches.
@@ -43,12 +46,35 @@ public class SearchController {
         return engine.frequency(word, url);
     }
 
+    /**
+     * The most searched queries, most first.
+     *
+     * @param known true to skip queries with a word that is not on the pricing pages (typos), for
+     *              the popular searches under the search box
+     */
     @GetMapping("/top-searches")
-    public ArrayList<TopSearch> topSearches() {
+    public ArrayList<TopSearch> topSearches(@RequestParam(defaultValue = "false") boolean known) {
+        SpellChecker spell = engine.snapshot().spell();
         ArrayList<TopSearch> out = new ArrayList<>();
-        for (Object[] top : engine.searches().top(10)) {
-            out.add(new TopSearch((String) top[0], (Integer) top[1]));
+        for (SearchFrequency.SearchCount search : engine.searches().top(known ? 50 : 10)) {
+            if (known && !allKnown(spell, search.query())) {
+                continue;
+            }
+            out.add(new TopSearch(search.query(), search.count()));
+            if (out.size() == 10) {
+                break;
+            }
         }
         return out;
+    }
+
+    private static boolean allKnown(SpellChecker spell, String query) {
+        ArrayList<String> words = Tokenizer.words(query);
+        for (String word : words) {
+            if (!spell.isKnown(word)) {
+                return false;
+            }
+        }
+        return !words.isEmpty();
     }
 }

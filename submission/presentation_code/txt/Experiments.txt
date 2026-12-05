@@ -235,7 +235,7 @@ public class Experiments {
             "all 6 patterns", regex / 1000.0, "one page on average", regex / 1000.0 / Math.max(1, engine.snapshot().pages().size()),
             "milliseconds");
         Row r = rows.get(rows.size() - 1);
-        r.takeaway = "The regex pass over the whole text takes " + (long) (regex / 1000) + " ms, so it is fine to run on every click of the Insights tab.";
+        r.takeaway = "The regex pass over the whole text takes " + (long) (regex / 1000) + " ms, so it is fine to run every time a model card opens.";
     }
 
     // ---------------- khem ----------------

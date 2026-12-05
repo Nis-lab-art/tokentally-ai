@@ -14,12 +14,12 @@ import tokentally.api.dto.Stats;
 import tokentally.app.Engine;
 import tokentally.app.Snapshot;
 import tokentally.model.Page;
+import tokentally.validation.PriceChecks;
 
 /**
- * Header numbers and the insights tab: crawled pages, patterns, data check and a new crawl.
+ * The About the data tab: crawled pages, data check and a new crawl; patterns for the model card and the price count for "not found" messages.
  *
- * @author Abhinav Pandey
- * @author Nishan Giri
+ * @author Shrijana Karki
  */
 @RestController
 @RequestMapping("/api")
@@ -59,14 +59,8 @@ public class InsightsController {
 
     /** Data quality of every provider. */
     @GetMapping("/quality")
-    public ArrayList<tokentally.validation.PriceChecks.Quality> quality() {
+    public ArrayList<PriceChecks.Quality> quality() {
         return engine.quality();
-    }
-
-    /** Backend log lines after the given number, for the collapsed log at the bottom of the page. */
-    @GetMapping("/log")
-    public ArrayList<String> log(@RequestParam(defaultValue = "0") long after) {
-        return engine.notesAfter(after);
     }
 
     /** Stops a running crawl before its next page. Not synchronized, so it works while the crawl runs. */

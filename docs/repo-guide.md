@@ -54,9 +54,10 @@ In Eclipse: File > Import > Maven > Existing Maven Projects, pick the repository
 | `completion` | `Trie`, `WordCompleter` | Aakriti |
 | `patterns` | `PatternExtractor` | Aakriti |
 | `searchfrequency` | `SearchFrequency` | Khem Raj |
-| `storage` | `DataStore` (files, per provider csv and combine) Abhinav, `PriceHistory` Nishan | |
+| `storage` | `DataStore` (files, per provider csv and combine) Abhinav, `PriceHistory` Khem Raj | |
 | `util` | `Heap` | Nishan |
-| `search`, `catalog`, `app` | `SearchService`, `Catalog`, `Engine`, `Snapshot`, `SnapshotBuilder` | Abhinav |
+| `search`, `app` | `SearchService`, `Engine`, `Snapshot`, `SnapshotBuilder` | Abhinav |
+| `catalog` | `Catalog` Abhinav, `Comparison` Aakriti | |
 | `model` | `ModelPrice` Nishan, `Page` Shrijana | |
 | `demo` | `ErrorDemo` Shrijana, `Experiments` Aakriti | |
 
@@ -66,7 +67,7 @@ Every file names its owner in a Javadoc `@author` line at the top. This list is 
 
 ## Abhinav Pandey
 
-OpenAI crawler and parser, inverted indexing, frequency count (KMP and Boyer-Moore), engine and data storage
+OpenAI crawler and parser, inverted indexing, frequency count (KMP and Boyer-Moore), engine and data storage. Extra feature: the Models tab
 
 | file | path |
 |---|---|
@@ -76,6 +77,9 @@ OpenAI crawler and parser, inverted indexing, frequency count (KMP and Boyer-Moo
 | `Snapshot.java` | `core/src/main/java/tokentally/app/Snapshot.java` |
 | `SnapshotBuilder.java` | `core/src/main/java/tokentally/app/SnapshotBuilder.java` |
 | `Catalog.java` | `core/src/main/java/tokentally/catalog/Catalog.java` |
+| `CatalogCommand.java` | `cli/src/main/java/tokentally/cli/commands/CatalogCommand.java` |
+| `CatalogController.java` | `api/src/main/java/tokentally/api/CatalogController.java` |
+| `models.js` | `api/src/main/resources/static/js/models.js` |
 | `BoyerMoore.java` | `core/src/main/java/tokentally/frequency/BoyerMoore.java` |
 | `FrequencyCounter.java` | `core/src/main/java/tokentally/frequency/FrequencyCounter.java` |
 | `KMPMatcher.java` | `core/src/main/java/tokentally/frequency/KMPMatcher.java` |
@@ -89,7 +93,7 @@ OpenAI crawler and parser, inverted indexing, frequency count (KMP and Boyer-Moo
 
 ## Nishan Giri
 
-Anthropic crawler and parser, spell checking, workload cost calculator, heap, price history
+Anthropic crawler and parser, spell checking, workload cost calculator, heap. Extra feature: the Cost calculator tab
 
 | file | path |
 |---|---|
@@ -99,17 +103,18 @@ Anthropic crawler and parser, spell checking, workload cost calculator, heap, pr
 | `Recommender.java` | `core/src/main/java/tokentally/cost/Recommender.java` |
 | `Workload.java` | `core/src/main/java/tokentally/cost/Workload.java` |
 | `WorkloadParser.java` | `core/src/main/java/tokentally/cost/WorkloadParser.java` |
+| `CostController.java` | `api/src/main/java/tokentally/api/CostController.java` |
+| `calculator.js` | `api/src/main/resources/static/js/calculator.js` |
 | `ModelPrice.java` | `core/src/main/java/tokentally/model/ModelPrice.java` |
 | `AnthropicCrawler.java` | `core/src/main/java/tokentally/provider/anthropic/AnthropicCrawler.java` |
 | `AnthropicParser.java` | `core/src/main/java/tokentally/provider/anthropic/AnthropicParser.java` |
 | `EditDistance.java` | `core/src/main/java/tokentally/spellcheck/EditDistance.java` |
 | `SpellChecker.java` | `core/src/main/java/tokentally/spellcheck/SpellChecker.java` |
-| `PriceHistory.java` | `core/src/main/java/tokentally/storage/PriceHistory.java` |
 | `Heap.java` | `core/src/main/java/tokentally/util/Heap.java` |
 
 ## Shrijana Karki
 
-Gemini crawler and parser, page ranking, data validation, error handling demo, build check
+Gemini crawler and parser, page ranking, data validation, error handling demo, build check. Extra feature: the About the data tab
 
 | file | path |
 |---|---|
@@ -121,11 +126,13 @@ Gemini crawler and parser, page ranking, data validation, error handling demo, b
 | `PageRanker.java` | `core/src/main/java/tokentally/ranking/PageRanker.java` |
 | `InputValidator.java` | `core/src/main/java/tokentally/validation/InputValidator.java` |
 | `PriceChecks.java` | `core/src/main/java/tokentally/validation/PriceChecks.java` |
+| `InsightsController.java` | `api/src/main/java/tokentally/api/InsightsController.java` |
+| `insights.js` | `api/src/main/resources/static/js/insights.js` |
 | `BuildCheck.java` | `core/src/test/java/tokentally/BuildCheck.java` |
 
 ## Aakriti Mainali
 
-Z.ai crawler and parser, word completion, finding patterns, command line menu, experiments
+Z.ai crawler and parser, word completion, finding patterns, command line menu, experiments. Extra feature: the Compare tab
 
 | file | path |
 |---|---|
@@ -138,10 +145,14 @@ Z.ai crawler and parser, word completion, finding patterns, command line menu, e
 | `PatternExtractor.java` | `core/src/main/java/tokentally/patterns/PatternExtractor.java` |
 | `ZaiCrawler.java` | `core/src/main/java/tokentally/provider/zai/ZaiCrawler.java` |
 | `ZaiParser.java` | `core/src/main/java/tokentally/provider/zai/ZaiParser.java` |
+| `Comparison.java` | `core/src/main/java/tokentally/catalog/Comparison.java` |
+| `CompareCommand.java` | `cli/src/main/java/tokentally/cli/commands/CompareCommand.java` |
+| `CompareController.java` | `api/src/main/java/tokentally/api/CompareController.java` |
+| `compare.js` | `api/src/main/resources/static/js/compare.js` |
 
 ## Khem Raj Adhikari
 
-xAI crawler and parser, search frequency, html cleaning
+xAI crawler and parser, search frequency, html cleaning. Extra feature: the Price history tab
 
 | file | path |
 |---|---|
@@ -151,20 +162,20 @@ xAI crawler and parser, search frequency, html cleaning
 | `XaiCrawler.java` | `core/src/main/java/tokentally/provider/xai/XaiCrawler.java` |
 | `XaiParser.java` | `core/src/main/java/tokentally/provider/xai/XaiParser.java` |
 | `SearchFrequency.java` | `core/src/main/java/tokentally/searchfrequency/SearchFrequency.java` |
+| `HistoryCommand.java` | `cli/src/main/java/tokentally/cli/commands/HistoryCommand.java` |
+| `PriceHistory.java` | `core/src/main/java/tokentally/storage/PriceHistory.java` |
+| `HistoryController.java` | `api/src/main/java/tokentally/api/HistoryController.java` |
+| `history.js` | `api/src/main/resources/static/js/history.js` |
 
 ## Abhinav Pandey and Nishan Giri
 
-web api (Spring Boot) and web page, not a course requirement
+web api (Spring Boot) and web page shell, not a course requirement. Each tab's controller and script belong to the tab's owner (above)
 
 | file | path |
 |---|---|
 | `ApiApplication.java` | `api/src/main/java/tokentally/api/ApiApplication.java` |
 | `ApiErrors.java` | `api/src/main/java/tokentally/api/ApiErrors.java` |
-| `CatalogController.java` | `api/src/main/java/tokentally/api/CatalogController.java` |
-| `CostController.java` | `api/src/main/java/tokentally/api/CostController.java` |
 | `DemoController.java` | `api/src/main/java/tokentally/api/DemoController.java` |
-| `HistoryController.java` | `api/src/main/java/tokentally/api/HistoryController.java` |
-| `InsightsController.java` | `api/src/main/java/tokentally/api/InsightsController.java` |
 | `SearchController.java` | `api/src/main/java/tokentally/api/SearchController.java` |
 | `ErrorMessage.java` | `api/src/main/java/tokentally/api/dto/ErrorMessage.java` |
 | `PageLink.java` | `api/src/main/java/tokentally/api/dto/PageLink.java` |
@@ -174,15 +185,9 @@ web api (Spring Boot) and web page, not a course requirement
 | `theme.css` | `api/src/main/resources/static/css/theme.css` |
 | `index.html` | `api/src/main/resources/static/index.html` |
 | `api.js` | `api/src/main/resources/static/js/api.js` |
-| `calculator.js` | `api/src/main/resources/static/js/calculator.js` |
-| `compare.js` | `api/src/main/resources/static/js/compare.js` |
 | `errors.js` | `api/src/main/resources/static/js/errors.js` |
 | `experiments.js` | `api/src/main/resources/static/js/experiments.js` |
-| `history.js` | `api/src/main/resources/static/js/history.js` |
-| `insights.js` | `api/src/main/resources/static/js/insights.js` |
-| `log.js` | `api/src/main/resources/static/js/log.js` |
 | `main.js` | `api/src/main/resources/static/js/main.js` |
-| `models.js` | `api/src/main/resources/static/js/models.js` |
 | `search.js` | `api/src/main/resources/static/js/search.js` |
 | `tailwind-config.js` | `api/src/main/resources/static/js/tailwind-config.js` |
 | `ui.js` | `api/src/main/resources/static/js/ui.js` |
@@ -193,10 +198,8 @@ shared crawler and parser tools, menu options that use everybody's work
 
 | file | path |
 |---|---|
-| `CatalogCommand.java` | `cli/src/main/java/tokentally/cli/commands/CatalogCommand.java` |
 | `CrawlCommand.java` | `cli/src/main/java/tokentally/cli/commands/CrawlCommand.java` |
 | `DemoCommand.java` | `cli/src/main/java/tokentally/cli/commands/DemoCommand.java` |
-| `HistoryCommand.java` | `cli/src/main/java/tokentally/cli/commands/HistoryCommand.java` |
 | `SearchCommand.java` | `cli/src/main/java/tokentally/cli/commands/SearchCommand.java` |
 | `CrawlAll.java` | `core/src/main/java/tokentally/crawler/CrawlAll.java` |
 | `Crawler.java` | `core/src/main/java/tokentally/crawler/Crawler.java` |
@@ -223,11 +226,8 @@ shared crawler and parser tools, menu options that use everybody's work
 |---|---|
 | `source_java/<member>/` and `source_txt/<member>/` | every source file by owner, as .java and as .txt |
 | `presentation_code/java` and `/txt` | every Java file side by side, not split by member or package |
-| `TokenTally_source.zip` | the whole runnable project |
-| `TokenTally_AI_Report.docx` and `.pdf` | the report |
-| `TokenTally_AI_Presentation.pptx` | slides made from the repo (the team deck is on Google Slides) |
-| `TokenTally_Defense_Prep.pdf` | the 10 minute plan and the answers to expected questions |
-| `TokenTally_Repository_Guide.pdf` | this guide |
 | `FILES.md` | the same file list by member |
 
-Rebuild everything after a change: commit, then run `submission/build.sh`.
+The report, the slides and the algorithm map are Google files, linked from the README.
+
+Rebuild the source folders after a change: commit, then run `submission/build.sh`.

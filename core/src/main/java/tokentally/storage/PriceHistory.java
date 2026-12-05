@@ -13,7 +13,7 @@ import tokentally.model.ModelPrice;
 /**
  * Dated log of prices, used to find price changes and new models.
  *
- * @author Nishan Giri
+ * @author Khem Raj Adhikari
  */
 public class PriceHistory {
 

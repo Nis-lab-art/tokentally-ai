@@ -122,7 +122,7 @@ $15 / MTok
 $3.75 / MTok
 $6 / MTok
 $0.30 / MTok
-Claude Sonnet 4.5
+Claude Sonnet 4.5 
 $3 / MTok
 $15 / MTok
 $3.75 / MTok
@@ -209,18 +209,18 @@ Claude Models on Google Cloud (Google managed) and Amazon Bedrock: These partner
 Models earlier than Claude 4.6 don’t support the inference_geo parameter and always use standard pricing. On these models, a request that includes the parameter returns a 400 error.
 For more information, see Data residency .
 Fast mode pricing
-Fast mode provides up to 2.5x higher output tokens per second at premium pricing. It is available for Claude Fable 5.2, Claude Opus 5.5, Claude Opus 5, and Claude Opus 4.8. Fast mode is in research preview for Claude Opus 5 and deprecated for Claude Opus 4.8.
+Fast mode provides up to 2.5x higher output tokens per second at premium pricing. It is available for Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. Fast mode is in research preview for Claude Opus 5.
 Fast mode pricing applies across the full context window, including requests over 200k input tokens.
 Fast mode is available on the Claude API (first-party). For Claude Opus 5.5, it is also available on Claude Models on Google Cloud (Anthropic managed) and on Claude in Microsoft Foundry for deployments hosted on Azure.
 Fast mode for Claude Fable 5.2 is also available on Claude Models on Google Cloud (Anthropic managed) .
 Fast mode for Claude Fable 5.2 is also available on Claude Models on Google Cloud (Google managed) . Google Cloud sets its prices there. See Cloud platform pricing .
 Fast mode for Claude Fable 5.2 is also available on Claude in Microsoft Foundry for deployments hosted on Anthropic. See Claude in Microsoft Foundry pricing .
-Fast mode is also available for Claude Mythos 5.2 on the Claude API. Availability of fast mode lists every platform where Claude Mythos 5.2 has fast mode.
+Availability of fast mode lists every platform where Claude Mythos 5.2 has fast mode.
 Model Input Output
 Claude Fable 5.2 $16 USD / MTok $80 USD / MTok
 Claude Mythos 5.2 $16 USD / MTok $80 USD / MTok
 Claude Opus 5.5 $8 USD / MTok $40 USD / MTok
-Claude Opus 5 / Claude Opus 4.8 $10 USD / MTok $50 USD / MTok
+Claude Opus 5 $10 USD / MTok $50 USD / MTok
 Fast mode pricing stacks with other pricing modifiers:
 Prompt caching multipliers apply on top of fast mode pricing.
 Data residency multipliers apply on top of fast mode pricing.
@@ -287,7 +287,7 @@ $5 / MTok
 Claude Sonnet 4.6
 $1.50 / MTok
 $7.50 / MTok
-Claude Sonnet 4.5
+Claude Sonnet 4.5 
 $1.50 / MTok
 $7.50 / MTok
 Claude Sonnet 4 
@@ -370,7 +370,7 @@ auto , none
 497 tokens
 any , tool
 589 tokens
-Claude Sonnet 4.5
+Claude Sonnet 4.5 
 auto , none
 496 tokens
 any , tool
@@ -479,6 +479,7 @@ Claude Managed Agents pricing
 Claude Managed Agents is billed on two dimensions: tokens and session runtime.
 On Claude Platform on AWS, session token and runtime charges convert to Claude Consumption Units at the standard rate (see Claude Platform on AWS pricing ). Claude Models on Google Cloud (Anthropic managed) also bills usage in Claude Consumption Units.
 For pricing of self-hosted Claude Managed Agents , contact your Anthropic account team.
+On Amazon Bedrock, AWS bills Claude Managed Agents usage, and the rates in this section don’t apply. See Cloud platform pricing .
 Tokens
 All tokens consumed by a Claude Managed Agents session are billed at the rates shown in Model pricing . These pricing rules also apply:
 Prompt caching multipliers apply identically.
@@ -488,7 +489,7 @@ The data residency multiplier also applies: when an agent’s model.inference_ge
 The following Messages API modifiers do not apply to Claude Managed Agents sessions:
 Modifier Why it doesn’t apply
 Batch API discount Sessions are stateful and interactive. There is no batch mode.
-Cloud platform pricing Not available on partner-operated cloud platforms.
+Cloud platform pricing Not available on partner-operated cloud platforms , except Amazon Bedrock. There, AWS bills sessions, and the Claude Managed Agents rates on this page don’t apply .
 Session runtime
 SKU Rate Metering
 Session runtime $0.08 USD per session-hour running status duration
@@ -542,7 +543,10 @@ Frequently asked questions
 How is token usage calculated?
 Tokens are pieces of text that models process. How many tokens the same text produces depends on the model’s tokenizer, the language, and the type of content. Claude 4.7 and later models and Claude Mythos Preview ( claude-mythos-preview ) use a newer tokenizer that produces approximately 30 percent more tokens for the same text than earlier models. To see how many tokens a request uses on a specific model, count it with Token counting and that model’s ID.
 Are there free tiers or trials?
-New users receive free credits to test the API. Email sales for information about extended trials for enterprise evaluation.
+The Claude API has no free tier or self-serve trial, and new accounts don’t include free credits. To get started, do one of the following:
+Buy credits on the Billing page ( platform.claude.com/settings/billing ) in the Claude Console. The minimum purchase is $5 USD.
+If you have a Claude Max, Ultra, or Team plan, claim the monthly API credits it includes. See API credits for Max, Ultra, and Team plans .
+If you’re evaluating the Claude API for enterprise use, contact sales about a trial.
 How do discounts stack?
 Batch API and prompt caching discounts can be combined. For example, using both features together provides significant cost savings compared to standard API calls. See prompt caching pricing for how the multipliers interact.
 What payment methods are accepted?
@@ -679,7 +683,7 @@ Claude Sonnet 4.6
 128K tokens
 $3 / MTok
 $15 / MTok
-Claude Sonnet 4.5
+Claude Sonnet 4.5 
 200K tokens
 64K tokens
 $3 / MTok
@@ -907,10 +911,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/opus-5-5/overview
 @@title Claude Opus 5.5 - Claude Platform Docs
 Overview
@@ -925,6 +929,7 @@ Specifications
 Model IDs
 Claude API claude-opus-5-5
 Amazon Bedrock anthropic.claude-opus-5-5
+Amazon Bedrock (bedrock-runtime) global.anthropic.claude-opus-5-5
 Claude Models on Google Cloud (Google managed) claude-opus-5-5
 Microsoft Foundry claude-opus-5-5
 Claude Platform on AWS claude-opus-5-5
@@ -951,7 +956,7 @@ Availability
 Status Active (latest)
 Released September 22, 2026
 Retirement Not sooner than September 22, 2027
-Platforms Claude API Amazon Bedrock Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
+Platforms Claude API Amazon Bedrock Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
 Good to know
 Adaptive thinking is always on and can’t be turned off. Control thinking depth with the effort parameter .
 On the Message Batches API , Claude Opus 5.5 supports up to 300k output tokens with the output-300k-2026-03-24 beta header.
@@ -986,10 +991,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/sonnet-5-5/overview
 @@title Claude Sonnet 5.5 - Claude Platform Docs
 Overview
@@ -1004,6 +1009,7 @@ Specifications
 Model IDs
 Claude API claude-sonnet-5-5
 Amazon Bedrock anthropic.claude-sonnet-5-5
+Amazon Bedrock (bedrock-runtime) global.anthropic.claude-sonnet-5-5
 Claude Models on Google Cloud (Google managed) claude-sonnet-5-5
 Microsoft Foundry claude-sonnet-5-5
 Claude Platform on AWS claude-sonnet-5-5
@@ -1030,7 +1036,7 @@ Availability
 Status Active (latest)
 Released September 28, 2026
 Retirement Not sooner than September 28, 2027
-Platforms Claude API Amazon Bedrock Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
+Platforms Claude API Amazon Bedrock Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
 Good to know
 Adaptive thinking is on by default. The lowest thinking setting is between_tools , which turns off up-front thinking. It works at high effort or below. See What’s new in Claude Sonnet 5.5 .
 Setting temperature , top_p , or top_k returns a 400 error.
@@ -1063,10 +1069,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/haiku-5-5/overview
 @@title Claude Haiku 5.5 - Claude Platform Docs
 Overview
@@ -1083,6 +1089,7 @@ Specifications
 Model IDs
 Claude API claude-haiku-5-5
 Amazon Bedrock anthropic.claude-haiku-5-5
+Amazon Bedrock (bedrock-runtime) global.anthropic.claude-haiku-5-5
 Claude Models on Google Cloud (Google managed) claude-haiku-5-5
 Microsoft Foundry claude-haiku-5-5
 Claude Platform on AWS claude-haiku-5-5
@@ -1109,7 +1116,7 @@ Availability
 Status Active (latest)
 Released October 7, 2026
 Retirement Not sooner than October 7, 2027
-Platforms Claude API Amazon Bedrock Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
+Platforms Claude API Amazon Bedrock Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
 Good to know
 Adaptive thinking is on by default. Control thinking depth with the effort parameter .
 Omit temperature , top_p , and top_k .
@@ -1145,10 +1152,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/mythos-5-2/overview
 @@title Claude Mythos 5.2 - Claude Platform Docs
  Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the Cyber Verification Program (opens in new tab) . It has the same specifications and pricing as Claude Fable 5.2. To request access, apply to the program that covers your use case.
@@ -1208,10 +1215,10 @@ Fast mode
 Faster output from Claude Mythos 5.2 in Messages API requests, at premium pricing.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/fable-5-1/overview
 @@title Claude Fable 5.1 - Claude Platform Docs
 Claude Fable 5.1 and Claude Mythos 5.1
@@ -1227,6 +1234,7 @@ Specifications
 Model IDs
 Claude API claude-fable-5-1
 Amazon Bedrock anthropic.claude-fable-5-1
+Amazon Bedrock (bedrock-runtime) global.anthropic.claude-fable-5-1
 Claude Models on Google Cloud (Google managed) claude-fable-5-1
 Microsoft Foundry claude-fable-5-1
 Claude Platform on AWS claude-fable-5-1
@@ -1251,7 +1259,7 @@ Availability
 Status Active (legacy)
 Released September 1, 2026
 Retirement Not sooner than September 1, 2027
-Platforms Claude API Amazon Bedrock Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
+Platforms Claude API Amazon Bedrock Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
 Resources
 Migrate to Claude Fable 5.2
 What changes when moving from Claude Fable 5.1 to Claude Fable 5.2.
@@ -1289,10 +1297,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/mythos-5-1/overview
 @@title Claude Mythos 5.1 - Claude Platform Docs
  Claude Mythos 5.1 is available only to organizations verified through Anthropic’s verification programs, such as the Cyber Verification Program (opens in new tab) . It has the same specifications and pricing as Claude Fable 5.1. To request access, apply to the program that covers your use case.
@@ -1308,6 +1316,7 @@ Specifications
 Model IDs
 Claude API claude-mythos-5-1
 Amazon Bedrock anthropic.claude-mythos-5-1
+Amazon Bedrock (bedrock-runtime) global.anthropic.claude-mythos-5-1
 Claude Models on Google Cloud (Google managed) claude-mythos-5-1
 Microsoft Foundry claude-mythos-5-1
 Claude Models on Google Cloud (Anthropic managed) claude-mythos-5-1
@@ -1331,7 +1340,7 @@ Availability
 Status Active (verification required)
 Released September 1, 2026
 Retirement Not sooner than September 1, 2027
-Platforms Claude API Amazon Bedrock Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Models on Google Cloud (Anthropic managed)
+Platforms Claude API Amazon Bedrock Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Models on Google Cloud (Anthropic managed)
 Resources
 Migrate to Claude Mythos 5.2
 What changes when moving from Claude Mythos 5.1 to Claude Mythos 5.2.
@@ -1351,10 +1360,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/fable-5/overview
 @@title Claude Fable 5 - Claude Platform Docs
 Fable versus Mythos
@@ -1370,6 +1379,7 @@ Specifications
 Model IDs
 Claude API claude-fable-5
 Amazon Bedrock anthropic.claude-fable-5
+Amazon Bedrock (bedrock-runtime) global.anthropic.claude-fable-5
 Claude Models on Google Cloud (Google managed) claude-fable-5
 Microsoft Foundry claude-fable-5
 Claude Platform on AWS claude-fable-5
@@ -1394,7 +1404,7 @@ Availability
 Status Active (legacy)
 Released June 9, 2026
 Retirement Not sooner than June 9, 2027
-Platforms Claude API Amazon Bedrock Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
+Platforms Claude API Amazon Bedrock Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
 Resources
 Migrate to Claude Fable 5.2
 What changes when moving from Claude Fable 5 to Claude Fable 5.2.
@@ -1485,10 +1495,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/opus-5/overview
 @@title Claude Opus 5 - Claude Platform Docs
 How it compares to the current lineup
@@ -1502,6 +1512,7 @@ Specifications
 Model IDs
 Claude API claude-opus-5
 Amazon Bedrock anthropic.claude-opus-5
+Amazon Bedrock (bedrock-runtime) global.anthropic.claude-opus-5
 Claude Models on Google Cloud (Google managed) claude-opus-5
 Microsoft Foundry claude-opus-5
 Claude Platform on AWS claude-opus-5
@@ -1527,7 +1538,7 @@ Availability
 Status Active (legacy)
 Released July 24, 2026
 Retirement Not sooner than July 24, 2027
-Platforms Claude API Amazon Bedrock Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
+Platforms Claude API Amazon Bedrock Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
 Good to know
 On the Message Batches API , Claude Opus 5 supports up to 300k output tokens with the output-300k-2026-03-24 beta header.
 The minimum cacheable prompt length is 512 tokens. See Prompt caching .
@@ -1557,10 +1568,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/opus-4-8/overview
 @@title Claude Opus 4.8 - Claude Platform Docs
 How it compares to the current lineup
@@ -1574,6 +1585,7 @@ Specifications
 Model IDs
 Claude API claude-opus-4-8
 Amazon Bedrock anthropic.claude-opus-4-8
+Amazon Bedrock (bedrock-runtime) global.anthropic.claude-opus-4-8
 Claude Models on Google Cloud (Google managed) claude-opus-4-8
 Microsoft Foundry claude-opus-4-8
 Claude Platform on AWS claude-opus-4-8
@@ -1599,7 +1611,7 @@ Availability
 Status Active (legacy)
 Released May 28, 2026
 Retirement Not sooner than May 28, 2027
-Platforms Claude API Amazon Bedrock Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
+Platforms Claude API Amazon Bedrock Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
 Resources
 Migrate to Claude Opus 5.5
 What changes when moving from Claude Opus 4.8 to Claude Opus 5.5.
@@ -1625,10 +1637,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/opus-4-7/overview
 @@title Claude Opus 4.7 - Claude Platform Docs
 How it compares to the current lineup
@@ -1642,6 +1654,7 @@ Specifications
 Model IDs
 Claude API claude-opus-4-7
 Amazon Bedrock anthropic.claude-opus-4-7
+Amazon Bedrock (bedrock-runtime) global.anthropic.claude-opus-4-7
 Claude Models on Google Cloud (Google managed) claude-opus-4-7
 Microsoft Foundry claude-opus-4-7
 Claude Platform on AWS claude-opus-4-7
@@ -1667,7 +1680,7 @@ Availability
 Status Active (legacy)
 Released April 16, 2026
 Retirement Not sooner than April 16, 2027
-Platforms Claude API Amazon Bedrock Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
+Platforms Claude API Amazon Bedrock Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
 Resources
 Migrate to Claude Opus 5.5
 What changes when moving from Claude Opus 4.7 to Claude Opus 5.5.
@@ -1690,10 +1703,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/opus-4-6/overview
 @@title Claude Opus 4.6 - Claude Platform Docs
 How it compares to the current lineup
@@ -1758,10 +1771,10 @@ Amazon Bedrock (bedrock-runtime)
 Claude Opus 4.6 is on the bedrock-runtime endpoint (the InvokeModel and Converse APIs), with Bedrock-style model IDs.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/opus-4-5/overview
 @@title Claude Opus 4.5 - Claude Platform Docs
 How it compares to the current lineup
@@ -1844,6 +1857,7 @@ Specifications
 Model IDs
 Claude API claude-sonnet-5
 Amazon Bedrock anthropic.claude-sonnet-5
+Amazon Bedrock (bedrock-runtime) global.anthropic.claude-sonnet-5
 Claude Models on Google Cloud (Google managed) claude-sonnet-5
 Microsoft Foundry claude-sonnet-5
 Claude Platform on AWS claude-sonnet-5
@@ -1869,7 +1883,7 @@ Availability
 Status Active (legacy)
 Released June 30, 2026
 Retirement Not sooner than June 30, 2027
-Platforms Claude API Amazon Bedrock Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
+Platforms Claude API Amazon Bedrock Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
 Good to know
 On the Message Batches API , Claude Sonnet 5 supports up to 300k output tokens with the output-300k-2026-03-24 beta header.
 Setting temperature , top_p , or top_k returns a 400 error.
@@ -1908,10 +1922,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/sonnet-4-6/overview
 @@title Claude Sonnet 4.6 - Claude Platform Docs
 How it compares to the current lineup
@@ -1976,79 +1990,10 @@ Amazon Bedrock (bedrock-runtime)
 Claude Sonnet 4.6 is on the bedrock-runtime endpoint (the InvokeModel and Converse APIs), with Bedrock-style model IDs.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
-@@url https://platform.claude.com/docs/en/models/sonnet-4-5/overview
-@@title Claude Sonnet 4.5 - Claude Platform Docs
-How it compares to the current lineup
-Model Context  Max output  Price / MTok  Thinking  Default effort  Knowledge cutoff 
-Claude Fable 5.2 1M 128K $8 / $40 Adaptive (always on) high Jun 2026
-Claude Opus 5.5 1M 128K $4 / $20 Adaptive (always on) medium Jun 2026
-Claude Sonnet 5.5 1M 128K $2 / $10 Adaptive high Jun 2026
-Claude Sonnet 4.5 This model 200K 64K $3 / $15 Extended — Jan 2025
-Claude Haiku 5.5 1M 128K From $0.10 / $0.50 Adaptive medium Jun 2026
-Specifications
-Model IDs
-Claude API claude-sonnet-4-5-20250929
-Claude API alias claude-sonnet-4-5
-Amazon Bedrock (bedrock-runtime) global.anthropic.claude-sonnet-4-5-20250929-v1:0
-Claude Models on Google Cloud (Google managed) claude-sonnet-4-5@20250929
-Microsoft Foundry claude-sonnet-4-5
-Claude Platform on AWS claude-sonnet-4-5
-Claude Models on Google Cloud (Anthropic managed) claude-sonnet-4-5-20250929
-Pricing
-Input $3 / MTok
-Output $15 / MTok
-5m cache write $3.75 / MTok
-1h cache write $6 / MTok
-Cache read $0.30 / MTok
-Batch API 50% discount on input and output
-Full price list
-Capabilities
-Context window 200K tokens
-Max output 64K tokens
-Thinking Extended
-Default effort Not supported
-Input → output Text and images → text
-Reliable knowledge cutoff Jan 2025
-Training data cutoff Jul 2025
-Availability
-Status Deprecated
-Released September 29, 2025
-Deprecated September 30, 2026
-Retires November 30, 2026
-Platforms Claude API Amazon Bedrock (bedrock-runtime) Claude Models on Google Cloud (Google managed) Microsoft Foundry Claude Platform on AWS Claude Models on Google Cloud (Anthropic managed)
-Resources
-Migrate to Claude Sonnet 5.5
-What changes when moving from Claude Sonnet 4.5 and earlier Sonnet models to Claude Sonnet 5.5.
-
-Claude Sonnet 5.5
-The current Sonnet model: overview, specs, and resources.
-Reference
-
-System prompt
-The system prompt Claude Sonnet 4.5 uses on claude.ai and the Claude apps.
-
-System card 
-Safety evaluations and deployment decisions for Claude Sonnet 4.5.
-Pricing
-Full price list, including batch discounts and prompt caching rates.
-Model IDs and versioning
-How model IDs, aliases, and pinned snapshots work.
-
-Model deprecations
-Lifecycle status and retirement commitments for every Claude model.
-
-Amazon Bedrock (bedrock-runtime)
-Claude Sonnet 4.5 is on the bedrock-runtime endpoint (the InvokeModel and Converse APIs), with Bedrock-style model IDs.
-Was this page helpful?
- 
  Console
-Cookie settings
-We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
-Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
 @@url https://platform.claude.com/docs/en/models/haiku-4-5/overview
 @@title Claude Haiku 4.5 - Claude Platform Docs
 How it compares to the current lineup
@@ -2121,7 +2066,7 @@ Amazon Bedrock (bedrock-runtime)
 Claude Haiku 4.5 is also on the bedrock-runtime endpoint (the InvokeModel and Converse APIs), with Bedrock-style model IDs.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
