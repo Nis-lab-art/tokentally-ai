@@ -1,12 +1,10 @@
 #!/bin/sh
-# builds the upload files: source as .java and .txt (by member and side by side)
+# builds the upload files from the core module only: source as .java and .txt (by member and side by side)
 # the report, slides and algorithm map are Google files, linked from the README
 cd "$(dirname "$0")/.."
 python3 - <<'PY'
 import glob, os, re, shutil
-files = sorted(f for m in ('core', 'cli', 'api') for f in glob.glob(m + '/src/**/*.java', recursive=True))
-web = sorted(glob.glob('api/src/main/resources/static/**/*.*', recursive=True))
-web = [f for f in web if not f.endswith('tailwind.js')] + ['api/src/main/resources/application.properties']
+files = sorted(f for m in ('core',) for f in glob.glob(m + '/src/**/*.java', recursive=True))
 for d in ('source_java', 'source_txt', 'presentation_code'):
     shutil.rmtree('submission/' + d, ignore_errors=True)
 def owners(f):
@@ -16,8 +14,8 @@ def folder(names):
         return 'shared_by_all_five'
     return '_and_'.join(n.replace(' ', '_') for n in names)
 by = {}
-for f in files + web:
-    names = owners(f) if f.endswith(('.java', '.js')) else ['Abhinav Pandey', 'Nishan Giri']
+for f in files:
+    names = owners(f)
     by.setdefault(folder(names), []).append(f)
 for group, fs in by.items():
     for f in fs:
