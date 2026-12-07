@@ -138,7 +138,7 @@ Windows: `run.bat check | cli | web | crawl`. Every module runs from its own fol
 - Keep it simple. This is a course project that teammates must be able to read and explain in a demo.
 
 ### 10. Out of scope
-- Ignore the `submission/` folder completely: do not read it, edit it, or refer to it.
+- `submission/` only holds copies of the java files for upload, made by `submission/build.sh` from the `@author` lines. Do not hand-edit it; rebuild it when the user asks.
 - Do not edit `docs/report/`, `docs/slides/` or `docs/proposal-group-10.pdf` unless asked.
 - Update `README.md` when structure, commands or ownership change.
 
