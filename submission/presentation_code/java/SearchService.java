@@ -74,7 +74,8 @@ public class SearchService {
         r.timesSearched = searches.record(r.query);
 
         for (String w : Tokenizer.words(r.query)) {
-            if (!spell.isKnown(w)) {
+            // numbers are not indexed, so they are not spell checked
+            if (Tokenizer.hasLetter(w) && !spell.isKnown(w)) {
                 r.unknownWords.add(w);
                 r.suggestions.put(w, spell.suggest(w, 5));
             }

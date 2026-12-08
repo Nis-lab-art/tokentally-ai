@@ -71,7 +71,7 @@ public class SearchController {
     private static boolean allKnown(SpellChecker spell, String query) {
         ArrayList<String> words = Tokenizer.words(query);
         for (String word : words) {
-            if (!spell.isKnown(word)) {
+            if (Tokenizer.hasLetter(word) && !spell.isKnown(word)) {
                 return false;
             }
         }
