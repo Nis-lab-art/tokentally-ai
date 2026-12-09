@@ -10,7 +10,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -95,6 +95,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -253,10 +254,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -305,6 +311,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -343,21 +350,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -568,6 +570,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -643,7 +646,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -765,6 +768,7 @@ gpt-6.2-astra $48.00 $240.00 $2.40 $60.00 $120.00
 gpt-6.2-sol $12.00 $60.00 $0.60 $15.00 $30.00
 For GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for eligible background requests are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.
 Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026. FedRAMP endpoints are also charged a 10% uplift. Priority processing was renamed Fast mode on July 30, 2026.
+Requests processed with Private Inference incur a 40% uplift on the model’s standard token rates. For access, contact your OpenAI account team.
 Multimodal models
 Prices per 1M tokens unless noted.
 Images
@@ -904,7 +908,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -989,6 +993,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -1147,10 +1152,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -1199,6 +1209,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -1237,21 +1248,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -1462,6 +1468,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -1537,7 +1544,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -1744,7 +1751,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -1829,6 +1836,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -1987,10 +1995,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -2039,6 +2052,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -2077,21 +2091,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -2302,6 +2311,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -2377,7 +2387,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -2574,7 +2584,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -2659,6 +2669,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -2817,10 +2828,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -2869,6 +2885,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -2907,21 +2924,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -3132,6 +3144,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -3207,7 +3220,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -3404,7 +3417,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -3489,6 +3502,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -3647,10 +3661,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -3699,6 +3718,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -3737,21 +3757,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -3962,6 +3977,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -4037,7 +4053,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -4250,7 +4266,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -4335,6 +4351,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -4493,10 +4510,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -4545,6 +4567,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -4583,21 +4606,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -4808,6 +4826,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -4883,7 +4902,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -5099,7 +5118,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -5184,6 +5203,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -5342,10 +5362,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -5394,6 +5419,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -5432,21 +5458,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -5657,6 +5678,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -5732,7 +5754,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -5814,6 +5836,7 @@ Set up your organization and project before sending your first request.
 1,050,000 context window
 128,000 max output tokens
 Reasoning token support
+PSP required for ZDR
 Pricing
 Pricing is based on the number of tokens used, or other metrics based on the model type. For tool-specific models, like search and computer use, there’s a fee per tool call. See details in the pricing page .
 Text tokens
@@ -5829,6 +5852,7 @@ $100.00
 The table shows Standard prices for requests with up to 272K input tokens.
 For requests with more than 272K input tokens, Standard prices per 1M tokens are $40 for input, $4 for cached input, and $150 for output.
 Short-context cache writes cost $25 per 1M tokens for 30 minutes or $50 per 1M tokens for 12 hours.
+For requests with more than 272K input tokens, cache writes cost $50 per 1M tokens for 30 minutes or $100 per 1M tokens for 12 hours.
 Modalities
 Text
 Input and output
@@ -5930,7 +5954,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -6015,6 +6039,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -6173,10 +6198,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -6225,6 +6255,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -6263,21 +6294,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -6488,6 +6514,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -6563,7 +6590,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -6775,7 +6802,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -6860,6 +6887,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -7018,10 +7046,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -7070,6 +7103,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -7108,21 +7142,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -7333,6 +7362,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -7408,7 +7438,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -7569,7 +7599,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -7654,6 +7684,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -7812,10 +7843,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -7864,6 +7900,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -7902,21 +7939,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -8127,6 +8159,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -8202,7 +8235,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -8363,7 +8396,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -8448,6 +8481,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -8606,10 +8640,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -8658,6 +8697,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -8696,21 +8736,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -8921,6 +8956,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -8996,7 +9032,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -9180,7 +9216,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -9265,6 +9301,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -9423,10 +9460,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -9475,6 +9517,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -9513,21 +9556,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -9738,6 +9776,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -9813,7 +9852,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -9997,7 +10036,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -10082,6 +10121,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -10240,10 +10280,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -10292,6 +10337,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -10330,21 +10376,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -10555,6 +10596,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -10630,7 +10672,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -10795,7 +10837,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -10880,6 +10922,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -11038,10 +11081,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -11090,6 +11138,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -11128,21 +11177,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -11353,6 +11397,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -11428,7 +11473,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -11623,7 +11668,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -11708,6 +11753,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -11866,10 +11912,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -11918,6 +11969,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -11956,21 +12008,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -12181,6 +12228,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -12256,7 +12304,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -12450,7 +12498,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -12535,6 +12583,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -12693,10 +12742,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -12745,6 +12799,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -12783,21 +12838,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -13008,6 +13058,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -13083,7 +13134,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -13251,7 +13302,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -13336,6 +13387,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -13494,10 +13546,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -13546,6 +13603,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -13584,21 +13642,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -13809,6 +13862,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -13884,7 +13938,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -14048,7 +14102,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -14133,6 +14187,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -14291,10 +14346,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -14343,6 +14403,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -14381,21 +14442,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -14606,6 +14662,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -14681,7 +14738,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
@@ -14845,7 +14902,7 @@ Primary navigation
 Search docs
 Suggested
 responses create reasoning_effort realtime prompt caching
-Overview Models Agents Tools Audio & voice Production API reference
+Overview Models Agents Tools Audio & voice Production Training API reference
 Docs Models
 Home
 Get started
@@ -14930,6 +14987,7 @@ Configuring Agents
 Sessions
 Run and continue sessions
 Events and items
+Memory and history
 Manage sessions
 Scheduled automations
 Automatic review
@@ -15088,10 +15146,15 @@ SPIFFE
 Idira
 IP egress ranges
 Operations
+Health alerts
 Rate limits
 Spend limits
 Admin APIs
 Error codes
+Home
+Training
+Agents API
+GPT-Live
 Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs
 Use cases
 Docs Overview
@@ -15140,6 +15203,7 @@ Quickstart
 Request a client ID
 Identity
 On your website
+In your iOS or Android app
 In your ChatGPT plugin
 Account security notification
 ChatGPT plan usage
@@ -15178,21 +15242,16 @@ Campaign Management
 Bidding & Budgets
 Targeting
 Product Feeds
+Upload creative assets
 Hotel Feeds (limited beta)
 Conversion Tracking
 Reporting
+Insights queries
 Troubleshooting
 Account Management
 API Reference
+Introduction
 Authentication
-Ad Account
-Audit Logs
-Campaigns
-Ad Groups
-Ads
-Insights
-Files
-Conversion Setup
 Home
 Get started
 Trigger workspace agent runs
@@ -15403,6 +15462,7 @@ Codex security cookbook
 Remote connections
 Workspace model availability
 Advanced deployment
+Overview
 Amazon Bedrock
 Google Cloud
 GovCloud deployment
@@ -15478,7 +15538,7 @@ Events
 Blog
 Company blog
 Developer blog
-Showcase Blog Cookbook Learn Community
+Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
