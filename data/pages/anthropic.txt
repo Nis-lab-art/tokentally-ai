@@ -489,7 +489,7 @@ The data residency multiplier also applies: when an agent’s model.inference_ge
 The following Messages API modifiers do not apply to Claude Managed Agents sessions:
 Modifier Why it doesn’t apply
 Batch API discount Sessions are stateful and interactive. There is no batch mode.
-Cloud platform pricing Not available on partner-operated cloud platforms , except Amazon Bedrock. There, AWS bills sessions, and the Claude Managed Agents rates on this page don’t apply .
+Cloud platform pricing Not available on partner-operated cloud platforms, except Amazon Bedrock. There, AWS bills sessions, and the Claude Managed Agents rates on this page don’t apply.
 Session runtime
 SKU Rate Metering
 Session runtime $0.08 USD per session-hour running status duration
@@ -544,13 +544,13 @@ How is token usage calculated?
 Tokens are pieces of text that models process. How many tokens the same text produces depends on the model’s tokenizer, the language, and the type of content. Claude 4.7 and later models and Claude Mythos Preview ( claude-mythos-preview ) use a newer tokenizer that produces approximately 30 percent more tokens for the same text than earlier models. To see how many tokens a request uses on a specific model, count it with Token counting and that model’s ID.
 Are there free tiers or trials?
 The Claude API has no free tier or self-serve trial, and new accounts don’t include free credits. To get started, do one of the following:
-Buy credits on the Billing page ( platform.claude.com/settings/billing ) in the Claude Console. The minimum purchase is $5 USD.
+Buy credits on the Billing page ( platform.claude.com/spending/billing ) in the Claude Console. The minimum purchase is $5 USD.
 If you have a Claude Max, Ultra, or Team plan, claim the monthly API credits it includes. See API credits for Max, Ultra, and Team plans .
 If you’re evaluating the Claude API for enterprise use, contact sales about a trial.
 How do discounts stack?
 Batch API and prompt caching discounts can be combined. For example, using both features together provides significant cost savings compared to standard API calls. See prompt caching pricing for how the multipliers interact.
 What payment methods are accepted?
-Major credit cards are accepted for standard accounts. To buy credits or manage your payment methods, go to the Billing page ( platform.claude.com/settings/billing ) in the Claude Console. Enterprise customers can arrange invoicing and other payment methods.
+Major credit cards are accepted for standard accounts. To buy credits or manage your payment methods, go to the Billing page ( platform.claude.com/spending/billing ) in the Claude Console. Enterprise customers can arrange invoicing and other payment methods.
 For additional questions about pricing, contact support@anthropic.com .
 Was this page helpful?
  
@@ -714,8 +714,8 @@ Output quality: When migrating from a previous model generation, you might notic
 Get started with Claude
 Whether you’re a developer looking to integrate Claude into your applications or a user wanting to experience the power of AI firsthand, the following resources can help.
 
-Intro to Claude
-Explore Claude’s capabilities and development flow.
+Start building with Claude
+Choose a model, pick how you build, and install an SDK.
 
 Quickstart
 Learn how to make your first API call in minutes.
@@ -733,15 +733,15 @@ Looking to chat with Claude? Visit claude.ai . If you have questions, contact th
 Was this page helpful?
  
 List Models
- GET /v1/models
+ GET / v1/ models
 List available models.
-Query parameters after_id before_id lifecycle limit 
+Query parameters after_id before_id lifecycle[] limit 
 after_id : optional string
 ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.
 before_id : optional string
 ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.
 
-lifecycle : optional array of "active" or "deprecated" or "retired"
+"lifecycle[]" : optional array of "active" or "deprecated" or "retired"
 Filter the list to models in any of the given lifecycle stages ( active , deprecated , or retired ). Up to 3 values. When omitted, the list contains the active and deprecated models; retired models appear only when retired is requested explicitly.
 maxItems 3
 One of the following:
@@ -1433,10 +1433,10 @@ Model deprecations
 Lifecycle status and retirement commitments for every Claude model.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/mythos-5/overview
 @@title Claude Mythos 5 - Claude Platform Docs
  Claude Mythos 5 is available only to organizations verified through Anthropic’s verification programs, such as the Cyber Verification Program (opens in new tab) . It has the same specifications and pricing as Claude Fable 5. To request access, apply to the program that covers your use case.
@@ -1840,10 +1840,10 @@ Amazon Bedrock (bedrock-runtime)
 Claude Opus 4.5 is on the bedrock-runtime endpoint (the InvokeModel and Converse APIs), with Bedrock-style model IDs.
 Was this page helpful?
  
- Console
 Cookie settings
 We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy here (opens in new tab) .
 Customize Customize cookie settings Reject Reject all cookies Accept Accept all cookies
+ Console
 @@url https://platform.claude.com/docs/en/models/sonnet-5/overview
 @@title Claude Sonnet 5 - Claude Platform Docs
 How it compares to the current lineup

@@ -4,6 +4,7 @@
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini Developer API pricing
 Start building free of charge with generous limits, then scale up with prepaid
 and pay-as-you-go pricing for your production-ready applications. To compare reasoning depth, speed, and cost trade-offs across models, see [Choosing a model](/docs/choosing-a-model).
@@ -1907,6 +1908,91 @@ query performed.
 {% sup %}**{% /sup %} Can be tested in Google AI Studio.
 {% /tab %}
 {% /tabs %}
+## Gemini Nano Banana 3 🍌 {% id="gemini-nano-banana-3" %}
+{% two-column-layout %}
+{% left-column class="center-vertically" %}
+*[`gemini-nano-banana-3`](/docs/models/gemini-nano-banana-3)*
+{% /left-column %}
+{% right-column class="center-vertically right-align" %}
+{% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3" variant="ais" %}
+Try it in Google AI Studio
+{% /button %}
+{% /right-column %}
+{% /two-column-layout %}
+{% hr /%}
+An image generation and conversational editing model featuring native alpha
+transparency, layer decomposition, object segmentation, search-grounded
+generation, and configurable thinking across 1K, 2K, 4K, and 8K resolutions.
+{% tabs %}
+{% tab title="Standard" %}
+{% table %}
+* Feature
+* Free Tier
+* Paid Tier, per 1M tokens in USD
+---
+* Input price
+* Not available
+* $1.50 (text/image/video)
+---
+* Output price
+* Not available
+* $7.50 (text and thinking)
+$30.00 (images)
+Equivalent to $0.0336 per 1K image{% sup /%},
+$0.0504 per 2K image{% sup /%},
+$0.113 per 4K image{% sup /%},
+and $0.3402 per 8K image{% sup /%}.
+---
+* Grounding with Google Web and Image Search{% sup %}**{% /sup %}
+* Not available
+* 5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+---
+* Used to improve our products
+* [Yes](/docs/terms)
+* [No](/docs/terms)
+{% /table %}
+{% /tab %}
+{% tab title="Batch" %}
+{% table %}
+* Feature
+* Free Tier
+* Paid Tier, per 1M tokens in USD
+---
+* Input price
+* Not available
+* $0.75 (text/image/video)
+---
+* Output price
+* Not available
+* $3.75 (text and thinking)
+$15.00 (images)
+Equivalent to $0.0168 per 1K image{% sup /%},
+$0.0252 per 2K image{% sup /%},
+$0.0567 per 4K image{% sup /%},
+and $0.1701 per 8K image{% sup /%}.
+---
+* Used to improve our products
+* [Yes](/docs/terms)
+* [No](/docs/terms)
+{% /table %}
+{% /tab %}
+{% /tabs %}
+{% sup %}*{% /sup %} Image output is priced at $30 per 1,000,000 tokens
+(Standard) and $15 per 1,000,000 tokens (Batch). Output images at 1K
+(1024x1024px) consume 1,120 tokens ($0.0336 per image for Standard, $0.0168 for
+Batch). Output images at 2K (2048x2048px) consume 1,680 tokens ($0.0504 per
+image for Standard, $0.0252 for Batch). Output images at 4K (4096x4096px)
+consume 3,780 tokens ($0.113 per image for Standard, $0.0567 for Batch). Output
+images at 8K (8192x8192px) consume 11,340 tokens ($0.3402 per image for
+Standard, $0.1701 for Batch). Layered SVG outputs (`svg_layering` /
+`SVG_LAYERING`) share the standard text ($7.50 / 1M Standard, $3.75 / 1M Batch)
+and image ($30.00 / 1M Standard, $15.00 / 1M Batch) output token rates rather
+than a separate pricing tier.
+{% sup %}**{% /sup %} A customer-submitted request to Gemini may result in one
+or more queries to Google Search. You will be charged for each individual search
+query performed. Retrieved context (text or images) provided by Grounding with
+Google Search is not charged as input tokens.
 ## Gemini Nano Banana 2.1 🍌 {% id="gemini-nano-banana-2.1" %}
 {% two-column-layout %}
 {% left-column class="center-vertically" %}
@@ -3483,9 +3569,16 @@ which provides a default quota of 1,000,000 search queries per day.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 4 Carbon
 Gemini 4 Carbon (`gemini-4-carbon`) is our most capable reasoning model, built for complex software engineering, mathematical and scientific problem solving, high factual accuracy, autonomous multi-step agents, and long decode up to 1M tokens.
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon" variant="ais" %}Try in Google AI Studio{% /button %}
+{% callout type="info" %}
+Use your coding agent to migrate to Gemini 4 Carbon:
+```prompt
+Migrate this project to gemini-4-carbon using https://aistudio.google.com/docs/models/gemini-4-carbon.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+```
+{% /callout %}
 ## Documentation {% id="documentation" %}
 Visit the [What's new in Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) page
 for full coverage of features, API changes, and migration guidance, or read [Choosing a model](/docs/choosing-a-model) to compare Carbon against Neon, Hydrogen, and Flash-Lite.
@@ -3502,7 +3595,7 @@ for full coverage of features, API changes, and migration guidance, or read [Cho
 * {% section class="model-property" %}
 {% icon name="save" /%}Supported data types
 {% /section %}
-* **Inputs** Text, Image, Video, Audio, and PDF
+* **Inputs** Text, Image, Video, Audio, and [Documents](/docs/document-processing) (PDF, Office, OpenDocument)
 **Output** Text
 ---
 * {% section class="model-property" %}
@@ -3751,9 +3844,16 @@ query performed.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 4 Neon
 Gemini 4 Neon (`gemini-4-neon`) brings frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, featuring a unified 1M-token context window and long decode up to 1M tokens.
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon" variant="ais" %}Try in Google AI Studio{% /button %}
+{% callout type="info" %}
+Use your coding agent to migrate to Gemini 4 Neon:
+```prompt
+Migrate this project to gemini-4-neon using https://aistudio.google.com/docs/models/gemini-4-neon.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+```
+{% /callout %}
 ## Documentation {% id="documentation" %}
 Visit the [What's new in Gemini 4 Neon](/docs/whats-new-gemini-4-neon) page
 for full coverage of features, pricing, and migration guidance, or read [Choosing a model](/docs/choosing-a-model) to compare Neon against Carbon, Hydrogen, and Flash-Lite.
@@ -3770,7 +3870,7 @@ for full coverage of features, pricing, and migration guidance, or read [Choosin
 * {% section class="model-property" %}
 {% icon name="save" /%}Supported data types
 {% /section %}
-* **Inputs** Text, Image, Video, Audio, and PDF
+* **Inputs** Text, Image, Video, Audio, and [Documents](/docs/document-processing) (PDF, Office, OpenDocument)
 **Output** Text
 ---
 * {% section class="model-property" %}
@@ -4019,9 +4119,16 @@ query performed.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 4 Hydrogen
 Gemini 4 Hydrogen (`gemini-4-hydrogen`) brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a unified 1M-token context window and long decode up to 1M tokens.
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen" variant="ais" %}Try in Google AI Studio{% /button %}
+{% callout type="info" %}
+Use your coding agent to migrate to Gemini 4 Hydrogen:
+```prompt
+Migrate this project to gemini-4-hydrogen using https://aistudio.google.com/docs/models/gemini-4-hydrogen.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+```
+{% /callout %}
 ## Documentation {% id="documentation" %}
 Visit the [What's new in Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) page
 for full coverage of features, API changes from Gemini 3.8 Flash, and migration guidance, or read [Choosing a model](/docs/choosing-a-model) to compare Hydrogen against Carbon, Neon, and Flash-Lite.
@@ -4038,7 +4145,7 @@ for full coverage of features, API changes from Gemini 3.8 Flash, and migration 
 * {% section class="model-property" %}
 {% icon name="save" /%}Supported data types
 {% /section %}
-* **Inputs** Text, Image, Video, Audio, and PDF
+* **Inputs** Text, Image, Video, Audio, and [Documents](/docs/document-processing) (PDF, Office, OpenDocument)
 **Output** Text
 ---
 * {% section class="model-property" %}
@@ -4318,6 +4425,7 @@ Implicit caching only (explicit caching is not supported).
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 4 Live
 Gemini 4 Live (`gemini-4-live`) is a unified real-time audio model on the
 [Gemini Live API](/docs/live-api). It runs fast voice conversations by default
@@ -4520,6 +4628,7 @@ For a full comparison across Live API models, see
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 4 Live Translate
 Gemini 4 Live Translate (`gemini-4-live-translate`) is a real-time
 speech-to-speech translation model on the [Gemini Live API](/docs/live-api). It
@@ -4695,6 +4804,7 @@ Voices created via the Voices API are not supported. See
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 4 Argon
 {% callout type="caution" %}
 Gemini 4 Argon (`gemini-4-argon`) is
@@ -4728,7 +4838,7 @@ Visit [What's new in Gemini 4 Argon](/docs/whats-new-gemini-4-argon) for referen
 * {% section class="model-property" %}
 {% icon name="save" /%}Supported data types
 {% /section %}
-* **Inputs** Text, Image, Video, Audio, and PDF
+* **Inputs** Text, Image, Video, Audio, and [Documents](/docs/document-processing) (PDF, Office, OpenDocument)
 **Output** Text
 ---
 * {% section class="model-property" %}
@@ -5008,9 +5118,16 @@ Implicit caching only (explicit caching is not supported).
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 3.8 Flash
 Gemini 3.8 Flash is our most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows—all with the speed and cost efficiency of Flash.
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash" variant="ais" %}Try in Google AI Studio{% /button %}
+{% callout type="info" %}
+Use your coding agent to migrate to Gemini 3.8 Flash:
+```prompt
+Migrate this project to gemini-3.8-flash using https://aistudio.google.com/docs/models/gemini-3.8-flash.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+```
+{% /callout %}
 ## Documentation {% id="documentation" %}
 Visit the
 [What's new in Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
@@ -5284,6 +5401,7 @@ query performed.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 3.6 Flash
 {% callout type="note" %}
 Gemini 3.6 Flash (`gemini-3.6-flash`) is a previous-generation Flash model that
@@ -5587,6 +5705,7 @@ query performed.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 3.5 Transcribe
 Gemini 3.5 Transcribe is a speech-to-text model based on Gemini's audio understanding capabilities. It provides low-latency, accurate transcription with utterance-based language detection, speaker diarization, word-level timestamps, Smart transcription (including voice editing), and custom vocabulary speech biasing.
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.5-transcribe" variant="ais" %}
@@ -5825,6 +5944,7 @@ The following languages and BCP-47 language codes are supported for Gemini 3.5 T
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 3.5 Flash-Lite
 Gemini 3.5 Flash-Lite is a low-latency, cost-effective multimodal model
 optimized for high-throughput, low-cost execution for subagent tasks and document parsing. The model supports text, image,
@@ -6116,6 +6236,7 @@ query performed.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Genie 4
 Genie 4 (`genie-4`) is a real-time interactive world generation model on
 the [Interactions API](/docs/interactions-overview). Seed a world from a text
@@ -6293,6 +6414,7 @@ Flex inference, or Priority inference.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini Omni Flash
 Gemini Omni Flash is a high-performance model for fast, conversational video
 generation and editing. It excels at turning text and images into video,
@@ -6300,6 +6422,12 @@ lets you refine and edit generated videos through natural language
 conversations using the Interactions API, and supports video extension,
 up to 4K output resolution, and advanced interpolation.
 {% button href="https://aistudio.google.com?model=gemini-omni-1.2-flash" variant="ais" %}Try in Google AI Studio{% /button %}
+{% callout type="info" %}
+Use your coding agent to migrate to Gemini Omni 1.2 Flash:
+```prompt
+Migrate this project's video generation code to gemini-omni-1.2-flash using https://aistudio.google.com/docs/models/gemini-omni-flash.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-omni-flash-api/SKILL.md. Ask me to confirm which files or directories to edit first.
+```
+{% /callout %}
 ## Documentation {% id="documentation" %}
 Visit the [Gemini Omni Flash](/docs/omni)
 page for full coverage of features and capabilities.
@@ -6452,6 +6580,7 @@ pricing, this equates to an effective price of approximately $0.10 per second.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 3.8 Live
 {% callout type="note" %}
 [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) is now available
@@ -6468,6 +6597,12 @@ For complex agentic tasks requiring multi-step reasoning and configurable
 thinking budgets, see
 [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking).
 {% button href="https://aistudio.google.com/live?model=gemini-3.8-live" variant="ais" %} Try in Google AI Studio {% /button %}
+{% callout type="info" %}
+Use your coding agent to migrate to Gemini 3.8 Live:
+```prompt
+Migrate this project's Live API code to gemini-3.8-live using https://aistudio.google.com/docs/models/gemini-3.8-live.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-live-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+```
+{% /callout %}
 ## Documentation {% id="documentation" %}
 Visit the [Live API](/docs/live-api) guide for full coverage of features,
 streaming configurations, and tool integrations.
@@ -6647,9 +6782,14 @@ are migrating code that disables it.
 * **Affective dialogue**: Affective dialogue is removed from the API. Remove
 any `enable_affective_dialog` configurations from your setup.
 * **Turn coverage**: Defaults to
-[`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live#RealtimeInputConfig.TurnCoverage).
+[`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live#RealtimeInputConfig).
 Video frames are sent to the model by default, so send frames only when
 needed to manage context and cost.
+* **Voice language and regional accents**: Set `speech_config.language_code`
+(for example, `en-GB` or `en-AU`) to preserve non-US English accents.
+Without it, voice conditioning defaults to US English. Omitting a voice uses
+the default voice (Zephyr) with your chosen locale. See
+[Change voice and language](/docs/live-api/capabilities#change-voice-and-language).
 * **Response modalities**: Audio is the only supported response modality
 (`response_modalities=["AUDIO"]`). Enable `output_audio_transcription` if
 your application requires a text transcript. See
@@ -6663,6 +6803,7 @@ capabilities guide.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 3.8 Live Extended Thinking
 {% callout type="note" %}
 [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) is now available,
@@ -6863,6 +7004,11 @@ context updates) with explicit roles (`user` or `model`). Setting
 returns an error.
 * **Affective dialogue**: Removed from the API. Remove any
 `enable_affective_dialog` configurations from your setup.
+* **Voice language and regional accents**: Set `speech_config.language_code`
+(for example, `en-GB` or `en-AU`) to preserve non-US English accents.
+Without it, voice conditioning defaults to US English. Omitting a voice uses
+the default voice (Zephyr) with your chosen locale. See
+[Change voice and language](/docs/live-api/capabilities#change-voice-and-language).
 For a feature comparison across all Live API models, see the
 [Model comparison](/docs/live-api/capabilities#model-comparison) table in the
 capabilities guide.
@@ -6872,6 +7018,7 @@ capabilities guide.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 3.1 Flash live preview
 Gemini 3.1 Flash Live Preview is our legacy preview audio-to-audio model for
 real-time dialogue and voice-first AI applications.
@@ -7059,12 +7206,12 @@ You can also use
 to stream realtime text, audio, or video chunks. See
 [Incremental content updates](/docs/live-api/capabilities#incremental-updates).
 - **Turn coverage**: Defaults to
-[`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live#RealtimeInputConfig.TurnCoverage) instead
-of `TURN_INCLUDES_ONLY_ACTIVITY`. The model's turn now includes detected
-audio activity and all video frames. If your application currently sends a
-constant stream of video frames, you may want to update your application to
-only send video frames when there is audio activity to avoid incurring
-additional costs.
+[`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live#RealtimeInputConfig)
+instead of `TURN_INCLUDES_ONLY_ACTIVITY`. The model's turn now includes
+detected audio activity and all video frames. If your application currently
+sends a constant stream of video frames, you may want to update your
+application to only send video frames when there is audio activity to avoid
+incurring additional costs.
 - **Async function calling**: Not yet supported. Function calling is
 synchronous only. The model will not start responding until you've sent
 the tool response. See
@@ -7083,6 +7230,7 @@ guide.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 3.5 Live translate
 {% callout type="note" %}
 [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate)
@@ -7249,6 +7397,7 @@ an effective price of approximately $0.0368 per minute.
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 3.1 Flash-Lite
 Gemini 3.1 Flash-Lite is a low-latency, cost-effective multimodal model
 optimized for high-frequency, lightweight tasks. The model supports text, image,
@@ -7684,6 +7833,7 @@ print(interaction.output_text)
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 # Gemini 3.1 Pro preview
 Built to refine the performance and reliability of the Gemini 3 Pro series,
 Gemini 3.1 Pro Preview provides better thinking, improved token
@@ -7990,36 +8140,49 @@ query performed.
 {% sup %}**{% /sup %} Can be tested in Google AI Studio.
 {% /tab %}
 {% /tabs %}
-@@url https://aistudio.google.com/docs/models/gemini-nano-banana-2.1
-@@title Gemini Nano Banana 2.1 - Gemini API | Google AI Studio
+@@url https://aistudio.google.com/docs/models/gemini-nano-banana-3
+@@title Gemini Nano Banana 3 - Gemini API | Google AI Studio
 > ## AI Agent Context
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
-# Gemini Nano Banana 2.1
-**Gemini Nano Banana 2.1** (`gemini-nano-banana-2.1`) is the latest
-high-efficiency image generation and conversational editing model. An update
-to Nano Banana 2
-([Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image)), it maintains
-Flash-level speed and cost efficiency while delivering significant
-improvements in visual quality, prompt adherence, multi-turn character
-consistency, and text rendering. It serves as the more efficient counterpart to
-[Gemini 3 Pro Image](/docs/models/gemini-3-pro-image) (Nano Banana Pro).
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
+# Gemini Nano Banana 3
+Gemini Nano Banana 3 (`gemini-nano-banana-3`) is Google's image generation and
+editing model with native alpha transparency, layer decomposition, and object
+segmentation. The model supports `1K`, `2K`, `4K`, and `8K` output on the
+[Interactions API](/docs/interactions-overview) and the `generateContent` API.
 **Key updates:**
-* Improved visual quality and realism across `1K`, `2K`, and `4K` output
-resolutions (default `1K`)
-* Fixed tiling artifacts on wide and panoramic aspect ratios (`1:4`, `4:1`,
-`1:8`, `8:1`) at `2K` and `4K` resolutions
-* Enhanced text rendering and infographic layout accuracy
-* Multi-image fusion supporting up to 14 reference images (character consistency
-for up to 4 characters and object fidelity for up to 10 objects)
+* Native alpha transparency for RGBA PNG generation and alpha-preserving edits
+with the `response_format.background` field (`"auto"`, `"opaque"`, or
+`"transparent"`) in the Interactions API or the `imageConfig.background` field
+in the `generateContent` API
+* Layer decomposition that splits an image into 3 to 6 full-canvas raster
+layers in one request
+* Object segmentation for single-object, multi-object, and visual-markup
+cutouts onto transparent backgrounds
+* Promptable dense visual perception for pixel-aligned RGB maps, including
+dense instance segmentation, steerable monocular metric depth, and
+camera-space 3D surface normals
+* Direct upsampling to `2K`, `4K`, or `8K` while preserving composition and
+aspect ratio with `generation_config.image_config.task: "upscale"` in the
+Interactions API or `imageConfig.task: "UPSCALE"` in the `generateContent` API
+* Layered SVG generation returning self-contained editable `image/svg+xml`
+(with live `<text>` and `<g>` groups) plus a flattened PNG preview with
+`generation_config.image_config.task: "svg_layering"` in the Interactions API
+or `imageConfig.task: "SVG_LAYERING"` in the `generateContent` API
+* Hard mask-based editing that preserves unmasked pixels using binary PNG masks
+with `ImageMetadata` (`reference_type: "base_image"` and `"mask"` in the
+Interactions API, or `Part.image_metadata.reference_type: "BASE_IMAGE"` and
+`"MASK"` in the `generateContent` API)
+* `1K` (default), `2K`, `4K`, and `8K` output resolutions
 * Grounding with Google Web and Image Search
 * Configurable Thinking levels (`minimal`, `medium` default, and `high`)
-{% button href="https://aistudio.google.com?model=gemini-nano-banana-2.1" variant="ais" %}Try in Google AI Studio{% /button %}
+{% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3" variant="ais" %}Try in Google AI Studio{% /button %}
 ## Documentation {% id="documentation" %}
 Visit the [Image generation](/docs/image-generation) page for full
 coverage of features and capabilities.
-## gemini-nano-banana-2.1 {% id="gemini-nano-banana-2-1" %}
+## gemini-nano-banana-3 {% id="gemini-nano-banana-3" %}
 {% table variant="model" %}
 * Property
 * Description
@@ -8027,19 +8190,19 @@ coverage of features and capabilities.
 * {% section class="model-property" %}
 {% icon name="id_card" /%}Model code
 {% /section %}
-* `gemini-nano-banana-2.1`
+* `gemini-nano-banana-3`
 ---
 * {% section class="model-property" %}
 {% icon name="save" /%}Supported data types
 {% /section %}
-* **Inputs** Text, Image, Video, and PDF
+* **Inputs** Text, Image, and Video
 **Output** Image and Text
 ---
 * {% section class="model-property" %}
 {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
 {% /section %}
 * **Input token limit** 131,072
-**Output token limit** 32,768
+**Output token limit** 65,536
 ---
 * {% section class="model-property" %}
 {% icon name="handyman" /%}Capabilities
@@ -8117,17 +8280,17 @@ coverage of features and capabilities.
 {% icon name="123" /%}Versions
 {% /section %}
 * Read the [model version patterns](/docs/models#model-versions) for more details.
-* Stable: `gemini-nano-banana-2.1`
+* Stable: `gemini-nano-banana-3`
 ---
 * {% section class="model-property" %}
 {% icon name="calendar_month" /%}Latest update
 {% /section %}
-* October 2026
+* December 2026
 ---
 * {% section class="model-property" %}
 {% icon name="paid" /%}Pricing
 {% /section %}
-* See [Pricing](/docs/models/gemini-nano-banana-2.1#pricing) below.
+* See the [Pricing](/docs/models/gemini-nano-banana-3#pricing) section.
 {% /table %}
 ## Pricing {% id="pricing" %}
 {% tabs %}
@@ -8147,7 +8310,8 @@ coverage of features and capabilities.
 $30.00 (images)
 Equivalent to $0.0336 per 1K image{% sup /%},
 $0.0504 per 2K image{% sup /%},
-and $0.113 per 4K image{% sup %}*{% /sup %}.
+$0.113 per 4K image{% sup /%},
+and $0.3402 per 8K image{% sup /%}.
 ---
 * Grounding with Google Web and Image Search{% sup %}**{% /sup %}
 * Not available
@@ -8175,7 +8339,8 @@ then $14 per 1,000 requests for text and image-based grounding (subject to a [da
 $15.00 (images)
 Equivalent to $0.0168 per 1K image{% sup /%},
 $0.0252 per 2K image{% sup /%},
-and $0.0567 per 4K image{% sup %}*{% /sup %}.
+$0.0567 per 4K image{% sup /%},
+and $0.1701 per 8K image{% sup /%}.
 ---
 * Used to improve our products
 * [Yes](/docs/terms)
@@ -8185,10 +8350,15 @@ and $0.0567 per 4K image{% sup %}*{% /sup %}.
 {% /tabs %}
 {% sup %}*{% /sup %} Image output is priced at $30 per 1,000,000 tokens
 (Standard) and $15 per 1,000,000 tokens (Batch). Output images at 1K
-(1024x1024px) consume 1120 tokens and are equivalent to $0.0336 per image.
-Output images at 2K (2048x2048px) consume 1680 tokens and are equivalent to
-$0.0504 per image. Output images at 4K (4096x4096px) consume 3780 tokens and are
-equivalent to $0.113 per image.
+(1024x1024px) consume 1,120 tokens ($0.0336 per image for Standard, $0.0168 for
+Batch). Output images at 2K (2048x2048px) consume 1,680 tokens ($0.0504 per
+image for Standard, $0.0252 for Batch). Output images at 4K (4096x4096px)
+consume 3,780 tokens ($0.113 per image for Standard, $0.0567 for Batch). Output
+images at 8K (8192x8192px) consume 11,340 tokens ($0.3402 per image for
+Standard, $0.1701 for Batch). Layered SVG outputs (`svg_layering` /
+`SVG_LAYERING`) share the standard text ($7.50 / 1M Standard, $3.75 / 1M Batch)
+and image ($30.00 / 1M Standard, $15.00 / 1M Batch) output token rates rather
+than a separate pricing tier.
 {% sup %}**{% /sup %} A customer-submitted request to Gemini may result in one
 or more queries to Google Search. You will be charged for each individual search
 query performed. Retrieved context (text or images) provided by Grounding with

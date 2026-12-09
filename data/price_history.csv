@@ -207,3 +207,5 @@ date,provider,model,tier,input,cached_input,output
 2026-12-02,gemini,gemini-4-argon,priority,7.2,0.36,36
 2026-12-02,gemini,gemini-4-argon,contributor,2,0.1,10
 2026-12-02,zai,glm-5.4,standard,1.4,0.26,4.4
+2026-12-08,gemini,gemini-nano-banana-3,standard,1.5,,7.5
+2026-12-08,gemini,gemini-nano-banana-3,batch,0.75,,3.75
