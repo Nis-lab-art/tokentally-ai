@@ -14,10 +14,12 @@ public class XaiCrawler implements Crawler {
     }
 
     public String startUrl() {
-        return "https://docs.x.ai/developers/pricing";
+        return "https://docs.grok.com/developers/pricing";
     }
 
     public boolean follow(String url) {
-        return url.startsWith("https://docs.x.ai/developers/models");
+        // docs.x.ai redirects to docs.grok.com, so links on the page use the new host
+        return url.startsWith("https://docs.grok.com/developers/models")
+                || url.startsWith("https://docs.x.ai/developers/models");
     }
 }
