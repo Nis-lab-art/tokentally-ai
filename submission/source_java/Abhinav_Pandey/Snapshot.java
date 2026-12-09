@@ -12,9 +12,7 @@ import tokentally.search.SearchService;
 import tokentally.spellcheck.SpellChecker;
 
 /**
- * Everything built from one load or crawl: prices, pages and the search structures.
- * {@link SnapshotBuilder} makes it and nothing changes it after that. A new crawl builds a new
- * snapshot and {@link Engine} swaps it in at once.
+ * Everything built from one load or crawl: prices, pages and the search structures. It never changes after it is built.
  *
  * @author Abhinav Pandey
  */

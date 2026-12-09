@@ -5,8 +5,7 @@ import java.util.ArrayList;
 import tokentally.model.ModelPrice;
 
 /**
- * The Models tab: model list, model card, free models and price warnings. The model card also
- * shows how often the model's name occurs on the pages, with the frequency count.
+ * The Models tab: model list, model card, free models and price warnings.
  *
  * @author Abhinav Pandey
  */
@@ -15,7 +14,7 @@ public class Catalog {
     private Catalog() {
     }
 
-    /** The prices of one provider and tier; an empty provider or tier means all. */
+    /** Prices of one provider and tier; empty means all. */
     public static ArrayList<ModelPrice> models(ArrayList<ModelPrice> prices, String provider, String tier) {
         ArrayList<ModelPrice> out = new ArrayList<>();
         for (ModelPrice p : prices) {
@@ -27,7 +26,7 @@ public class Catalog {
         return out;
     }
 
-    /** The model card: every tier of one model. */
+    /** Model card: every tier of one model. */
     public static ArrayList<ModelPrice> card(ArrayList<ModelPrice> prices, String model) {
         ArrayList<ModelPrice> out = new ArrayList<>();
         if (model == null) {
@@ -41,7 +40,7 @@ public class Catalog {
         return out;
     }
 
-    /** The prices where both input and output are free. */
+    /** Prices where input and output are free. */
     public static ArrayList<ModelPrice> freeModels(ArrayList<ModelPrice> prices) {
         ArrayList<ModelPrice> out = new ArrayList<>();
         for (ModelPrice p : prices) {
@@ -52,7 +51,7 @@ public class Catalog {
         return out;
     }
 
-    /** Price warnings: prices that will change, limited-time offers and deprecated models. */
+    /** Prices that will change, limited-time offers and deprecated models. */
     public static ArrayList<ModelPrice> warnings(ArrayList<ModelPrice> prices) {
         ArrayList<ModelPrice> out = new ArrayList<>();
         for (ModelPrice p : prices) {

@@ -103,10 +103,7 @@ public class DataStore {
         writeCsv(dir.resolve("prices").resolve(provider + ".csv"), prices);
     }
 
-    /**
-     * Joins every provider csv into prices.csv. A file whose header is not the shared schema is
-     * refused, so one provider can not break the combined file.
-     */
+    /** Joins every provider csv into prices.csv. A file with the wrong header is refused. */
     public ArrayList<ModelPrice> combine() throws IOException {
         ArrayList<ModelPrice> all = new ArrayList<>();
         Path folder = dir.resolve("prices");

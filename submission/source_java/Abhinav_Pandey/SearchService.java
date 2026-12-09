@@ -13,25 +13,13 @@ import tokentally.spellcheck.SpellChecker;
 import tokentally.validation.InputValidator;
 
 /**
- * One search on the Search tab. This is where five features work together, in this order:
- *
- * <ol>
- *   <li>data validation: the query must pass the {@link InputValidator} regex;</li>
- *   <li>search frequency: the query is counted ({@link SearchFrequency});</li>
- *   <li>spell checking: every word that is not on the pages gets suggestions ({@link SpellChecker});</li>
- *   <li>page ranking: the best pages from the inverted index ({@link PageRanker}); when no page
- *       matches, the search runs again with the best suggestion for each word;</li>
- *   <li>phrase search: for two or more words, the pages with the exact phrase
- *       ({@link InvertedIndex#phrase});</li>
- * </ol>
- *
- * and last the models whose id contains the search.
+ * One search on the Search tab: validate, count, spell check, rank, phrase search, then matching models.
  *
  * @author Abhinav Pandey
  */
 public class SearchService {
 
-    /** Everything one search found. */
+    /** What one search found. */
     public static class SearchResult {
         public String query;
         public int timesSearched;
@@ -48,7 +36,7 @@ public class SearchService {
     private final SpellChecker spell;
     private final PageRanker ranker;
 
-    /** A search over these prices and the structures built from the pages. */
+    /** Makes a search over these prices and structures. */
     public SearchService(ArrayList<ModelPrice> prices, InvertedIndex index, SpellChecker spell, PageRanker ranker) {
         this.prices = prices;
         this.index = index;
@@ -56,32 +44,28 @@ public class SearchService {
         this.ranker = ranker;
     }
 
-    /**
-     * Runs one search.
-     *
-     * @param searches counts the query; it lives longer than one snapshot
-     * @throws IllegalArgumentException when the query is empty or has symbols
-     */
+    /** Runs one search. Throws IllegalArgumentException for an empty or invalid query. */
     public SearchResult search(String query, SearchFrequency searches) {
         if (query == null || query.isBlank()) {
             throw new IllegalArgumentException("type something to search for");
         }
         if (!InputValidator.searchWord(query)) {
-            throw new IllegalArgumentException("use letters, digits, spaces, dots and dashes only (max 60 chars)");
+            throw new IllegalArgumentException("start with a letter or digit; use letters, digits, spaces, dots and dashes only (max 61 chars)");
         }
         SearchResult r = new SearchResult();
         r.query = query.trim().toLowerCase();
         r.timesSearched = searches.record(r.query);
 
         for (String w : Tokenizer.words(r.query)) {
-            if (!spell.isKnown(w)) {
+            // numbers are not indexed, so they are not spell checked
+            if (Tokenizer.hasLetter(w) && !spell.isKnown(w)) {
                 r.unknownWords.add(w);
                 r.suggestions.put(w, spell.suggest(w, 5));
             }
         }
         r.pages = ranker.rank(r.query, 10);
 
-        // retry with suggestion
+        // nothing found: retry with the suggestions
         if (r.pages.isEmpty() && !r.unknownWords.isEmpty()) {
             StringBuilder fixed = new StringBuilder();
             boolean allFixed = true;
@@ -103,7 +87,7 @@ public class SearchService {
         if (Tokenizer.words(r.query).size() > 1) {
             r.phraseHits = index.phrase(r.query);
         }
-        // models match the corrected words when the spell checker had to fix the query
+        // use the corrected words for the models
         String modelQuery = r.searchedInstead.isEmpty() ? r.query : r.searchedInstead;
         for (ModelPrice p : prices) {
             if (p.tier.equals("standard") && p.model.contains(modelQuery.replace(' ', '-'))) {

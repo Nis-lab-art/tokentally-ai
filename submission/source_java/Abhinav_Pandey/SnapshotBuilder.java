@@ -14,17 +14,7 @@ import tokentally.search.SearchService;
 import tokentally.spellcheck.SpellChecker;
 
 /**
- * Builds the search structures from the loaded prices and pages, once per load or crawl. This is
- * where the features are wired to each other:
- *
- * <ol>
- *   <li>finding patterns fills in missing context windows and max outputs from each model's own
- *       page, which the cost calculator's context filter needs;</li>
- *   <li>the inverted index is built from every page;</li>
- *   <li>the vocabulary is every index word plus every model id, with how often it occurs;</li>
- *   <li>the trie (word completion) and the spell checker are both built from that vocabulary;</li>
- *   <li>the page ranker reads the index, and the search service uses all of them.</li>
- * </ol>
+ * Builds the search structures once per load or crawl: index, trie, spell checker, ranker and search.
  *
  * @author Abhinav Pandey
  */
@@ -33,7 +23,7 @@ public class SnapshotBuilder {
     private SnapshotBuilder() {
     }
 
-    /** Builds a new snapshot. The prices get their missing sizes filled in on the way. */
+    /** Builds a new snapshot. */
     public static Snapshot build(ArrayList<ModelPrice> prices, ArrayList<Page> pages) {
         fillSizesFromModelPages(prices, pages);
 
@@ -42,7 +32,7 @@ public class SnapshotBuilder {
             index.add(p);
         }
 
-        // the vocabulary: words on the pages and model ids, with their counts
+        // every word on the pages plus the model ids, with counts
         HashMap<String, Integer> vocab = new HashMap<>(index.totals());
         for (ModelPrice p : prices) {
             vocab.merge(p.model, 1, Integer::sum);
@@ -58,7 +48,7 @@ public class SnapshotBuilder {
         return new Snapshot(prices, pages, index, trie, completer, spell, ranker, search);
     }
 
-    // sizes from model pages
+    // fill in missing sizes from the model pages
     private static void fillSizesFromModelPages(ArrayList<ModelPrice> prices, ArrayList<Page> pages) {
         for (ModelPrice p : prices) {
             for (Page page : pages) {
@@ -82,7 +72,7 @@ public class SnapshotBuilder {
         }
     }
 
-    // is this the model page
+    // is this page about this model?
     static boolean pageIsAbout(String url, String model) {
         String u = url.endsWith("/overview") ? url.substring(0, url.length() - 9) : url;
         String last = u.substring(u.lastIndexOf('/') + 1).toLowerCase();

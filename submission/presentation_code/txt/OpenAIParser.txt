@@ -20,7 +20,7 @@ public class OpenAIParser implements PriceParser {
         ArrayList<ModelPrice> list = new ArrayList<>();
         HashMap<String, ModelPrice> byKey = new HashMap<>();
         for (HtmlTable t : HtmlCleaner.tables(html)) {
-            // text token tables only
+            // text price tables only
             if (!t.hasHeader("Model") || !t.hasHeader("Input") || !t.hasHeader("Output")
                     || t.hasHeader("Modality") || t.hasHeader("Training") || t.hasHeader("Use case")) {
                 continue;
@@ -45,7 +45,7 @@ public class OpenAIParser implements PriceParser {
                 if (!id.matches("[a-z][a-z0-9.\\-]*")) {
                     continue;
                 }
-                // later price, keep first
+                // same model and tier again: keep the first
                 ModelPrice old = byKey.get("openai|" + id + "|" + tier);
                 if (old != null) {
                     if (!old.notes.contains("price change")) {

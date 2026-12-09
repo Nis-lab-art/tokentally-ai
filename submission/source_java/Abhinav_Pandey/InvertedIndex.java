@@ -7,22 +7,17 @@ import java.util.Set;
 import tokentally.model.Page;
 
 /**
- * Inverted index: word → page → list of positions, with phrase search. Search looks words up
- * here instead of reading every page, page ranking scores pages from it, and its words are the
- * vocabulary of the spell checker and the trie ({@code SnapshotBuilder}).
+ * Inverted index: word, then page, then positions. It finds a word without reading every page.
  *
  * @author Abhinav Pandey
  */
 public class InvertedIndex {
 
     private final HashMap<String, HashMap<String, ArrayList<Integer>>> index = new HashMap<>();
-    // how often each word occurs on all pages together
+    // how often each word occurs on all pages
     private final HashMap<String, Integer> totals = new HashMap<>();
 
-    /**
-     * Adds every word of a page with its position (0 for the first word, 1 for the next, ...).
-     * Positions are added in order, so each list is sorted. O(words on the page).
-     */
+    /** Adds every word of a page with its position. O(words on the page). */
     public void add(Page page) {
         if (page == null || page.text == null || page.url == null) {
             return; // empty page
@@ -40,7 +35,7 @@ public class InvertedIndex {
         }
     }
 
-    /** The pages a word is on, each with its positions. A hash map lookup, O(1) on average. */
+    /** The pages a word is on, with positions. O(1) on average. */
     public HashMap<String, ArrayList<Integer>> postings(String word) {
         if (word == null) {
             return new HashMap<>();
@@ -49,17 +44,13 @@ public class InvertedIndex {
         return p == null ? new HashMap<>() : p;
     }
 
-    /** How often a word occurs on one page. */
+    /** How often a word is on one page. */
     public int count(String word, String url) {
         ArrayList<Integer> pos = postings(word).get(url);
         return pos == null ? 0 : pos.size();
     }
 
-    /**
-     * Phrase search by positions: the pages where the words occur next to each other, in order,
-     * and how often. For every position p of the first word on a page, word k must be at p + k.
-     * Searching "batch api" finds pages with "batch" at 120 and "api" at 121.
-     */
+    /** Phrase search: the pages where the words are next to each other, in order, and how often. */
     public HashMap<String, Integer> phrase(String phrase) {
         HashMap<String, Integer> hits = new HashMap<>();
         ArrayList<String> words = Tokenizer.words(phrase);
@@ -91,12 +82,12 @@ public class InvertedIndex {
         return index.keySet();
     }
 
-    /** How often a word occurs on all pages together. */
+    /** How often a word occurs on all pages. */
     public int total(String word) {
         return totals.getOrDefault(word.toLowerCase(), 0);
     }
 
-    /** Every word with how often it occurs on all pages together. */
+    /** Every word with its total count. */
     public HashMap<String, Integer> totals() {
         return totals;
     }

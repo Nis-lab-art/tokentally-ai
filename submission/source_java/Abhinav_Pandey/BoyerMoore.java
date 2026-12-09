@@ -1,29 +1,21 @@
 package tokentally.frequency;
 
 /**
- * Boyer-Moore search with the bad character and good suffix rules, the other matcher of the
- * frequency count (see {@link KMPMatcher}). Counts whole-word matches and the character
- * comparisons it makes.
+ * Boyer-Moore search: compares the word from the right and jumps ahead on a mismatch. Counts whole-word matches.
  *
  * @author Abhinav Pandey
  */
 public class BoyerMoore {
 
     private final String word;
-    // last position of each character in the word, -1 when it is not in it; one slot per
-    // possible Java char, so a lookup is O(1)
+    // last position of each character in the word, -1 if it is not there
     private final int[] lastSeen = new int[65536];
-    // how far the word may move when the letters after position j matched
+    // how far to move when the letters after position j matched
     private final int[] suffixJump;
-    /** Characters compared by the last {@link #count}. */
+    /** Characters compared by the last count. */
     public long comparisons;
 
-    /**
-     * Builds the two tables. Bad character: the last position of each letter in the word, O(m).
-     * Good suffix: for each position, the smallest shift that lines the matched end of the word up
-     * with an equal part of the word again. It is found by trying every shift, O(m³), which is
-     * fine for words of a few dozen letters.
-     */
+    /** Builds the two tables (bad character and good suffix). */
     public BoyerMoore(String word) {
         if (word == null || word.isEmpty()) {
             throw new IllegalArgumentException("the word to search is empty");
@@ -60,11 +52,7 @@ public class BoyerMoore {
         }
     }
 
-    /**
-     * Counts the whole-word matches in a lowercase text. The word is compared from its last letter
-     * backwards; on a mismatch it moves right by the bigger of the two rules, so many characters
-     * of the text are never read. O(n / m) in the best case, O(n · m) in the worst.
-     */
+    /** Counts whole-word matches in a lowercase text. O(n / m) best case, O(n * m) worst case. */
     public int count(String text) {
         int m = word.length();
         int n = text.length();
@@ -90,6 +78,10 @@ public class BoyerMoore {
                 s += suffixJump[0];
             } else {
                 int bad = j - lastSeen[text.charAt(s + j)];
+                // without the good suffix table, the simple version would only use the bad
+                // character rule and always move at least 1 (bad can be 0 or negative):
+                //     s += Math.max(1, bad);
+                // it is still correct; the good suffix rule only allows longer jumps
                 s += Math.max(bad, suffixJump[j + 1]);
             }
         }
