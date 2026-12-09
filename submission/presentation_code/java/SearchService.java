@@ -67,7 +67,7 @@ public class SearchService {
             throw new IllegalArgumentException("type something to search for");
         }
         if (!InputValidator.searchWord(query)) {
-            throw new IllegalArgumentException("use letters, digits, spaces, dots and dashes only (max 60 chars)");
+            throw new IllegalArgumentException("start with a letter or digit; use letters, digits, spaces, dots and dashes only (max 61 chars)");
         }
         SearchResult r = new SearchResult();
         r.query = query.trim().toLowerCase();
